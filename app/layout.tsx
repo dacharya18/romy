@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://romy.video"),
   title: { default: "Romy: Video Teleprompter for iPhone", template: "%s · Romy" },
   description:
-    "Always know what to say on camera, on video calls and in webinars. Your script sits right under the lens and follows your voice. No sign-up needed.",
+    "Always know what to say on camera, on video calls and in webinars. No more freezing up or starting over: your script sits under the lens and keeps up with you.",
   openGraph: { siteName: "Romy", type: "website", url: "https://romy.video", images: ["/app-icon.png"] },
   appleWebApp: { title: "Romy" },
 };
