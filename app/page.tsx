@@ -43,9 +43,8 @@ const features: Feature[] = [
     title: "Captions in another language",
     underline: "language",
     text: "Film in English and post with Spanish captions. Or film in Italian and caption it in English to reach more people. Captions come from what you said, word by word, and the translating happens right on your iPhone, in any language it can translate into.",
-    art: "/art/2026-12/other-language.png",
-    // Until the Spanish captions are captured on an iPhone: the real list of languages to caption in.
-    alt: "Romy's captions page with the list of languages to caption in, a few of them shown larger",
+    art: "/art/2026-12/other-language-es.png",
+    alt: "A take playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
   {
     title: "Cut the ums. Post it today",
