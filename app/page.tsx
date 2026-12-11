@@ -13,34 +13,36 @@ const steps = [
   ["Save or share", "Save the take to Photos, add captions, or share it to any app."],
 ];
 
-const features: { title: string; underline: string; text: string; screen: string; alt: string }[] = [
+// Each picture is a real screen in a phone with one real piece of it lifted out, drawn by the app repo's
+// scripts/store/store-posters.swift in its "web" mode (the same art as the App Store pictures, without their headlines).
+const features: { title: string; underline: string; text: string; art: string; alt: string }[] = [
   {
     title: "Look at the camera, not your notes",
     underline: "camera",
     text: "The line you're reading sits right under the lens, so your eyes stay close to it. Turn on A few words at a time and Romy shows three to five words in one spot, with the next ones waiting just below. Before you record, it tells you when to raise or lower the phone to eye level.",
-    screen: "/screens/2026-12/few-words.png",
+    art: "/art/2026-12/few-words.png",
     alt: "Romy's camera showing a few words at a time right under the lens, the next words faint below",
   },
   {
     title: "Just talk. It keeps up",
     underline: "keeps up",
     text: "Romy listens as you speak and moves the script along with you. The words you've said turn warm, so you never lose your place. Rather keep a steady pace? Tap Auto and set the speed.",
-    screen: "/screens/2026-12/auto.png",
-    alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x",
+    art: "/art/2026-12/keeps-up.png",
+    alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
     title: "Talk around a few points",
     underline: "points",
     text: "Not every video needs a script. Start a line with a dash and it becomes a point. Say it in your own words, and Romy moves on when you start the next one, so you sound like yourself.",
-    screen: "/screens/2026-12/points.png",
+    art: "/art/2026-12/points.png",
     alt: "A few points on Romy's camera, the one being talked about in a soft box",
   },
   {
     title: "Captions done. Post it today",
     underline: "today",
     text: "Captions come from what you said, word by word. Fix any word, pick a style, and cut the long pauses and \"um\"s in one tap. Then save it to Photos or share it.",
-    screen: "/screens/2026-12/captions.png",
-    alt: "Captions on a take in Romy, with the styles to pick from",
+    art: "/art/2026-12/captions.png",
+    alt: "A take in Romy with captions, the word being said in peach, shown larger beside the phone",
   },
 ];
 
@@ -70,14 +72,6 @@ const faqs: [string, ReactNode][] = [
   ],
   ["Is there an Android or Mac version?", "Not yet. Romy is on iPhone for now."],
 ];
-
-function Phone({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <div className="rounded-[2.6rem] bg-[#161616] p-2.5 shadow-xl shadow-forest/20">
-      <Image src={src} alt={alt} width={603} height={1311} priority={priority} className="h-auto w-full rounded-[2.1rem]" />
-    </div>
-  );
-}
 
 export default function Home() {
   return (
@@ -109,8 +103,8 @@ export default function Home() {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-gray-700">{feature.text}</p>
           </div>
-          <div className="mx-auto w-full max-w-[280px] md:max-w-[300px]">
-            <Phone src={feature.screen} alt={feature.alt} />
+          <div className="mx-auto w-full max-w-[330px] md:max-w-[370px]">
+            <Image src={feature.art} alt={feature.alt} width={660} height={1280} className="h-auto w-full" />
           </div>
         </section>
       ))}
