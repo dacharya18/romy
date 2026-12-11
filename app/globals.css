@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* Romy's colours, from the app: forest green, terracotta, rust and peach on a sand page, as on outfika.com. */
+@theme {
+  --color-forest: #264025;
+  --color-forest-dark: #1b2e1a;
+  --color-terracotta: #a86545;
+  --color-terracotta-dark: #9a5d40;
+  --color-rust: #9a5a3b;
+  --color-sand: #f2ebe1;
+  --color-sand-deep: #ddcbb7;
+  --color-cream: #fbf8f2;
+  --color-peach: #e8a27c;
+  --color-sage: #82896e;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-sand);
+  color: #1f2937;
+}
+
+/* The hero's faint dot grid, fading out towards the edges and the bottom. */
+.hero-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgb(38 64 37 / 0.16) 1.2px, transparent 1.6px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, black 30%, transparent 75%);
+  pointer-events: none;
+}
+.hero-dots {
+  isolation: isolate;
+}
+
+/* The hand-drawn line under the hero's changing words draws itself in. */
+.marker-draw {
+  stroke-dasharray: 100;
+  animation: marker-draw 0.7s 0.15s ease-out both;
+}
+@keyframes marker-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marker-draw { animation: none; }
+}
