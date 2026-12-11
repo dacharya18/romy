@@ -15,7 +15,7 @@ Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia 
 
 Your scripts, takes, captions, practice results and settings are kept in the app's own storage. Deleting the app deletes them. Videos you saved to Photos stay in Photos.
 
-The number of free takes you've used is kept in your iPhone's keychain, so it's still there if you delete the app and install it again. It doesn't identify you, and we never receive it.
+The number of free tries you've used is kept in your iPhone's keychain, so it's still there if you delete the app and install it again. It doesn't identify you, and we never receive it.
 
 ## Your voice, your face and writing help
 

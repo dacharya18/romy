@@ -84,7 +84,7 @@ export default function RotatingHero() {
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
           <AppStoreSoon />
-          {/* Not "free": recording needs the free week, a plan or one of the free takes. */}
+          {/* Not "free": recording needs the free week, a plan or one of the free tries. */}
           <p className="text-[15px] font-medium text-gray-600">
             No account or sign-up needed.{" "}
             <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>

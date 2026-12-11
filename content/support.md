@@ -33,7 +33,7 @@ Yes. On the camera, tap the Picture in Picture button in the column on the right
 ## Plans and payment
 
 **What does it cost?**
-$19.99 a year or $4.99 a month, both with the first 7 days free, or $29.99 once (US prices). Not ready to choose? Tap Not now on the plans page and you get 5 free takes. Without a plan you can still read your scripts and watch, save, share and delete your takes.
+$29.99 a year or $4.99 a month, both with the first 7 days free, or $49.99 once (US prices). Not ready to choose? Close the plans page and you get 5 free tries: each take, Read or Repeat practice uses one. Without a plan you can still read your scripts and watch, save, share and delete your takes.
 
 **How do I cancel?**
 Apple handles every payment. Open Settings on your iPhone, tap your name, then Subscriptions.
