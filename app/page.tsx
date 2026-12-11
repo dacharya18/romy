@@ -8,9 +8,9 @@ import RotatingHero from "@/components/RotatingHero";
 import { pricing } from "@/lib/pricing";
 
 const steps = [
-  ["Add your script", "Paste what you have, type it, or let Write it for me draft one from a topic."],
-  ["Press record and talk", "The words sit right under the lens and move as you speak. Pause or go off script and they wait for you."],
-  ["Save or share", "Save the take to Photos, add captions, or share it to any app."],
+  ["Drop in your script", "Paste it, type it, or give Write it for me a topic and get a first draft."],
+  ["Hit record and talk", "The words sit right under the lens and keep pace with you. Pause, take a breath, go off script for a bit. They wait."],
+  ["Post it", "Add captions, save it to Photos, and share it wherever you post."],
 ];
 
 // Each picture is a real screen in a phone with one real piece of it lifted out, drawn by the app repo's
@@ -21,28 +21,28 @@ const features: Feature[] = [
   {
     title: "Look at the camera, not your notes",
     underline: "camera",
-    text: "The line you're reading sits right under the lens, so your eyes stay close to it. Before you record, Romy tells you when to raise or lower the phone to eye level, and when it's right.",
+    text: "We've all watched someone read off to the side of the camera. Romy puts the line you're on right under the lens, so your eyes stay where your viewers are. Before you hit record, it tells you if the phone needs to go up or down to sit at eye level.",
     art: "/art/2026-12/eye-line.png",
     alt: "Romy's camera with the script under the lens and the note Eyes level with the lens, shown larger beside the phone",
   },
   {
     title: "Just talk. It keeps up",
     underline: "keeps up",
-    text: "Romy listens as you speak and moves the script along with you. The words you've said turn warm, so you never lose your place. Rather keep a steady pace? Tap Auto and set the speed.",
+    text: "No tapping, no chasing a scroll speed. Romy listens and moves the script with you. Slow down, pause, riff for a second, and it waits. The words you've said turn warm, so you always know where you are. Rather have a steady scroll? Tap Auto and pick your speed.",
     art: "/art/2026-12/keeps-up.png",
     alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
     title: "Talk around a few points",
     underline: "points",
-    text: "Not every video needs a script. Start a line with a dash and it becomes a point. Say it in your own words, and Romy moves on when you start the next one, so you sound like yourself.",
+    text: "The best videos don't sound read. Jot down a few points, each on a line starting with a dash, and talk about them in your own words. Romy keeps your place and moves on when you start the next one.",
     art: "/art/2026-12/points.png",
     alt: "A few points on Romy's camera, the one being talked about in a soft box",
   },
   {
     title: "Captions in another language",
     underline: "language",
-    text: "Speak English and caption it in Spanish, or speak Italian and caption it in English. Captions come from what you said, word by word, and the translating happens on your iPhone. Romy offers every language your iPhone can translate into.",
+    text: "Film in English and post with Spanish captions. Or film in Italian and caption it in English to reach more people. Captions come from what you said, word by word, and the translating happens right on your iPhone, in any language it can translate into.",
     art: "/art/2026-12/other-language.png",
     // Until the Spanish captions are captured on an iPhone: the real list of languages to caption in.
     alt: "Romy's captions page with the list of languages to caption in, a few of them shown larger",
@@ -50,7 +50,7 @@ const features: Feature[] = [
   {
     title: "Cut the ums. Post it today",
     underline: "today",
-    text: "Cut the pauses, \"um\"s and restarts in one tap, and undo it if you like. Add captions in your style, fix any word, then save it to Photos or share it.",
+    text: "Nobody needs to see the long pauses, the \"um\"s or the false starts. Cut them in one tap, and undo it if you liked it better before. Add captions in your style, fix any word, and it's ready to post.",
     art: "/art/2026-12/cut-ums.png",
     alt: "A take in Romy offering to make it 5 seconds shorter by cutting pauses, shown larger beside the phone",
   },
@@ -61,14 +61,14 @@ const practice: Feature[] = [
   {
     title: "Hear it. Then say it",
     underline: "say it",
-    text: "Learning a language or working on an accent? Paste in a lesson, a news story or lines from a show and pick Repeat. Romy says each sentence clearly in a natural voice, then listens while you say it back. Afterwards, hear the words it didn't catch again, slower if you like.",
+    text: "Learning a language or working on your accent? Paste in a lesson, a news story or a few lines from a show you love, and pick Repeat. Romy says each sentence clearly in a natural voice, then it's your turn. At the end, replay the words it didn't catch, slower if you want.",
     art: "/art/2026-12/repeat.png",
     alt: "Romy's Repeat practice: a sentence on screen and Your turn, shown larger beside the phone",
   },
   {
     title: "Rehearse every read",
     underline: "read",
-    text: "For voice actors and narrators. Pick Read and the script follows your voice hands-free, with nothing recorded, as many times as you like. When the read is right, Voiceover records just your voice and saves it as a WAV file.",
+    text: "For voice actors and narrators. Pick Read and your script follows your voice, hands-free, with nothing recorded, so you can run it as many times as it takes. When the read feels right, switch to Voiceover and record just your voice as a WAV file.",
     art: "/art/2026-12/voice-actors.png",
     alt: "Romy recording a voiceover, the words already read in peach and the timer shown larger beside the phone",
   },
@@ -91,21 +91,21 @@ function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
 }
 
 const extras = [
-  ["Write it for me", "No script yet? Give it a topic and get one you can change. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
-  ["A light for your face", "Tap the sun and the screen turns into a soft light, with your script still on it."],
-  ["Hear it first", "A natural voice reads your script aloud, so you know how it sounds before you record."],
-  ["Over other apps", "Keep your script in view while you film in another camera app or join a video call."],
+  ["Write it for me", "Stuck on a blank page? Give it a topic and get a script you can make your own. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
+  ["A light for your face", "Filming somewhere dark? Tap the sun and your screen becomes a soft light, with your script still on it."],
+  ["Hear it first", "Hear your script read aloud in a natural voice before you record, so you catch the clunky bits early."],
+  ["Over other apps", "Keep your script on screen while you film in another camera app or hop on a video call."],
   ["Record in shots", "Film it a part at a time. Done joins the shots into one video, up to an hour long."],
-  ["On its side too", "Turn the phone and the script moves beside the lens, with the picture next to it."],
+  ["On its side too", "Filming in landscape? The script moves beside the lens and the picture sits next to it."],
 ];
 
 const faqs: [string, ReactNode][] = [
-  ["Do I need an account?", "No. There's nothing to sign up for. Open Romy, add a script and press record."],
+  ["Do I need an account?", "No. There's nothing to sign up for. Open Romy, add a script and hit record."],
   [
     "Will people see I'm reading?",
-    "Romy keeps the line you're reading right under the lens, so your eyes stay close to it. Before you record, it helps you hold the phone at eye level. Talking around a few points instead of reading every word helps too.",
+    "Your eyes stay right by the lens, because that's where the line you're on sits, and Romy helps you get the phone to eye level before you start. Want to sound even more like yourself? Talk around a few points instead of reading every word.",
   ],
-  ["Can you see my scripts or videos?", "No. They stay on your iPhone. There's no account, no server, no ads and no tracking."],
+  ["Can you see my scripts or videos?", "No. They never leave your iPhone unless you share them. No account, no ads, no tracking."],
   [
     "What does it cost?",
     <>
@@ -114,7 +114,7 @@ const faqs: [string, ReactNode][] = [
       <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>
     </>,
   ],
-  ["Is there an Android or Mac version?", "Not yet. Romy is on iPhone for now."],
+  ["Is there an Android or Mac version?", "Not yet. Romy is iPhone only for now."],
 ];
 
 export default function Home() {
@@ -148,7 +148,7 @@ export default function Home() {
           <Headline text="More than a teleprompter" word="More" />
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">
-          A script that listens is good for practice too: a new language, an accent, a read you want to get right.
+          A script that listens turns out to be a great practice partner too.
         </p>
       </section>
       <div className="bg-cream">
@@ -186,7 +186,7 @@ export default function Home() {
         <div className="rounded-3xl bg-forest px-5 py-10 text-center sm:px-12">
           <h2 className="font-serif text-4xl text-balance text-cream sm:text-5xl">Open it and start talking</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-sand-deep">
-            No account to make, nothing to upload. The listening, captions, voice and writing help all happen right on your iPhone, so Romy is ready the moment you are, and your scripts and videos stay with you.
+            No account, nothing to upload, no waiting around. Everything runs on your iPhone, so Romy&apos;s ready the moment you are, and your scripts and videos stay yours.
           </p>
           <div className="mt-7 flex justify-center">
             <AppStoreSoon light />
