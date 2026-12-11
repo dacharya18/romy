@@ -9,9 +9,9 @@ import { Marked } from "./Marked";
 /** Each step of the hero: the words that finish "Always know what to say…" (the app's first screen
  *  says the same), the tab under the button, and the real app screen the phone shows for it. */
 const slides = [
-  { words: "on camera", tab: "Video", screen: "/screens/2026-12/camera.png", alt: "Romy's camera while filming: the script on a see-through panel right under the lens, the words already said in peach" },
-  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12/call.png", alt: "Notes for a meeting in Romy, on a light page, moving along as they're said" },
-  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12/webinar.png", alt: "The opening of a webinar in Romy, the words already said in peach" },
+  { words: "on camera", tab: "Video", screen: "/screens/2026-12c/camera.png", alt: "Romy's camera while filming: the script on a see-through panel right under the lens, the words already said in peach" },
+  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12c/call.png", alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
+  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12c/webinar.png", alt: "The opening of a webinar in Romy, the words already said in peach" },
 ] as const;
 
 const stepMs = 2000;
@@ -79,7 +79,7 @@ export default function RotatingHero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-gray-700 sm:text-xl lg:mt-3 lg:max-w-2xl">
-          Your script sits right under the lens and follows your voice, so you can just talk.
+          Your script sits right under the lens and moves as you talk, so you can look at the camera and just say it.
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
@@ -126,7 +126,9 @@ export default function RotatingHero() {
               >
                 <div className="rounded-[2.6rem] bg-[#161616] p-2.5 shadow-xl shadow-forest/20">
                   {/* Dark while the screen loads, like the camera, never a white flash. */}
-                  <div className="overflow-hidden rounded-[2.1rem] bg-[#161616]">
+                  <div className="relative overflow-hidden rounded-[2.1rem] bg-[#161616]">
+                  {/* The Dynamic Island, where the iPhone has it, so the screen reads as a phone. */}
+                  <div aria-hidden="true" className="absolute top-[1.3%] left-1/2 z-10 aspect-[125/37] w-[31%] -translate-x-1/2 rounded-full bg-black" />
                   <Image
                     src={slide.screen}
                     alt={place === 0 ? slide.alt : ""}
