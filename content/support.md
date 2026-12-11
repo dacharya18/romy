@@ -49,7 +49,15 @@ Open the plans page and tap Restore at the top left.
 **Which languages work?**
 Voice follow and captions use the speech recognition on your iPhone. We test English, Spanish, French, German, Italian, Portuguese, Japanese, Korean, Chinese and Hindi. Other languages work where your iPhone supports them, and Romy tells you if one doesn't.
 
+**Can my captions be in another language?**
+Yes. Speak English and caption it in Spanish, or speak Italian and caption it in English. Tap Translate on the captions page and pick a language. Romy lists the languages your iPhone can translate into, and the first time you pick one, your iPhone may ask to download it.
+
+**How do I practice my pronunciation?**
+On the camera, pick Repeat and tap play. Romy says each sentence in a clear voice, then listens while you say it back, then goes on to the next. At the end you can hear the words it didn't catch again, slower if you like.
+
 **Which iPhones can use Romy?**
 Any iPhone with iOS 26 or later. Write it for me and Improve need Apple Intelligence, on iPhone 15 Pro and newer.
 
-Romy is made by Novara LLC, 8401 Mayland Dr, Ste A, Richmond, VA 23294-4648, USA.
+## Still need help?
+
+Email support@novarasolutions.app with a short description of what happened, along with your iPhone model and iOS version, and we'll help you sort it out.

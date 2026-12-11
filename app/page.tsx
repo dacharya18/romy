@@ -19,9 +19,9 @@ const features: { title: string; underline: string; text: string; art: string; a
   {
     title: "Look at the camera, not your notes",
     underline: "camera",
-    text: "The line you're reading sits right under the lens, so your eyes stay close to it. Turn on A few words at a time and Romy shows three to five words in one spot, with the next ones waiting just below. Before you record, it tells you when to raise or lower the phone to eye level.",
-    art: "/art/2026-12/few-words.png",
-    alt: "Romy's camera showing a few words at a time right under the lens, the next words faint below",
+    text: "The line you're reading sits right under the lens, so your eyes stay close to it. Before you record, Romy tells you when to raise or lower the phone to eye level, and when it's right.",
+    art: "/art/2026-12/eye-line.png",
+    alt: "Romy's camera with the script under the lens and the note Eyes level with the lens, shown larger beside the phone",
   },
   {
     title: "Just talk. It keeps up",
@@ -31,6 +31,20 @@ const features: { title: string; underline: string; text: string; art: string; a
     alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
+    title: "Captions in another language",
+    underline: "language",
+    text: "Speak English and caption it in Spanish, or speak Italian and caption it in English. Captions come from what you said, word by word, and the translating happens on your iPhone. Romy offers every language your iPhone can translate into.",
+    art: "/art/2026-12/other-language.png",
+    alt: "A take in Romy with Spanish captions on English speech, one caption shown larger beside the phone",
+  },
+  {
+    title: "Hear it. Then say it",
+    underline: "say it",
+    text: "Pick Repeat and Romy says each sentence clearly in a natural voice, then listens while you say it back. It's a calm way to get the flow and the sounds right, in a new language or for a talk you have to give. Afterwards, hear the words it didn't catch again, slower if you like.",
+    art: "/art/2026-12/repeat.png",
+    alt: "Romy's Repeat practice: a sentence on screen and Your turn, shown larger beside the phone",
+  },
+  {
     title: "Talk around a few points",
     underline: "points",
     text: "Not every video needs a script. Start a line with a dash and it becomes a point. Say it in your own words, and Romy moves on when you start the next one, so you sound like yourself.",
@@ -38,28 +52,28 @@ const features: { title: string; underline: string; text: string; art: string; a
     alt: "A few points on Romy's camera, the one being talked about in a soft box",
   },
   {
-    title: "Captions done. Post it today",
+    title: "Cut the ums. Post it today",
     underline: "today",
-    text: "Captions come from what you said, word by word. Fix any word, pick a style, and cut the long pauses and \"um\"s in one tap. Then save it to Photos or share it.",
-    art: "/art/2026-12/captions.png",
-    alt: "A take in Romy with captions, the word being said in peach, shown larger beside the phone",
+    text: "Cut the pauses, \"um\"s and restarts in one tap, and undo it if you like. Add captions in your style, fix any word, then save it to Photos or share it.",
+    art: "/art/2026-12/cut-ums.png",
+    alt: "A take in Romy offering to make it 5 seconds shorter by cutting pauses, shown larger beside the phone",
   },
 ];
 
 const extras = [
-  ["Write it for me", "Give it a topic and get a script you can change. Improve makes one shorter, simpler or into points. Needs Apple Intelligence."],
-  ["Practice without recording", "Read follows your voice with nothing recorded, for a meeting or a run-through. Repeat says each sentence, then listens while you say it back."],
+  ["Write it for me", "No script yet? Give it a topic and get one you can change. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
+  ["A light for your face", "Tap the sun and the screen turns into a soft light, with your script still on it."],
   ["Hear it first", "A natural voice reads your script aloud, so you know how it sounds before you record."],
   ["Over other apps", "Keep your script in view while you film in another camera app or join a video call."],
-  ["Record in shots", "Stop between parts and carry on when you're ready. Done joins the shots into one video, up to an hour long."],
-  ["On its side too", "Turn the phone and the script stays by the lens, with the picture beside it."],
+  ["Record in shots", "Film it a part at a time. Done joins the shots into one video, up to an hour long."],
+  ["On its side too", "Turn the phone and the script moves beside the lens, with the picture next to it."],
 ];
 
 const faqs: [string, ReactNode][] = [
   ["Do I need an account?", "No. There's nothing to sign up for. Open Romy, add a script and press record."],
   [
     "Will people see I'm reading?",
-    "Romy keeps the line you're reading right under the lens, and can show a few words at a time in one spot so your eyes barely move. Before you record, it helps you hold the phone at eye level. Talking around a few points instead of reading every word helps too.",
+    "Romy keeps the line you're reading right under the lens, so your eyes stay close to it. Before you record, it helps you hold the phone at eye level. Talking around a few points instead of reading every word helps too.",
   ],
   ["Can you see my scripts or videos?", "No. They stay on your iPhone. There's no account, no server, no ads and no tracking."],
   [
@@ -136,9 +150,9 @@ export default function Home() {
 
       <section className="mx-auto max-w-5xl px-4 py-14">
         <div className="rounded-3xl bg-forest px-5 py-10 text-center sm:px-12">
-          <h2 className="font-serif text-4xl text-cream sm:text-5xl">Your words stay on your iPhone</h2>
+          <h2 className="font-serif text-4xl text-balance text-cream sm:text-5xl">Open it and start talking</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-sand-deep">
-            There&apos;s no account, no server and no tracking. Speech, captions, the voice and writing help all run on your iPhone, so your scripts and videos never leave it unless you share them.
+            No account to make, nothing to upload. The listening, captions, voice and writing help all happen right on your iPhone, so Romy is ready the moment you are, and your scripts and videos stay with you.
           </p>
           <div className="mt-7 flex justify-center">
             <AppStoreSoon light />
