@@ -15,7 +15,9 @@ const steps = [
 
 // Each picture is a real screen in a phone with one real piece of it lifted out, drawn by the app repo's
 // scripts/store/store-posters.swift in its "web" mode (the same art as the App Store pictures, without their headlines).
-const features: { title: string; underline: string; text: string; art: string; alt: string }[] = [
+type Feature = { title: string; underline: string; text: string; art: string; alt: string };
+
+const features: Feature[] = [
   {
     title: "Look at the camera, not your notes",
     underline: "camera",
@@ -31,25 +33,18 @@ const features: { title: string; underline: string; text: string; art: string; a
     alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
-    title: "Captions in another language",
-    underline: "language",
-    text: "Speak English and caption it in Spanish, or speak Italian and caption it in English. Captions come from what you said, word by word, and the translating happens on your iPhone. Romy offers every language your iPhone can translate into.",
-    art: "/art/2026-12/other-language.png",
-    alt: "A take in Romy with Spanish captions on English speech, one caption shown larger beside the phone",
-  },
-  {
-    title: "Hear it. Then say it",
-    underline: "say it",
-    text: "Pick Repeat and Romy says each sentence clearly in a natural voice, then listens while you say it back. It's a calm way to get the flow and the sounds right, in a new language or for a talk you have to give. Afterwards, hear the words it didn't catch again, slower if you like.",
-    art: "/art/2026-12/repeat.png",
-    alt: "Romy's Repeat practice: a sentence on screen and Your turn, shown larger beside the phone",
-  },
-  {
     title: "Talk around a few points",
     underline: "points",
     text: "Not every video needs a script. Start a line with a dash and it becomes a point. Say it in your own words, and Romy moves on when you start the next one, so you sound like yourself.",
     art: "/art/2026-12/points.png",
     alt: "A few points on Romy's camera, the one being talked about in a soft box",
+  },
+  {
+    title: "Captions in another language",
+    underline: "language",
+    text: "Speak English and caption it in Spanish, or speak Italian and caption it in English. Captions come from what you said, word by word, and the translating happens on your iPhone. Romy offers every language your iPhone can translate into.",
+    art: "/art/2026-12/other-language.png",
+    alt: "A take in Romy with Spanish captions on English speech, one caption shown larger beside the phone",
   },
   {
     title: "Cut the ums. Post it today",
@@ -59,6 +54,40 @@ const features: { title: string; underline: string; text: string; art: string; a
     alt: "A take in Romy offering to make it 5 seconds shorter by cutting pauses, shown larger beside the phone",
   },
 ];
+
+// The same script that follows your voice, used to practice rather than film.
+const practice: Feature[] = [
+  {
+    title: "Hear it. Then say it",
+    underline: "say it",
+    text: "Learning a language or working on an accent? Paste in a lesson, a news story or lines from a show and pick Repeat. Romy says each sentence clearly in a natural voice, then listens while you say it back. Afterwards, hear the words it didn't catch again, slower if you like.",
+    art: "/art/2026-12/repeat.png",
+    alt: "Romy's Repeat practice: a sentence on screen and Your turn, shown larger beside the phone",
+  },
+  {
+    title: "Rehearse every read",
+    underline: "read",
+    text: "For voice actors and narrators. Pick Read and the script follows your voice hands-free, with nothing recorded, as many times as you like. When the read is right, Voiceover records just your voice and saves it as a WAV file.",
+    art: "/art/2026-12/voice-actors.png",
+    alt: "Romy recording a voiceover, the words already read in peach and the timer shown larger beside the phone",
+  },
+];
+
+function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
+  return (
+    <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-16">
+      <div className={`text-center md:text-left ${flip ? "md:order-2" : ""}`}>
+        <h2 className="font-serif text-4xl leading-tight text-balance text-forest sm:text-5xl">
+          <Headline text={feature.title} word={feature.underline} />
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-gray-700">{feature.text}</p>
+      </div>
+      <div className="mx-auto w-full max-w-[330px] md:max-w-[370px]">
+        <Image src={feature.art} alt={feature.alt} width={660} height={1280} className="h-auto w-full" />
+      </div>
+    </section>
+  );
+}
 
 const extras = [
   ["Write it for me", "No script yet? Give it a topic and get one you can change. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
@@ -110,25 +139,29 @@ export default function Home() {
       </section>
 
       {features.map((feature, i) => (
-        <section key={feature.title} className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-16">
-          <div className={`text-center md:text-left ${i % 2 === 1 ? "md:order-2" : ""}`}>
-            <h2 className="font-serif text-4xl leading-tight text-balance text-forest sm:text-5xl">
-              <Headline text={feature.title} word={feature.underline} />
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-gray-700">{feature.text}</p>
-          </div>
-          <div className="mx-auto w-full max-w-[330px] md:max-w-[370px]">
-            <Image src={feature.art} alt={feature.alt} width={660} height={1280} className="h-auto w-full" />
-          </div>
-        </section>
+        <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
       ))}
 
-      <section className="bg-cream py-14">
+      <section className="bg-cream px-4 pt-14 pb-2 text-center">
+        <h2 className="font-serif text-4xl text-balance text-forest sm:text-5xl">
+          <Headline text="More than a teleprompter" word="More" />
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">
+          A script that listens is good for practice too: a new language, an accent, a read you want to get right.
+        </p>
+      </section>
+      <div className="bg-cream">
+        {practice.map((feature, i) => (
+          <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
+        ))}
+      </div>
+
+      <section className="py-14">
         <div className="mx-auto max-w-5xl px-4">
           <h2 className="text-center font-serif text-4xl text-balance text-forest sm:text-5xl">Also in Romy</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {extras.map(([title, text]) => (
-              <div key={title} className="rounded-2xl border border-forest/10 bg-white/70 p-5 shadow-sm">
+              <div key={title} className="rounded-2xl border border-forest/10 bg-cream p-5 shadow-sm">
                 <h3 className="text-lg font-bold text-forest">{title}</h3>
                 <p className="mt-1.5 text-[16px] leading-relaxed text-gray-700">{text}</p>
               </div>
@@ -140,7 +173,7 @@ export default function Home() {
       {/* The one place for prices: Pricing in the header and footer, and the old /pricing address, land here. */}
       <section id="pricing" className="mx-auto max-w-5xl scroll-mt-6 px-4 pt-14 text-center">
         <h2 className="font-serif text-4xl text-balance text-forest sm:text-5xl">
-          <Headline text="Pay yearly, monthly or once." word="once" />
+          <Headline text="A fair price. No catches." word="No catches" />
         </h2>
         <PricingIntro className="mt-4" />
         <div className="mt-8">

@@ -75,8 +75,8 @@ export default function PricingPlans() {
 export function PricingIntro({ className = "" }: { className?: string }) {
   return (
     <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-gray-700 ${className}`}>
-      Every plan has every feature. Start with a free week, or tap <span className="whitespace-nowrap">Not now</span> in
-      the app for {pricing.freeTakes} free takes. One free week per Apple Account.
+      Every plan has every feature. No account, no credits, no watermark. Start with a free week, or tap{" "}
+      <span className="whitespace-nowrap">Not now</span> in the app for {pricing.freeTakes} free takes. One free week per Apple Account.
     </p>
   );
 }
