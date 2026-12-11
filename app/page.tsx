@@ -44,7 +44,8 @@ const features: Feature[] = [
     underline: "language",
     text: "Speak English and caption it in Spanish, or speak Italian and caption it in English. Captions come from what you said, word by word, and the translating happens on your iPhone. Romy offers every language your iPhone can translate into.",
     art: "/art/2026-12/other-language.png",
-    alt: "A take in Romy with Spanish captions on English speech, one caption shown larger beside the phone",
+    // Until the Spanish captions are captured on an iPhone: the real list of languages to caption in.
+    alt: "Romy's captions page with the list of languages to caption in, a few of them shown larger",
   },
   {
     title: "Cut the ums. Post it today",
