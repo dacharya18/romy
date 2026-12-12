@@ -42,7 +42,7 @@ const features: Feature[] = [
   {
     title: "Speak English. Post in Spanish",
     underline: "Spanish",
-    text: "Or French, Hindi, Japanese and many more. The captions come from what you said, translated on your iPhone.",
+    text: "Or French, Japanese and 20+ more. The captions come from what you said, translated on your iPhone.",
     art: "/art/2026-12/other-language-es.png",
     alt: "A take playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
@@ -77,10 +77,10 @@ function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
   return (
     <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-16">
       <div className={`text-center md:text-left ${flip ? "md:order-2" : ""}`}>
-        <h2 className="font-serif text-4xl leading-tight text-balance text-forest sm:text-5xl">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.7rem]">
           <Headline text={feature.title} word={feature.underline} />
         </h2>
-        <p className="mt-4 text-lg leading-relaxed text-gray-700">{feature.text}</p>
+        <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
       </div>
       <div className="mx-auto w-full max-w-[330px] md:max-w-[370px]">
         <Image src={feature.art} alt={feature.alt} width={660} height={1280} className="h-auto w-full" />
@@ -110,7 +110,7 @@ const faqs: [string, ReactNode][] = [
     <>
       {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once} once (US
       prices).{" "}
-      <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>
+      <Link href="/#pricing" className="font-semibold text-peach underline underline-offset-2">See pricing</Link>
     </>,
   ],
   ["Is there an Android or Mac version?", "Not yet. iPhone only for now."],
@@ -121,17 +121,17 @@ export default function Home() {
     <>
       <RotatingHero />
 
-      <section className="bg-cream py-14">
+      <section className="bg-[#121214] py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center font-serif text-4xl text-balance text-forest sm:text-5xl">
+          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
             <Headline text="From script to video in minutes" word="minutes" />
           </h2>
           <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {steps.map(([title, text], i) => (
-              <li key={title} className="rounded-2xl border border-forest/10 bg-white/70 p-6 shadow-sm">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-forest text-base font-bold text-white">{i + 1}</span>
-                <h3 className="mt-4 text-xl font-bold text-forest">{title}</h3>
-                <p className="mt-2 text-[17px] leading-relaxed text-gray-700">{text}</p>
+              <li key={title} className="rounded-2xl border border-white/10 bg-[#17171A] p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-peach text-base font-extrabold text-[#1A120D]">{i + 1}</span>
+                <h3 className="mt-4 text-xl font-bold text-white">{title}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed text-[#BDB6AF]">{text}</p>
               </li>
             ))}
           </ol>
@@ -142,15 +142,15 @@ export default function Home() {
         <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
       ))}
 
-      <section className="bg-cream px-4 pt-14 pb-2 text-center">
-        <h2 className="font-serif text-4xl text-balance text-forest sm:text-5xl">
+      <section className="bg-[#121214] px-4 pt-14 pb-2 text-center">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
           <Headline text="More than a teleprompter" word="More" />
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
           Practice speaking, for a new language or a long read.
         </p>
       </section>
-      <div className="bg-cream">
+      <div className="bg-[#121214]">
         {practice.map((feature, i) => (
           <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
         ))}
@@ -158,12 +158,12 @@ export default function Home() {
 
       <section className="py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center font-serif text-4xl text-balance text-forest sm:text-5xl">Also in Romy</h2>
+          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Also in Romy</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {extras.map(([title, text]) => (
-              <div key={title} className="rounded-2xl border border-forest/10 bg-cream p-5 shadow-sm">
-                <h3 className="text-lg font-bold text-forest">{title}</h3>
-                <p className="mt-1.5 text-[16px] leading-relaxed text-gray-700">{text}</p>
+              <div key={title} className="rounded-2xl border border-white/10 bg-[#17171A] p-5">
+                <h3 className="text-lg font-bold text-white">{title}</h3>
+                <p className="mt-1.5 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
               </div>
             ))}
           </div>
@@ -172,7 +172,7 @@ export default function Home() {
 
       {/* The one place for prices: Pricing in the header and footer, and the old /pricing address, land here. */}
       <section id="pricing" className="mx-auto max-w-5xl scroll-mt-6 px-4 pt-14 text-center">
-        <h2 className="font-serif text-4xl text-balance text-forest sm:text-5xl">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
           <Headline text="A fair price. No catches." word="No catches" />
         </h2>
         <PricingIntro className="mt-4" />
@@ -182,29 +182,29 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="rounded-3xl bg-forest px-5 py-10 text-center sm:px-12">
-          <h2 className="font-serif text-4xl text-balance text-cream sm:text-5xl">Open it and start talking</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-sand-deep">
+        <div className="rounded-3xl border border-peach/40 bg-[#17171A] px-5 py-10 text-center shadow-[0_0_60px_rgba(232,162,124,0.15)] sm:px-12">
+          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Open it and start talking</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
             No account and nothing to upload. Your scripts and videos stay on your iPhone.
           </p>
           <div className="mt-7 flex justify-center">
-            <AppStoreSoon light />
+            <AppStoreSoon />
           </div>
         </div>
       </section>
 
       <section id="faq" className="mx-auto max-w-3xl scroll-mt-6 px-4 py-6">
-        <h2 className="text-center font-serif text-4xl text-balance text-forest sm:text-5xl">Common questions</h2>
+        <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Common questions</h2>
         <div className="mt-6 space-y-3">
           {faqs.map(([question, answer], i) => (
-            <details key={question} open={i < 2} className="group rounded-2xl border border-forest/10 bg-cream p-5 shadow-sm">
-              <summary className="cursor-pointer list-none text-lg font-bold text-forest marker:hidden">
+            <details key={question} open={i < 2} className="group rounded-2xl border border-white/10 bg-[#17171A] p-5">
+              <summary className="cursor-pointer list-none text-lg font-bold text-white marker:hidden">
                 <span className="flex items-center justify-between gap-4">
                   {question}
-                  <span aria-hidden="true" className="text-rust transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-peach transition-transform group-open:rotate-45">+</span>
                 </span>
               </summary>
-              <p className="mt-3 text-[17px] leading-relaxed text-gray-700">{answer}</p>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
             </details>
           ))}
         </div>
