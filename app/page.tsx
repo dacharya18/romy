@@ -42,7 +42,7 @@ const features: Feature[] = [
   {
     title: "Speak English. Post in Spanish",
     underline: "Spanish",
-    text: "Film in one language and caption it in another. The captions come from what you said, translated on your iPhone.",
+    text: "Or French, Hindi, Japanese and many more. The captions come from what you said, translated on your iPhone.",
     art: "/art/2026-12/other-language-es.png",
     alt: "A take playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
