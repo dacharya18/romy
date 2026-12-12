@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://romy.video"),
   title: { default: "Romy: Video Teleprompter for iPhone", template: "%s · Romy" },
   description:
-    "Always know what to say on camera, on video calls and in webinars. Your script sits right under the lens and follows your voice. No sign-up needed.",
+    "Always know what to say on camera, on video calls and in webinars. No more freezing up or starting over: your script sits under the lens and keeps up with you.",
   openGraph: { siteName: "Romy", type: "website", url: "https://romy.video", images: ["/app-icon.png"] },
   appleWebApp: { title: "Romy" },
 };
@@ -24,6 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Visit counts for the website only: no cookies, nothing that identifies anyone. The app has no analytics. */}
+        <Analytics />
       </body>
     </html>
   );

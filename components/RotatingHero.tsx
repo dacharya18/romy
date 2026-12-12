@@ -79,12 +79,12 @@ export default function RotatingHero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-gray-700 sm:text-xl lg:mt-3 lg:max-w-2xl">
-          Your script sits right under the lens and moves as you talk, so you can look at the camera and just say it.
+          No more freezing up or starting over: your script sits under the lens and keeps up with you.
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
           <AppStoreSoon />
-          {/* Not "free": recording needs the free week, a plan or one of the free takes. */}
+          {/* Not "free": recording needs the free week, a plan or one of the free tries. */}
           <p className="text-[15px] font-medium text-gray-600">
             No account or sign-up needed.{" "}
             <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>

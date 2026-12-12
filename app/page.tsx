@@ -26,26 +26,25 @@ const features: Feature[] = [
     alt: "Romy's camera with the script under the lens and the note Eyes level with the lens, shown larger beside the phone",
   },
   {
-    title: "Just talk. It keeps up",
-    underline: "keeps up",
-    text: "No tapping, no chasing a scroll speed. Romy listens and moves the script with you. Slow down, pause, riff for a second, and it waits. The words you've said turn warm, so you always know where you are. Rather have a steady scroll? Tap Auto and pick your speed.",
+    title: "Never lose your place",
+    underline: "place",
+    text: "No more hunting for where you were. Romy listens and moves the script with you: no tapping, no chasing a scroll speed. Slow down, pause, riff for a second, and it waits. The words you've said turn warm, so you always know where you are. Rather have a steady scroll? Tap Auto and pick your speed.",
     art: "/art/2026-12/keeps-up.png",
     alt: "Romy's camera before recording, with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
-    title: "Talk around a few points",
-    underline: "points",
+    title: "Sound like you, not a script",
+    underline: "you",
     text: "The best videos don't sound read. Jot down a few points, each on a line starting with a dash, and talk about them in your own words. Romy keeps your place and moves on when you start the next one.",
     art: "/art/2026-12/points.png",
     alt: "A few points on Romy's camera, the one being talked about in a soft box",
   },
   {
-    title: "Captions in another language",
-    underline: "language",
-    text: "Film in English and post with Spanish captions. Or film in Italian and caption it in English to reach more people. Captions come from what you said, word by word, and the translating happens right on your iPhone, in any language it can translate into.",
-    art: "/art/2026-12/other-language.png",
-    // Until the Spanish captions are captured on an iPhone: the real list of languages to caption in.
-    alt: "Romy's captions page with the list of languages to caption in, a few of them shown larger",
+    title: "Speak English. Post in Spanish",
+    underline: "Spanish",
+    text: "Reach people who don't speak your language. Film in English and post with Spanish captions, or film in Italian and caption it in English. Captions come from what you said, word by word, and the translating happens right on your iPhone, in any language it can translate into.",
+    art: "/art/2026-12/other-language-es.png",
+    alt: "A take playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
   {
     title: "Cut the ums. Post it today",
@@ -59,16 +58,16 @@ const features: Feature[] = [
 // The same script that follows your voice, used to practice rather than film.
 const practice: Feature[] = [
   {
-    title: "Hear it. Then say it",
-    underline: "say it",
-    text: "Learning a language or working on your accent? Paste in a lesson, a news story or a few lines from a show you love, and pick Repeat. Romy says each sentence clearly in a natural voice, then it's your turn. At the end, replay the words it didn't catch, slower if you want.",
+    title: "Speak it with confidence",
+    underline: "confidence",
+    text: "Get comfortable saying it out loud. Learning a language or working on your accent? Paste in a lesson, a news story or a few lines from a show you love, and pick Repeat. Romy says each sentence clearly in a natural voice, then it's your turn. At the end, replay the words it didn't catch, slower if you want.",
     art: "/art/2026-12/repeat.png",
     alt: "Romy's Repeat practice: a sentence on screen and Your turn, shown larger beside the phone",
   },
   {
-    title: "Rehearse every read",
-    underline: "read",
-    text: "For voice actors and narrators. Pick Read and your script follows your voice, hands-free, with nothing recorded, so you can run it as many times as it takes. When the read feels right, switch to Voiceover and record just your voice as a WAV file.",
+    title: "Practice until it flows",
+    underline: "flows",
+    text: "Get a clean read without losing your place. For voice actors and narrators: pick Read and your script follows your voice, hands-free, with nothing recorded, so you can run it as many times as it takes. When the read feels right, switch to Voiceover and record just your voice as a WAV file.",
     art: "/art/2026-12/voice-actors.png",
     alt: "Romy recording a voiceover, the words already read in peach and the timer shown larger beside the phone",
   },
@@ -91,12 +90,12 @@ function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
 }
 
 const extras = [
-  ["Write it for me", "Stuck on a blank page? Give it a topic and get a script you can make your own. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
-  ["A light for your face", "Filming somewhere dark? Tap the sun and your screen becomes a soft light, with your script still on it."],
-  ["Hear it first", "Hear your script read aloud in a natural voice before you record, so you catch the clunky bits early."],
-  ["Over other apps", "Keep your script on screen while you film in another camera app or hop on a video call."],
-  ["Record in shots", "Film it a part at a time. Done joins the shots into one video, up to an hour long."],
-  ["On its side too", "Filming in landscape? The script moves beside the lens and the picture sits next to it."],
+  ["Never stare at a blank page", "Give Write it for me a topic and get a script you can make your own. Improve makes it shorter, simpler or into points. On iPhones with Apple Intelligence."],
+  ["Look good in a dark room", "Filming somewhere dark? Tap the sun and your screen becomes a soft light, with your script still on it."],
+  ["Catch clunky lines early", "Hear your script read aloud in a natural voice before you record, so you catch the clunky bits early."],
+  ["Your notes on every call", "Keep your script on screen while you film in another camera app or hop on a video call."],
+  ["Film it a part at a time", "Record one shot at a time. Done joins the shots into one video, up to an hour long."],
+  ["Film in landscape too", "Phone on its side? The script moves beside the lens and the picture sits next to it."],
 ];
 
 const faqs: [string, ReactNode][] = [
@@ -110,7 +109,7 @@ const faqs: [string, ReactNode][] = [
     "What does it cost?",
     <>
       {pricing.yearly} a year or {pricing.monthly} a month, both with the first {pricing.trialDays} days free, or {pricing.once} once (US
-      prices). Not ready to choose? Tap Not now in the app for {pricing.freeTakes} free takes.{" "}
+      prices). Not ready to choose? Close the plans in the app for {pricing.freeTakes} free tries.{" "}
       <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>
     </>,
   ],
@@ -148,7 +147,7 @@ export default function Home() {
           <Headline text="More than a teleprompter" word="More" />
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">
-          A script that listens turns out to be a great practice partner too.
+          Get comfortable speaking, whether it&apos;s a new language or a long read.
         </p>
       </section>
       <div className="bg-cream">
