@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import AppStoreSoon from "./AppStoreSoon";
 import { Marked } from "./Marked";
@@ -84,11 +83,6 @@ export default function RotatingHero() {
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
           <AppStoreSoon />
-          {/* Not "free": recording needs the free week, a plan or one of the free tries. */}
-          <p className="text-[15px] font-medium text-gray-600">
-            No account or sign-up needed.{" "}
-            <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>
-          </p>
         </div>
 
         <div role="tablist" aria-label="Where Romy helps" className="mt-12 flex rounded-full border lg:mt-6 border-forest/10 bg-cream/80 p-1 shadow-sm">
