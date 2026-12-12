@@ -26,6 +26,11 @@ Write it for me, Improve and post text are written by Apple Intelligence, Apple'
 - **What you publish is yours.** You're responsible for what you say on camera and post, whoever wrote the first draft.
 - **Use it fairly.** Don't use it to make anything illegal, hateful, harassing, sexual, or meant to mislead people, such as pretending to be someone else.
 
+## Credits
+
+- The voice that reads your script aloud is Kokoro-82M by hexgrad (https://huggingface.co/hexgrad/Kokoro-82M), in a Core ML version by aufklarer (https://huggingface.co/aufklarer/Kokoro-82M-CoreML-INT8). How words sound comes from misaki by hexgrad (https://github.com/hexgrad/misaki), with changes by us. Both are used under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0), and a copy comes with the app.
+- The Atkinson font is Atkinson Hyperlegible Next by the Braille Institute of America (https://www.brailleinstitute.org/freefont/), used under the SIL Open Font License 1.1 (https://openfontlicense.org), and a copy comes with the app.
+
 ## Fair use of the app
 
 Don't copy, resell or take apart the app, get around its plans or free tries, or use it to break the law or someone else's rights.
