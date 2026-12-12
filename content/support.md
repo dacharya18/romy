@@ -1,6 +1,6 @@
 # Support
 
-Have a question or run into a problem? Email support@novarasolutions.app and tell us your iPhone model and what happened. Emails started from the app (Settings, then Email support) include its version. Every message is read by a person.
+Have a question or run into a problem? Email romy@novarasolutions.app and tell us your iPhone model and what happened. Emails started from the app (Settings, then Email support) include its version. Every message is read by a person.
 
 ## Getting started
 
@@ -60,4 +60,4 @@ Any iPhone with iOS 26 or later. Write it for me and Improve need Apple Intellig
 
 ## Still need help?
 
-Email support@novarasolutions.app with a short description of what happened, along with your iPhone model and iOS version, and we'll help you sort it out.
+Email romy@novarasolutions.app with a short description of what happened, along with your iPhone model and iOS version, and we'll help you sort it out.

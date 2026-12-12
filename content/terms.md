@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 Romy is an iPhone app made by Novara LLC, a Virginia limited liability company ("we", "us"). By using it you agree to these terms and to Apple's Standard License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Where the two differ, Apple's agreement decides.
 
@@ -55,4 +55,4 @@ These terms are governed by the laws of Virginia, USA, unless your local law say
 
 Novara LLC
 8401 Mayland Dr, Ste A, Richmond, VA 23294-4648, USA
-support@novarasolutions.app
+romy@novarasolutions.app

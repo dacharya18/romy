@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Romy's colours, from the app: forest green, terracotta, rust and peach on a sand page, as on outfika.com. */
+/* Romy's colours. The site wears the app's studio look (owner, 12 Dec 2026): near black, white bold type, peach. */
 @theme {
   --color-forest: #264025;
   --color-forest-dark: #1b2e1a;
@@ -13,12 +13,11 @@
   --color-peach: #e8a27c;
   --color-sage: #82896e;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
 }
 
 body {
-  background: var(--color-sand);
-  color: #1f2937;
+  background: #0b0b0c;
+  color: #f4eee8;
 }
 
 /* The hero's faint dot grid, fading out towards the edges and the bottom. */
@@ -27,7 +26,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image: radial-gradient(circle, rgb(38 64 37 / 0.16) 1.2px, transparent 1.6px);
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.2px, transparent 1.6px);
   background-size: 26px 26px;
   mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, black 30%, transparent 75%);
   pointer-events: none;

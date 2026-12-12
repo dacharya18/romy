@@ -1,19 +1,23 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import AppStoreSoon from "./AppStoreSoon";
 import { Marked } from "./Marked";
 
 /** Each step of the hero: the words that finish "Always know what to say…" (the app's first screen
  *  says the same), the tab under the button, and the real app screen the phone shows for it. */
 const slides = [
-  { words: "on camera", tab: "Video", screen: "/screens/2026-12c/camera.png", alt: "Romy's camera while filming: the script on a see-through panel right under the lens, the words already said in peach" },
-  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12c/call.png", alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
-  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12c/webinar.png", alt: "The opening of a webinar in Romy, the words already said in peach" },
+  { words: "on camera", tab: "Video", screen: "/screens/2026-12-12/camera-sharp.png", illustration: true, alt: "Romy's camera while filming: a woman talking to the camera (an illustration, made with AI), the script on a see-through panel right under the lens, the words already said in peach" },
+  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12c/call.png", illustration: false, alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
+  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12c/webinar.png", illustration: false, alt: "The opening of a webinar in Romy, the words already said in peach" },
 ] as const;
 
 const stepMs = 2000;
+
+/** "Always know what to say" lights up a word at a time once, as if read out on the camera, then
+ *  settles (owner, 12 Dec 2026, the studio look). The app's first screen does the same. */
+const opening = ["Always", "know", "what", "to", "say"];
 
 /** The view a link asks for, e.g. romy.video/?view=calls, or -1. Read from the address, which
  *  doesn't change while the page is open; -1 on the server. */
@@ -43,6 +47,14 @@ export default function RotatingHero() {
   const index = picked ?? (linked >= 0 ? linked : step);
   const auto = picked === null && linked < 0;
   const pick = (i: number) => setPicked(i);
+  const [lit, setLit] = useState(-1);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timers = opening.map((_, i) => window.setTimeout(() => setLit(i), 500 + i * 240));
+    timers.push(window.setTimeout(() => setLit(-1), 500 + opening.length * 240 + 800));
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, []);
 
   useEffect(() => {
     if (!auto) return;
@@ -57,8 +69,13 @@ export default function RotatingHero() {
   return (
     <section className="hero-dots relative overflow-hidden">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-14 text-center sm:pt-20 lg:pt-10">
-        <h1 className="font-serif text-5xl leading-[1.04] text-balance text-forest sm:text-7xl lg:text-[4.3rem]">
-          Always know what to say
+        <h1 className="text-[2.85rem] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance text-white sm:text-[4.1rem] lg:text-[4rem]">
+          {opening.map((word, i) => (
+            <Fragment key={word}>
+              {i > 0 && " "}
+              <span className="transition-colors duration-200 motion-reduce:transition-none" style={{ color: i <= lit ? "#E8A27C" : undefined }}>{word}</span>
+            </Fragment>
+          ))}
           <span className="sr-only"> on camera, on video calls and in webinars.</span>
           <span aria-hidden="true" className="grid justify-items-center">
             {slides.map((slide, i) => (
@@ -71,13 +88,13 @@ export default function RotatingHero() {
                 }}
               >
                 {/* Re-keyed when it comes round again, so its line draws in each time. */}
-                <Marked draw key={i === index ? `on-${index}` : "off"}>{slide.words}</Marked>.
+                <Marked draw after="." key={i === index ? `on-${index}` : "off"}>{slide.words}</Marked>
               </span>
             ))}
           </span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-gray-700 sm:text-xl lg:mt-3 lg:max-w-2xl">
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3 lg:max-w-2xl">
           The smart teleprompter for iPhone. It follows your voice, so you never freeze or start over.
         </p>
 
@@ -85,7 +102,7 @@ export default function RotatingHero() {
           <AppStoreSoon />
         </div>
 
-        <div role="tablist" aria-label="Where Romy helps" className="mt-12 flex rounded-full border lg:mt-6 border-forest/10 bg-cream/80 p-1 shadow-sm">
+        <div role="tablist" aria-label="Where Romy helps" className="mt-12 flex rounded-full border lg:mt-6 border-white/10 bg-white/[0.06] p-1">
           {slides.map((slide, i) => (
             <button
               key={slide.tab}
@@ -95,7 +112,7 @@ export default function RotatingHero() {
               aria-controls="hero-phone"
               onClick={() => pick(i)}
               className={`min-h-11 rounded-full px-4 text-[15px] font-semibold transition-colors sm:px-6 ${
-                i === index ? "bg-white text-forest shadow-sm" : "text-gray-600 hover:text-forest"
+                i === index ? "bg-peach text-[#1A120D]" : "text-[#BDB6AF] hover:text-white"
               }`}
             >
               {slide.tab}
@@ -114,11 +131,11 @@ export default function RotatingHero() {
                 key={slide.screen}
                 aria-hidden={place !== 0}
                 onClick={side ? () => pick(i) : undefined}
-                className={`col-start-1 row-start-1 transition-[translate,rotate,scale,opacity] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                className={`relative col-start-1 row-start-1 transition-[translate,rotate,scale,opacity] duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
                   placeClass[place === 0 ? "center" : place === 1 ? "right" : place === slides.length - 1 ? "left" : "back"]
                 } ${side ? "cursor-pointer" : ""}`}
               >
-                <div className="rounded-[2.6rem] bg-[#161616] p-2.5 shadow-xl shadow-forest/20">
+                <div className="rounded-[2.6rem] bg-[#1A1A1D] p-2.5 shadow-[0_0_0_1px_#2A2A2E,0_30px_90px_rgba(232,162,124,0.2)]">
                   {/* Dark while the screen loads, like the camera, never a white flash. */}
                   <div className="relative overflow-hidden rounded-[2.1rem] bg-[#161616]">
                   {/* The Dynamic Island, where the iPhone has it, so the screen reads as a phone. */}
@@ -134,6 +151,10 @@ export default function RotatingHero() {
                   />
                   </div>
                 </div>
+                {/* She's made with AI (owner, 12 Dec 2026), so her phone says so. */}
+                {slide.illustration && (
+                  <span className="absolute -top-1.5 -right-3 rounded-full bg-[#2A2A2E] px-2 py-0.5 text-[10px] font-bold text-white">Illustration</span>
+                )}
               </div>
             );
           })}

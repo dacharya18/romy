@@ -33,7 +33,7 @@ const plans = [
 
 function Tick() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-rust">
+    <svg aria-hidden="true" viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-peach">
       <path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -44,18 +44,18 @@ export default function PricingPlans() {
   return (
     <div className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
       {plans.map((plan) => (
-        <div key={plan.name} className="flex flex-col rounded-2xl border border-forest/10 bg-white p-6 text-left shadow-sm">
-          <h3 className="text-sm font-semibold tracking-wider text-rust uppercase">{plan.name}</h3>
+        <div key={plan.name} className="flex flex-col rounded-2xl border border-white/10 bg-[#17171A] p-6 text-left">
+          <h3 className="text-sm font-semibold tracking-wider text-peach uppercase">{plan.name}</h3>
           <p className="mt-3 flex items-baseline gap-2">
-            <span className="font-serif text-6xl leading-none text-forest">{plan.price}</span>
-            <span className="text-lg text-gray-600">{plan.per}</span>
+            <span className="text-5xl leading-none font-extrabold tracking-tight text-white">{plan.price}</span>
+            <span className="text-lg text-[#A9A29B]">{plan.per}</span>
           </p>
           <p className="mt-4">
-            <span className="inline-flex rounded-full bg-terracotta/10 px-3 py-1 text-[14px] font-semibold text-rust">{plan.tag}</span>
+            <span className="inline-flex rounded-full bg-peach/15 px-3 py-1 text-[14px] font-semibold text-peach">{plan.tag}</span>
           </p>
           <ul className="mt-5 space-y-2.5">
             {plan.points.map((point) => (
-              <li key={point} className="flex gap-2.5 text-[16px] leading-relaxed text-gray-700">
+              <li key={point} className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]">
                 <Tick />
                 {point}
               </li>
@@ -70,7 +70,7 @@ export default function PricingPlans() {
 /** Every plan has every feature. The free tries aren't sold here (owner, 12 Dec 2026): they're in the app and the terms. */
 export function PricingIntro({ className = "" }: { className?: string }) {
   return (
-    <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-gray-700 ${className}`}>
+    <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] ${className}`}>
       Every feature in every plan. Try it free for a week.
     </p>
   );

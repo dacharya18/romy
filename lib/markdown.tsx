@@ -19,16 +19,16 @@ function inline(text: string, key: string): ReactNode[] {
     if (words && address) {
       const own = address.includes("romy.video");
       parts.push(
-        <a key={`${key}-${at}`} href={address} className="font-semibold text-rust underline underline-offset-2"
+        <a key={`${key}-${at}`} href={address} className="font-semibold text-peach underline underline-offset-2"
            {...(own ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{words}</a>,
       );
-    } else if (bold) parts.push(<strong key={`${key}-${at}`} className="font-bold text-forest">{bold.slice(2, -2)}</strong>);
-    else if (email) parts.push(<a key={`${key}-${at}`} href={`mailto:${email}`} className="font-semibold text-rust underline underline-offset-2">{email}</a>);
+    } else if (bold) parts.push(<strong key={`${key}-${at}`} className="font-bold text-white">{bold.slice(2, -2)}</strong>);
+    else if (email) parts.push(<a key={`${key}-${at}`} href={`mailto:${email}`} className="font-semibold text-peach underline underline-offset-2">{email}</a>);
     else if (url) {
       const href = url.startsWith("http") ? url : `https://${url}`;
       const own = href.includes("romy.video");
       parts.push(
-        <a key={`${key}-${at}`} href={href} className="font-semibold text-rust underline underline-offset-2"
+        <a key={`${key}-${at}`} href={href} className="font-semibold text-peach underline underline-offset-2"
            {...(own ? {} : { target: "_blank", rel: "noopener noreferrer" })}>{url.replace(/[.,]$/, "")}</a>,
       );
     }
@@ -42,19 +42,19 @@ function inline(text: string, key: string): ReactNode[] {
 export function Markdown({ source }: { source: string }) {
   const blocks = source.trim().split(/\n\s*\n/);
   return (
-    <div className="space-y-5 text-[17px] leading-relaxed text-gray-700">
+    <div className="space-y-5 text-[17px] leading-relaxed text-[#BDB6AF]">
       {blocks.map((block, i) => {
         const key = `b${i}`;
         if (block.startsWith("# ")) {
-          return <h1 key={key} className="font-serif text-5xl leading-tight text-balance text-forest sm:text-6xl">{block.slice(2)}</h1>;
+          return <h1 key={key} className="text-[2.6rem] leading-tight font-extrabold tracking-tight text-balance text-white sm:text-5xl">{block.slice(2)}</h1>;
         }
         if (block.startsWith("## ")) {
-          return <h2 key={key} className="pt-4 font-serif text-3xl text-forest">{block.slice(3)}</h2>;
+          return <h2 key={key} className="pt-4 text-2xl font-extrabold tracking-tight text-white">{block.slice(3)}</h2>;
         }
         const lines = block.split("\n");
         if (lines.every((line) => line.startsWith("- "))) {
           return (
-            <ul key={key} className="list-disc space-y-2 pl-6 marker:text-terracotta">
+            <ul key={key} className="list-disc space-y-2 pl-6 marker:text-peach">
               {lines.map((line, j) => <li key={j}>{inline(line.slice(2), `${key}-${j}`)}</li>)}
             </ul>
           );
