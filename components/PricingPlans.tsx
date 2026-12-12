@@ -7,9 +7,9 @@ const plans = [
     per: "a year",
     tag: `${pricing.trialDays} days free`,
     points: [
-      `Free for the first ${pricing.trialDays} days, then ${pricing.yearly} a year.`,
+      `Then ${pricing.yearly} a year.`,
       "About $2.50 a month.",
-      "Renews automatically. Cancel any time in your iPhone's Settings.",
+      "Cancel anytime in Settings.",
     ],
   },
   {
@@ -18,8 +18,8 @@ const plans = [
     per: "a month",
     tag: `${pricing.trialDays} days free`,
     points: [
-      `Free for the first ${pricing.trialDays} days, then ${pricing.monthly} a month.`,
-      "Renews automatically. Cancel any time in your iPhone's Settings.",
+      `Then ${pricing.monthly} a month.`,
+      "Cancel anytime in Settings.",
     ],
   },
   {
@@ -28,9 +28,7 @@ const plans = [
     per: "once",
     tag: "No subscription",
     points: [
-      "Every feature, yours for good.",
-      "Nothing renews, and there's nothing to cancel.",
-      "Comes back on a new iPhone with Restore.",
+      "Pay once, yours for good.",
     ],
   },
 ];
@@ -75,8 +73,8 @@ export default function PricingPlans() {
 export function PricingIntro({ className = "" }: { className?: string }) {
   return (
     <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-gray-700 ${className}`}>
-      Every plan gets every feature. No account, no credits, no watermark, no weekly plan. Try it free for a week, or close the plans in the app for{" "}
-      {pricing.freeTakes} free tries. One free week per Apple Account.
+      Every feature in every plan. No account, no watermark. Try it free for a week, or close the plans in the app for{" "}
+      {pricing.freeTakes} free tries.
     </p>
   );
 }

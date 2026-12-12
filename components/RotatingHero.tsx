@@ -79,7 +79,7 @@ export default function RotatingHero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-gray-700 sm:text-xl lg:mt-3 lg:max-w-2xl">
-          No more freezing up or starting over: your script sits under the lens and keeps up with you.
+          The smart teleprompter for iPhone. It follows your voice, so you never freeze or start over.
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">

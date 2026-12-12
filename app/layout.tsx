@@ -11,9 +11,9 @@ const instrument = Instrument_Serif({ variable: "--font-instrument", subsets: ["
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://romy.video"),
-  title: { default: "Romy: Video Teleprompter for iPhone", template: "%s · Romy" },
+  title: { default: "Romy: Smart Teleprompter for iPhone", template: "%s · Romy" },
   description:
-    "Always know what to say on camera, on video calls and in webinars. No more freezing up or starting over: your script sits under the lens and keeps up with you.",
+    "The smart teleprompter for iPhone. It follows your voice, so you always know what to say on camera, on video calls and in webinars.",
   openGraph: { siteName: "Romy", type: "website", url: "https://romy.video", images: ["/app-icon.png"] },
   appleWebApp: { title: "Romy" },
 };
