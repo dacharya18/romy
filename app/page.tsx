@@ -108,8 +108,8 @@ const faqs: [string, ReactNode][] = [
   [
     "What does it cost?",
     <>
-      {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once} once (US prices). Or
-      close the plans in the app for {pricing.freeTakes} free tries.{" "}
+      {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once} once (US
+      prices).{" "}
       <Link href="/#pricing" className="font-semibold text-rust underline underline-offset-2">See pricing</Link>
     </>,
   ],

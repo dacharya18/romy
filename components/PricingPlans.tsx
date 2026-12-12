@@ -7,7 +7,6 @@ const plans = [
     per: "a year",
     tag: `${pricing.trialDays} days free`,
     points: [
-      `Then ${pricing.yearly} a year.`,
       "About $2.50 a month.",
       "Cancel anytime in Settings.",
     ],
@@ -18,7 +17,6 @@ const plans = [
     per: "a month",
     tag: `${pricing.trialDays} days free`,
     points: [
-      `Then ${pricing.monthly} a month.`,
       "Cancel anytime in Settings.",
     ],
   },
@@ -69,12 +67,11 @@ export default function PricingPlans() {
   );
 }
 
-/** "Every plan has every feature. Start with a free week, or close the plans in the app for 5 free tries." */
+/** Every plan has every feature. The free tries aren't sold here (owner, 12 Dec 2026): they're in the app and the terms. */
 export function PricingIntro({ className = "" }: { className?: string }) {
   return (
     <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-gray-700 ${className}`}>
-      Every feature in every plan. No account, no watermark. Try it free for a week, or close the plans in the app for{" "}
-      {pricing.freeTakes} free tries.
+      Every feature in every plan. Try it free for a week.
     </p>
   );
 }
