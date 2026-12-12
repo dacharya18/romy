@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import Footer from "@/components/Footer";
@@ -24,6 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        {/* Visit counts for the website only: no cookies, nothing that identifies anyone. The app has no analytics. */}
+        <Analytics />
       </body>
     </html>
   );

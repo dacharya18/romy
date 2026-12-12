@@ -8,7 +8,8 @@ Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia 
 
 - Your scripts, videos and voice recordings stay on your iPhone. We never receive them.
 - There's no account and no login.
-- The app and the website have no analytics, ads, tracking or cookies.
+- The app has no analytics, ads, tracking or cookies.
+- The website counts visits with Vercel Web Analytics, which uses no cookies and doesn't identify you.
 - The only personal data we may hold is an email you send us.
 
 ## What stays on your iPhone
@@ -52,6 +53,7 @@ You can change these in iOS Settings at any time.
 - **Purchases:** Apple handles payment. We never see your name, Apple Account or card. Apple's sales reports don't identify you.
 - **App Store statistics:** totals such as downloads and crash counts, from people who chose to share them. We can't link these to you.
 - **The website:** romy.video is hosted by Vercel. To deliver pages and keep the site secure, Vercel processes technical data such as your IP address, browser and the page you asked for, and keeps it in logs for a short time. We don't use it to identify you.
+- **Website visit counts:** romy.video uses Vercel Web Analytics to count visits: the pages read, the site that sent you, and your country, browser and type of device. It uses no cookies and doesn't keep your IP address, so we only ever see totals that don't identify you. The app has none of this. There are no cookies, ads or tracking on the website.
 - **Support emails:** your address and what you write. Emails started in the app include its version. We use them to reply and fix problems, and keep them up to 12 months, or less if you ask.
 
 We don't sell or share personal data.
