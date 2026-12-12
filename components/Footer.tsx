@@ -10,7 +10,7 @@ export default function Footer() {
           <Link href="/support" className="hover:text-sun">Support</Link>
           <Link href="/privacy" className="hover:text-sun">Privacy Policy</Link>
           <Link href="/terms" className="hover:text-sun">Terms of Use</Link>
-          <a href="mailto:support@novarasolutions.app" className="hover:text-sun">support@novarasolutions.app</a>
+          <a href="mailto:romy@novarasolutions.app" className="hover:text-sun">romy@novarasolutions.app</a>
         </div>
       </div>
     </footer>

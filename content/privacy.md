@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia limited liability company ("we", "us").
 
@@ -60,7 +60,7 @@ We don't sell or share personal data.
 
 ## Your rights
 
-You can see, change and delete everything in the app yourself. To see, correct or delete an email you sent us, write to support@novarasolutions.app. We answer within 30 days. If you disagree with our answer, you can contact your data protection authority or state attorney general.
+You can see, change and delete everything in the app yourself. To see, correct or delete an email you sent us, write to romy@novarasolutions.app. We answer within 30 days. If you disagree with our answer, you can contact your data protection authority or state attorney general.
 
 ## Children
 
@@ -74,4 +74,4 @@ If this policy changes, we'll update the date at the top.
 
 Novara LLC
 8401 Mayland Dr, Ste A, Richmond, VA 23294-4648, USA
-support@novarasolutions.app
+romy@novarasolutions.app

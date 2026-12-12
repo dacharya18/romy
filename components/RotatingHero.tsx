@@ -9,7 +9,7 @@ import { Sticker } from "./Marked";
  *  says the same), the tab under the button, and the real app screen the phone shows for it. The
  *  woman on the camera is made with AI, so that phone is labelled Illustration (owner, 12 Dec 2026). */
 const slides = [
-  { words: "on camera", tab: "Video", screen: "/screens/2026-12-12/camera.png", illustration: true, alt: "Romy's camera while filming: a woman talking to the camera (an illustration, made with AI), the script on a see-through panel right under the lens, the words already said in peach" },
+  { words: "on camera", tab: "Video", screen: "/screens/2026-12-12/camera-calm.png", illustration: true, alt: "Romy's camera while filming: a woman talking to the camera (an illustration, made with AI), the script on a see-through panel right under the lens, the words already said in peach" },
   { words: "on video calls", tab: "Calls", screen: "/screens/2026-12c/call.png", illustration: false, alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
   { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12c/webinar.png", illustration: false, alt: "The opening of a webinar in Romy, the words already said in peach" },
 ] as const;
@@ -123,10 +123,9 @@ export default function RotatingHero() {
         </div>
 
         {/* The phones: the view picked in the middle, the ones before and after it either side
-            (on wider screens), all gliding one step left with each change. A tilted orange card
-            sits behind the middle one, with two stickers over its edges. */}
+            (on wider screens), all gliding one step left with each change. Two stickers sit on its
+            edges, clear of her face: one on the empty strip under the words, one on the bottom corner. */}
         <div id="hero-phone" className="relative mt-10 grid w-[290px] sm:w-[320px] lg:mt-8 lg:w-[340px]">
-          <div aria-hidden="true" className="absolute inset-x-[-12px] top-[34px] bottom-[-22px] rotate-[4deg] rounded-[2.8rem] bg-pop" />
           {slides.map((slide, i) => {
             const place = (i - index + slides.length) % slides.length;
             const side = place === 1 || place === slides.length - 1;
@@ -161,8 +160,8 @@ export default function RotatingHero() {
               </div>
             );
           })}
-          <Sticker edged className="absolute top-[45%] -left-8 z-40 -rotate-6 bg-white sm:-left-12">Waits when you pause</Sticker>
-          <Sticker edged className="absolute top-[72%] -right-7 z-40 rotate-[5deg] bg-sun sm:-right-12">Ums cut in one tap</Sticker>
+          <Sticker edged className="absolute top-[37.5%] -left-8 z-40 -rotate-6 bg-white sm:-left-12">Waits when you pause</Sticker>
+          <Sticker edged className="absolute -bottom-4 -right-7 z-40 rotate-[5deg] bg-sun sm:-right-12">Ums cut in one tap</Sticker>
         </div>
       </div>
     </section>
