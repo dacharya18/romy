@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Markdown, readContent } from "@/lib/markdown";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMeta(
+  "Privacy Policy",
+  "Romy keeps your scripts, videos and recordings on your iPhone. The app has no account and no analytics. Here is what the app and romy.video handle.",
+  "/privacy",
+);
 
 export default function Page() {
   return (

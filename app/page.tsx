@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -6,6 +7,9 @@ import { Headline } from "@/components/Marked";
 import PricingPlans, { PricingIntro } from "@/components/PricingPlans";
 import RotatingHero from "@/components/RotatingHero";
 import { pricing } from "@/lib/pricing";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const steps = [
   ["Add your script", "Paste it, type it, or get a first draft from a topic."],
@@ -121,7 +125,8 @@ const extras = [
   ["Film in landscape too", "Turn the phone and the script moves beside the lens."],
 ];
 
-const faqs: [string, ReactNode][] = [
+// The answers as plain words too, for search engines (FAQPage below). Only true, checked answers.
+const faqs: [string, ReactNode, string?][] = [
   ["Do I need an account?", "No. Open Romy, add a script and hit record."],
   [
     "Will people see I'm reading?",
@@ -135,13 +140,53 @@ const faqs: [string, ReactNode][] = [
       prices).{" "}
       <Link href="/#pricing" className="font-semibold text-peach underline underline-offset-2">See pricing</Link>
     </>,
+    `${pricing.yearly} a year or ${pricing.monthly} a month, each with ${pricing.trialDays} days free, or ${pricing.once} once (US prices).`,
+  ],
+  [
+    "Can I post my videos to TikTok, Instagram or YouTube?",
+    "Yes. Film upright or with your iPhone on its side, add captions if you like, then share the video to any app from your iPhone's share sheet.",
+  ],
+  [
+    "Which languages does it follow?",
+    "We test English, Spanish, French, German, Italian, Portuguese, Japanese, Korean, Chinese and Hindi. Other languages work where your iPhone supports them.",
   ],
   ["Is there an Android or Mac version?", "Not yet. iPhone only for now."],
 ];
 
+/** What the page is about, in the words search engines read (schema.org). No ratings or reviews until there are real
+ *  ones; prices and the App Store link go in once Romy is out. */
+const structured = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${site}/#novara`, name: "Novara LLC", email: "romy@novarasolutions.app", brand: { "@type": "Brand", name: "Romy" } },
+    { "@type": "WebSite", "@id": `${site}/#website`, url: site, name: "Romy", publisher: { "@id": `${site}/#novara` }, inLanguage: "en" },
+    {
+      "@type": "MobileApplication",
+      name: "Romy",
+      alternateName: "Romy Teleprompter",
+      url: site,
+      image: `${site}/app-icon.png`,
+      operatingSystem: "iOS 26 or later",
+      applicationCategory: "MultimediaApplication",
+      description:
+        "A teleprompter app for iPhone that follows your voice. The script sits right under the camera and scrolls as you talk, for videos, video calls and webinars, with captions in 20+ languages and practice modes for speaking.",
+      publisher: { "@id": `${site}/#novara` },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([question, answer, plain]) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: plain ?? String(answer) },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
       <RotatingHero />
 
       <section className="bg-[#121214] py-14">

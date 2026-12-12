@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Markdown, readContent } from "@/lib/markdown";
+import { pageMeta } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Support", alternates: { canonical: "/support" } };
+export const metadata: Metadata = pageMeta(
+  "Support",
+  "Help with Romy, the teleprompter app for iPhone: answers to common questions, plans and refunds, and how to reach a person by email.",
+  "/support",
+);
 
 export default function Page() {
   return (
