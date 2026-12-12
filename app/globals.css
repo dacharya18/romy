@@ -1,32 +1,49 @@
 @import "tailwindcss";
 
-/* Romy's colours: Bright pop (owner, 12 Dec 2026, picked from a canvas of three, the same as the app's
-   first screens). Cream, black ink, an orange-red block behind the words that change, yellow stickers. */
+/* Romy's colours. The site wears the app's studio look (owner, 12 Dec 2026): near black, white bold type, peach. */
 @theme {
-  --color-paper: #fff6ec;
-  --color-ink: #111111;
-  --color-muted: #3b3631;
-  --color-pop: #e2582a;
-  --color-sun: #ffd36e;
-  --color-blush: #ffc2a6;
+  --color-forest: #264025;
+  --color-forest-dark: #1b2e1a;
+  --color-terracotta: #a86545;
+  --color-terracotta-dark: #9a5d40;
+  --color-rust: #9a5a3b;
+  --color-sand: #f2ebe1;
+  --color-sand-deep: #ddcbb7;
+  --color-cream: #fbf8f2;
   --color-peach: #e8a27c;
-  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-sage: #82896e;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: #0b0b0c;
+  color: #f4eee8;
 }
 
-/* Black buttons sit on an orange edge and press into it. */
-.pop-button {
-  box-shadow: 0 5px 0 var(--color-pop);
-  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+/* The hero's faint dot grid, fading out towards the edges and the bottom. */
+.hero-dots::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.2px, transparent 1.6px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 55% at 50% 30%, black 30%, transparent 75%);
+  pointer-events: none;
 }
-.pop-button:hover {
-  transform: translateY(2px);
-  box-shadow: 0 3px 0 var(--color-pop);
+.hero-dots {
+  isolation: isolate;
+}
+
+/* The hand-drawn line under the hero's changing words draws itself in. */
+.marker-draw {
+  stroke-dasharray: 100;
+  animation: marker-draw 0.7s 0.15s ease-out both;
+}
+@keyframes marker-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pop-button { transition: none; }
+  .marker-draw { animation: none; }
 }

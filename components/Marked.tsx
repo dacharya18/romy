@@ -1,12 +1,18 @@
-/** Words with a yellow highlighter swipe behind them, as in Bright pop. `after` is punctuation that
- *  follows the words, kept on their line. */
-export function Marked({ children, after = "" }: { children: string; after?: string }) {
+
+/** Words with a hand-drawn peach line under them, like the app's headings. `draw` makes the
+ *  line draw itself in (used when the hero's words change). `after` is punctuation that follows the
+ *  words, kept on their line. */
+export function Marked({ children, draw = false, after = "" }: { children: string; draw?: boolean; after?: string }) {
   return (
-    <span className="whitespace-nowrap">
-      <span className="box-decoration-clone bg-[linear-gradient(transparent_52%,var(--color-sun)_52%,var(--color-sun)_94%,transparent_94%)] px-[0.06em]">
-        {children}
-      </span>
-      {after}
+    <span className="relative inline whitespace-nowrap">
+      {children}
+      {/* The bold font leaves a wide gap before a full stop or comma: pulled in a little. */}
+      {after && <span className="ml-[-0.08em]">{after}</span>}
+      <svg aria-hidden="true" viewBox="0 0 100 16" preserveAspectRatio="none"
+           className="pointer-events-none absolute -bottom-[0.14em] left-[-3%] h-[0.26em] w-[106%] overflow-visible">
+        <path d="M3 11 C 30 15, 65 8, 97 5" fill="none" stroke="#E8A27C" strokeOpacity="0.9" strokeWidth="5"
+              strokeLinecap="round" pathLength={100} className={draw ? "marker-draw" : undefined} />
+      </svg>
     </span>
   );
 }
@@ -23,14 +29,5 @@ export function Headline({ text, word }: { text: string; word: string }) {
       <Marked after={stuck}>{word}</Marked>
       {rest.slice(stuck.length)}
     </>
-  );
-}
-
-/** A tilted sticker: words on a colour, with or without a black edge. */
-export function Sticker({ children, edged = false, className = "" }: { children: string; edged?: boolean; className?: string }) {
-  return (
-    <span className={`inline-block px-3.5 py-1.5 text-[15px] font-extrabold text-ink ${edged ? "rounded-[14px] border-2 border-ink" : "rounded-full"} ${className}`}>
-      {children}
-    </span>
   );
 }

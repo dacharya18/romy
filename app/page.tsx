@@ -13,6 +13,29 @@ const steps = [
   ["Post it", "Add captions, then save or share."],
 ];
 
+// Each step has its own colour and sign, so the three read as three moves (owner, 12 Dec 2026: they all
+// looked the same). Dark words on every colour, well past AA.
+const stepLooks = [
+  { card: "bg-peach", icon: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M8 13h8M8 17h5" />
+    </>
+  ) },
+  { card: "bg-sand", icon: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="4.5" fill="#D64532" stroke="none" />
+    </>
+  ) },
+  { card: "bg-sage", icon: (
+    <>
+      <path d="M12 3v12M7 8l5-5 5 5" />
+      <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+    </>
+  ) },
+];
+
 // Each picture is a real screen in a phone with one real piece of it lifted out, drawn by the app repo's
 // scripts/store/store-posters.swift in its "web" mode (the same art as the App Store pictures, without their headlines).
 type Feature = { title: string; underline: string; text: string; art: string; alt: string };
@@ -22,35 +45,35 @@ const features: Feature[] = [
     title: "Look at the camera, not your notes",
     underline: "camera",
     text: "The line you're reading sits right under the lens, so your eyes stay on your viewers. Romy also tells you when the phone is at eye level.",
-    art: "/art/2026-12-12/eye-line.png",
+    art: "/art/2026-12-12-v2/eye-line.png",
     alt: "Romy's camera with the script under the lens over a woman's face (an illustration, made with AI) and the note Eyes level with the lens, shown larger beside the phone",
   },
   {
     title: "Never lose your place",
     underline: "place",
     text: "Romy listens and scrolls with you. Pause or go off script and it waits. Rather have a steady scroll? Pick Auto and set the speed.",
-    art: "/art/2026-12-12/keeps-up.png",
+    art: "/art/2026-12-12-v2/keeps-up.png",
     alt: "Romy's camera before recording, a woman on it (an illustration, made with AI), with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
     title: "Sound like you, not a script",
     underline: "you",
     text: "Write a few points instead of every word and talk around them. Romy moves on when you start the next one.",
-    art: "/art/2026-12-12/points.png",
+    art: "/art/2026-12-12-v2/points.png",
     alt: "A few points on Romy's camera over a woman filming (an illustration, made with AI), the one being talked about in a soft box, shown larger",
   },
   {
     title: "Speak English. Post in Spanish",
     underline: "Spanish",
     text: "Or French, Japanese and 20+ more. The captions come from what you said, translated on your iPhone.",
-    art: "/art/2026-12/other-language-es.png",
-    alt: "A take playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
+    art: "/art/2026-12-12-v2/other-language-es.png",
+    alt: "A take of a woman (an illustration, made with AI) playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
   {
     title: "Cut the ums. Post it today",
     underline: "today",
     text: "Cut the pauses, \"um\"s and false starts in one tap. Add captions and it's ready to post.",
-    art: "/art/2026-12-12/cut-ums.png",
+    art: "/art/2026-12-12-v2/cut-ums.png",
     alt: "A take of a woman (an illustration, made with AI) in Romy, offering to make it 5 seconds shorter by cutting pauses, shown larger beside the phone",
   },
 ];
@@ -77,10 +100,10 @@ function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
   return (
     <section className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-14 md:grid-cols-2 md:gap-16">
       <div className={`text-center md:text-left ${flip ? "md:order-2" : ""}`}>
-        <h2 className="text-[2.15rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-ink sm:text-5xl">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.7rem]">
           <Headline text={feature.title} word={feature.underline} />
         </h2>
-        <p className="mt-4 text-lg leading-relaxed font-medium text-muted">{feature.text}</p>
+        <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
       </div>
       <div className="mx-auto w-full max-w-[330px] md:max-w-[370px]">
         <Image src={feature.art} alt={feature.alt} width={660} height={1280} className="h-auto w-full" />
@@ -110,32 +133,33 @@ const faqs: [string, ReactNode][] = [
     <>
       {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once} once (US
       prices).{" "}
-      <Link href="/#pricing" className="font-bold text-ink underline decoration-pop decoration-2 underline-offset-2">See pricing</Link>
+      <Link href="/#pricing" className="font-semibold text-peach underline underline-offset-2">See pricing</Link>
     </>,
   ],
   ["Is there an Android or Mac version?", "Not yet. iPhone only for now."],
 ];
-
-// The three steps' cards take turns of Bright pop's colours.
-const stepColors = ["bg-sun", "bg-white", "bg-blush"];
-const extraColors = ["bg-white", "bg-sun", "bg-white", "bg-blush", "bg-white", "bg-sun"];
-const heading = "text-[2.15rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-ink sm:text-5xl";
 
 export default function Home() {
   return (
     <>
       <RotatingHero />
 
-      <section className="border-y-2 border-ink bg-white py-14">
+      <section className="bg-[#121214] py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className={`text-center ${heading}`}>
+          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
             <Headline text="From script to video in minutes" word="minutes" />
           </h2>
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <ol className="mt-8 grid gap-5 md:grid-cols-3">
             {steps.map(([title, text], i) => (
-              <li key={title} className={`rounded-[22px] border-2 border-ink p-6 ${stepColors[i]}`}>
-                <h3 className="text-xl font-extrabold text-ink">{i + 1}. {title}</h3>
-                <p className="mt-1.5 text-[17px] leading-relaxed font-medium text-ink">{text}</p>
+              <li key={title} className={`rounded-2xl p-6 text-[#1A120D] ${stepLooks[i].card}`}>
+                <div className="flex items-center justify-between">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0b0b0c] text-base font-extrabold text-white">{i + 1}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
+                    {stepLooks[i].icon}
+                  </svg>
+                </div>
+                <h3 className="mt-4 text-xl font-extrabold">{title}</h3>
+                <p className="mt-2 text-[17px] leading-relaxed font-medium">{text}</p>
               </li>
             ))}
           </ol>
@@ -146,15 +170,15 @@ export default function Home() {
         <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
       ))}
 
-      <div className="border-y-2 border-ink bg-white">
-        <section className="px-4 pt-14 pb-2 text-center">
-          <h2 className={heading}>
-            <Headline text="More than a teleprompter" word="More" />
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed font-medium text-muted">
-            Practice speaking, for a new language or a long read.
-          </p>
-        </section>
+      <section className="bg-[#121214] px-4 pt-14 pb-2 text-center">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
+          <Headline text="More than a teleprompter" word="More" />
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
+          Practice speaking, for a new language or a long read.
+        </p>
+      </section>
+      <div className="bg-[#121214]">
         {practice.map((feature, i) => (
           <FeatureRow key={feature.title} feature={feature} flip={i % 2 === 1} />
         ))}
@@ -162,12 +186,12 @@ export default function Home() {
 
       <section className="py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <h2 className={`text-center ${heading}`}>Also in Romy</h2>
+          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Also in Romy</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {extras.map(([title, text], i) => (
-              <div key={title} className={`rounded-[22px] border-2 border-ink p-5 ${extraColors[i % extraColors.length]}`}>
-                <h3 className="text-lg font-extrabold text-ink">{title}</h3>
-                <p className="mt-1 text-[16px] leading-relaxed font-medium text-ink">{text}</p>
+            {extras.map(([title, text]) => (
+              <div key={title} className="rounded-2xl border border-white/10 bg-[#17171A] p-5">
+                <h3 className="text-lg font-bold text-white">{title}</h3>
+                <p className="mt-1.5 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
               </div>
             ))}
           </div>
@@ -175,8 +199,8 @@ export default function Home() {
       </section>
 
       {/* The one place for prices: Pricing in the header and footer, and the old /pricing address, land here. */}
-      <section id="pricing" className="mx-auto max-w-5xl scroll-mt-6 px-4 pt-6 text-center">
-        <h2 className={heading}>
+      <section id="pricing" className="mx-auto max-w-5xl scroll-mt-6 px-4 pt-14 text-center">
+        <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
           <Headline text="A fair price. No catches." word="No catches" />
         </h2>
         <PricingIntro className="mt-4" />
@@ -186,9 +210,9 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="rounded-[28px] border-2 border-ink bg-sun px-5 py-10 text-center sm:px-12">
-          <h2 className={heading}>Open it and start talking</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed font-medium text-ink">
+        <div className="rounded-3xl border border-peach/40 bg-[#17171A] px-5 py-10 text-center shadow-[0_0_60px_rgba(232,162,124,0.15)] sm:px-12">
+          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Open it and start talking</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
             No account and nothing to upload. Your scripts and videos stay on your iPhone.
           </p>
           <div className="mt-7 flex justify-center">
@@ -198,17 +222,17 @@ export default function Home() {
       </section>
 
       <section id="faq" className="mx-auto max-w-3xl scroll-mt-6 px-4 py-6">
-        <h2 className={`text-center ${heading}`}>Common questions</h2>
+        <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Common questions</h2>
         <div className="mt-6 space-y-3">
           {faqs.map(([question, answer], i) => (
-            <details key={question} open={i < 2} className="group rounded-[22px] border-2 border-ink bg-white p-5">
-              <summary className="cursor-pointer list-none text-lg font-extrabold text-ink marker:hidden">
+            <details key={question} open={i < 2} className="group rounded-2xl border border-white/10 bg-[#17171A] p-5">
+              <summary className="cursor-pointer list-none text-lg font-bold text-white marker:hidden">
                 <span className="flex items-center justify-between gap-4">
                   {question}
-                  <span aria-hidden="true" className="text-2xl leading-none text-pop transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-peach transition-transform group-open:rotate-45">+</span>
                 </span>
               </summary>
-              <p className="mt-3 text-[17px] leading-relaxed font-medium text-muted">{answer}</p>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
             </details>
           ))}
         </div>
