@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 12 December 2026
+Last updated: 13 December 2026
 
 Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia limited liability company ("we", "us").
 
@@ -31,7 +31,7 @@ Your iPhone may download speech files for your language from Apple.
 
 Write it for me, Improve and post text are written by Apple Intelligence, Apple's model, on your iPhone.
 
-- What you type and what it writes stay on your iPhone. They aren't sent to us, and we never see them.
+- What you type and what it writes stay on your iPhone. They aren't sent to us, and we never see them, unless you report one: Report this text opens an email to us with that text in it, and you choose whether to send it.
 - Apple makes the model and its safety checks, so we don't control what it says. The app turns down drafts that add rude words, but it can still get facts, names and numbers wrong. Read it before you use it. Our terms of use (romy.video/terms) say more.
 
 ## Permissions
@@ -54,7 +54,7 @@ You can change these in iOS Settings at any time.
 - **App Store statistics:** totals such as downloads and crash counts, from people who chose to share them. We can't link these to you.
 - **The website:** romy.video is hosted by Vercel. To deliver pages and keep the site secure, Vercel processes technical data such as your IP address, browser and the page you asked for, and keeps it in logs for a short time. We don't use it to identify you.
 - **Website visit counts:** romy.video uses Vercel Web Analytics to count visits: the pages read, the site that sent you, and your country, browser and type of device. It uses no cookies and doesn't keep your IP address, so we only ever see totals that don't identify you. The app has none of this. There are no cookies, ads or tracking on the website.
-- **Support emails:** your address and what you write. Emails started in the app include its version. We use them to reply and fix problems, and keep them up to 12 months, or less if you ask.
+- **Support emails and reports:** your address and what you write, and any text you report from writing help. Emails started in the app include its version. We use them to reply and fix problems, and keep them up to 12 months, or less if you ask.
 
 We don't sell or share personal data.
 
