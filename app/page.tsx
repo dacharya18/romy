@@ -255,7 +255,7 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="rounded-3xl border border-peach/40 bg-[#17171A] px-5 py-10 text-center shadow-[0_0_60px_rgba(232,162,124,0.15)] sm:px-12">
+        <div className="rounded-3xl border border-peach/40 bg-[#17171A] px-5 py-10 text-center sm:px-12">
           <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Open it and start talking</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
             No account and nothing to upload. Your scripts and videos stay on your iPhone.
@@ -274,7 +274,7 @@ export default function Home() {
               <summary className="cursor-pointer list-none text-lg font-bold text-white marker:hidden">
                 <span className="flex items-center justify-between gap-4">
                   {question}
-                  <span aria-hidden="true" className="text-peach transition-transform group-open:rotate-45">+</span>
+                  <span aria-hidden="true" className="text-peach transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
                 </span>
               </summary>
               <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
