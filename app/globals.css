@@ -20,6 +20,22 @@ body {
   color: #f4eee8;
 }
 
+/* Keyboard focus shows as a peach ring on every background (9:1 on the page), and selected words in peach
+   (unvibe check, 12 Dec 2026). In the base layer, so a utility can still change it where needed. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-peach);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-peach);
+    color: #1a120d;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
 /* The hero's faint dot grid, fading out towards the edges and the bottom. */
 .hero-dots::before {
   content: "";

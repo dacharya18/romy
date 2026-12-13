@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import NavLinks from "./NavLinks";
 
 export default function Header() {
   return (
@@ -10,11 +11,7 @@ export default function Header() {
           <span className="text-[1.6rem] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-[1.9rem]">Romy</span>
         </Link>
         {/* Three links fit beside the name on a 360px phone; Privacy and Terms are in the footer. */}
-        <div className="flex items-center gap-3.5 text-[15px] font-semibold text-[#D6D0CA] sm:gap-6">
-          <Link href="/#pricing" className="py-3 hover:text-peach">Pricing</Link>
-          <Link href="/#faq" className="py-3 hover:text-peach">FAQ</Link>
-          <Link href="/support" className="py-3 hover:text-peach">Support</Link>
-        </div>
+        <NavLinks />
       </nav>
     </header>
   );
