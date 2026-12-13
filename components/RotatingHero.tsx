@@ -153,7 +153,7 @@ export default function RotatingHero() {
                 </div>
                 {/* She's made with AI (owner, 12 Dec 2026), so her phone says so. */}
                 {slide.illustration && (
-                  <span className="absolute -top-1.5 -right-3 rounded-full bg-[#2A2A2E] px-2 py-0.5 text-[10px] font-bold text-white">Illustration</span>
+                  <span className="absolute -top-2 -right-3 rounded-full bg-[#2A2A2E] px-2 py-0.5 text-[12px] font-bold text-white">Illustration</span>
                 )}
               </div>
             );

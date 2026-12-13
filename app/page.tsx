@@ -232,14 +232,15 @@ export default function Home() {
       <section className="py-14">
         <div className="mx-auto max-w-5xl px-4">
           <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Also in Romy</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {/* A plain list, not six boxes the same size (unvibe check, owner's go, 12 Dec 2026). */}
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-x-14 gap-y-8 sm:grid-cols-2">
             {extras.map(([title, text]) => (
-              <div key={title} className="rounded-2xl border border-white/10 bg-[#17171A] p-5">
+              <li key={title}>
                 <h3 className="text-lg font-bold text-white">{title}</h3>
-                <p className="mt-1.5 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
-              </div>
+                <p className="mt-1 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
