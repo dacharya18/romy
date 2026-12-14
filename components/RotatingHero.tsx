@@ -8,9 +8,9 @@ import { Marked } from "./Marked";
 /** Each step of the hero: the words that finish "Always know what to say…" (the app's first screen
  *  says the same), the tab under the button, and the real app screen the phone shows for it. */
 const slides = [
-  { words: "on camera", tab: "Video", screen: "/screens/2026-12-12/camera-sharp.png", illustration: true, alt: "Romy's camera while filming: a woman talking to the camera (an illustration, made with AI), the script on a see-through panel right under the lens, the words already said in peach" },
-  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12c/call.png", illustration: false, alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
-  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12c/webinar.png", illustration: false, alt: "The opening of a webinar in Romy, the words already said in peach" },
+  { words: "on camera", tab: "Video", screen: "/screens/2026-12-14/camera.png", illustration: true, alt: "Romy's camera while filming: the script right under the lens, the words already said in peach, above a woman talking to the camera (an illustration, made with AI)" },
+  { words: "on video calls", tab: "Calls", screen: "/screens/2026-12-14/call.png", illustration: false, alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
+  { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12-14/webinar.png", illustration: false, alt: "The opening of a webinar in Romy, the words already said in peach" },
 ] as const;
 
 const stepMs = 2000;
@@ -95,7 +95,7 @@ export default function RotatingHero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3 lg:max-w-2xl">
-          The smart teleprompter for iPhone. It follows your voice, so you never freeze or start over.
+          Make more videos, with less effort. Your script scrolls right under the lens as you talk.
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
@@ -149,12 +149,13 @@ export default function RotatingHero() {
                     loading="eager"
                     className="h-auto w-full"
                   />
+                  {/* She's made with AI (owner, 12 Dec 2026), so her picture says so: small and see-through in its
+                      bottom-left corner, there for anyone who looks without pulling the eye (owner, 13 Dec 2026). */}
+                  {slide.illustration && (
+                    <span className="absolute bottom-[3.5%] left-[6%] rounded-full bg-black/35 px-1.5 py-px text-[9px] font-semibold text-white/90">Illustration</span>
+                  )}
                   </div>
                 </div>
-                {/* She's made with AI (owner, 12 Dec 2026), so her phone says so. */}
-                {slide.illustration && (
-                  <span className="absolute -top-2 -right-3 rounded-full bg-[#2A2A2E] px-2 py-0.5 text-[12px] font-bold text-white">Illustration</span>
-                )}
               </div>
             );
           })}

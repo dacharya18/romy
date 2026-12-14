@@ -9,7 +9,7 @@ const shareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Romy, the smart teleprompter for iPhone: Always know what to say on camera. A phone shows the script over a woman filming (an illustration, made with AI).",
+  alt: "Romy, the teleprompter for iPhone: Always know what to say on camera. A phone shows the script over a woman filming (an illustration, made with AI).",
 };
 
 /** What a page says about itself to search engines and when shared: its title, a one-line description
