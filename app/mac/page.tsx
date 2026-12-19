@@ -71,7 +71,7 @@ const questions: [string, string][] = [
   ],
   [
     "Will people on my call see my script?",
-    "No. Romy keeps all its windows out of screen shares, screenshots and screen recordings on macOS 26 and later. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you what your share shows, before the call. A screen mirrored to a TV or projector shows everything, Romy included.",
+    "No. Romy keeps all its windows out of screen shares, screenshots and screen recordings. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you exactly what your share shows, before the call. A screen mirrored to a TV or projector shows everything, Romy included.",
   ],
   [
     "Does my iPhone plan cover the Mac?",
@@ -79,7 +79,7 @@ const questions: [string, string][] = [
   ],
   [
     "Which Macs does it run on?",
-    "Any Mac with macOS 26 or later: every Mac with Apple silicon, and a few Intel Macs from 2019 and 2020. Writing help (Write it for me and Improve) needs Apple Intelligence, which needs Apple silicon.",
+    "Any Mac with macOS 15 Sequoia or later. Writing help needs macOS 26 and Apple Intelligence, and captions need macOS 26: on an older Mac, Romy says so when you tap them, and everything else works.",
   ],
   [
     "Is there a version for Windows or my phone?",
@@ -110,7 +110,7 @@ export default function MacPage() {
         <p className="mt-4 text-[15px] text-[#A9A29B]">
           <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
           <span className="whitespace-nowrap">Download it right after paying.</span>{" "}
-          <span className="whitespace-nowrap">macOS 26 or later.</span>
+          <span className="whitespace-nowrap">macOS 15 or later.</span>
         </p>
         <Suspense fallback={null}>
           <CheckoutNotice />
