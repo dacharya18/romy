@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import CopyKey from "@/components/CopyKey";
 import { signLicense } from "@/lib/license";
@@ -55,21 +54,32 @@ async function Thanks({ searchParams }: Props) {
   }
 
   const unlock = `romyprompter://activate?key=${encodeURIComponent(key)}`;
+  // Bought before it's downloaded (owner, 19 Dec 2026): download first, then one click unlocks it.
   return (
     <main className="mx-auto max-w-xl px-4 py-16 text-center">
       <h1 className="text-[2.2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Romy for Mac is yours</h1>
-      <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">Thank you. One click unlocks it on this Mac.</p>
-      <a
-        href={unlock}
-        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-      >
-        Open Romy and unlock it
-      </a>
-      <p className="mt-4 text-[15px] text-[#BDB6AF]">
-        Not installed yet?{" "}
-        <Link href="/mac/download" className="font-semibold text-peach underline underline-offset-2">Download Romy for Mac</Link>, open it, then come back
-        and click the button again.
-      </p>
+      <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">Thank you. Download it, then unlock it with one click.</p>
+      <ol className="mt-10 space-y-8 text-left">
+        <li>
+          <h2 className="text-lg font-bold text-white">1. Download Romy and drag it to Applications</h2>
+          <a
+            href={`/mac/download?session_id=${encodeURIComponent(session_id ?? "")}`}
+            className="mt-3 inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+          >
+            Download Romy for Mac
+          </a>
+        </li>
+        <li>
+          <h2 className="text-lg font-bold text-white">2. Open Romy, then come back and unlock it</h2>
+          <a
+            href={unlock}
+            className="mt-3 inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
+          >
+            Unlock Romy
+          </a>
+          <p className="mt-2 text-[15px] leading-relaxed text-[#BDB6AF]">Or paste your key below into Romy.</p>
+        </li>
+      </ol>
       <h2 className="mt-12 text-xl font-extrabold text-white">Your license key</h2>
       <p className="mt-2 mb-4 text-[15px] leading-relaxed text-[#BDB6AF]">
         Save it in your password manager or notes. You&apos;ll need it to unlock Romy on a new Mac. Stripe emails your receipt, but not this key.

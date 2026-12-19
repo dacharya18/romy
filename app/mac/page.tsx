@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
 import MacHero from "@/components/MacHero";
@@ -39,13 +38,13 @@ const features: { title: string; word: string; text: string }[] = [
   {
     title: "Present without losing your place",
     word: "your place",
-    text: "Keep a script or a few points in view while you present. The arrow keys move it a line or a sentence, and shortcuts start, pause and hide it from any app.",
+    text: "Keep a script or a few points in view while you present. Point at it to pause, drag its edges to make it bigger, or drag it anywhere on the screen. The arrow keys move it a line or a sentence, and shortcuts start, pause and hide it from any app.",
   },
 ];
 
 // More of what Romy does on the Mac, as a plain list.
 const extras: [string, string][] = [
-  ["Practise first", "Read it out loud with nothing recorded, so the words feel like yours before the call."],
+  ["Practice first", "Read it out loud with nothing recorded, so the words feel like yours before the call."],
   ["Record a voiceover", "Read your script into the mic, hands-free, while the words follow your voice."],
   ["Hear it", "Romy reads your script to you in a natural voice, so you know how it sounds before you say it."],
   ["Hear it, then say it", "Learning a language? Romy says each sentence, then listens while you say it back."],
@@ -54,15 +53,15 @@ const extras: [string, string][] = [
 const questions: [string, string][] = [
   [
     "Is it a subscription?",
-    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good. You pay on this site, through Stripe, and Romy unlocks with one click.`,
+    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good. You pay on this site, through Stripe, then download Romy and unlock it with one click.`,
   ],
   [
     "Can I get a refund?",
     `Yes. If Romy isn't right for you, email romy@novarasolutions.app within ${pricing.macRefundDays} days of buying and you'll get a full refund. No questions asked.`,
   ],
   [
-    "Can I try it first?",
-    "Yes. Download it and use it a few times for free, with every feature, before you decide.",
+    "Is there a free trial?",
+    `No. You buy it, then download it straight away, with ${pricing.macRefundDays} days to ask for your money back.`,
   ],
   [
     "Will people on my call see my script?",
@@ -89,21 +88,16 @@ export default function MacPage() {
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
           Your script sits right under your Mac&apos;s camera, hidden from screen shares and recordings.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-5">
-          <Link
-            href="/mac/download"
-            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-          >
-            Download for Mac
-          </Link>
+        {/* Bought before it's downloaded (owner, 19 Dec 2026): one button, and the download comes after paying. */}
+        <div className="mt-8 flex justify-center lg:mt-5">
           <a
             href="/mac/buy"
-            className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
+            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
           >
             Buy for {pricing.mac}
           </a>
         </div>
-        <p className="mt-4 text-[15px] text-[#A9A29B]">Free to try. One-time payment,{" "}
+        <p className="mt-4 text-[15px] text-[#A9A29B]">Download it right after paying.{" "}
           <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
           <span className="whitespace-nowrap">macOS 26 or later.</span>
         </p>

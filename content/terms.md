@@ -10,8 +10,8 @@ Romy is an iPhone app made by Novara LLC, a Virginia limited liability company (
 - The yearly and monthly plans start with a free week, then renew by themselves until you cancel. Cancel at least 24 hours before a period ends, in your Apple Account settings, so you aren't charged for the next one. If you allow notifications, the app reminds you 2 days before a free week ends.
 - Lifetime is paid once and never renews.
 - Refunds for the iPhone app are handled by Apple (reportaproblem.apple.com).
-- Romy for Mac is paid once on romy.video through Stripe. If it isn't right for you, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
-- Without a plan or the free week, you get 5 free tries: each take, Read or Repeat practice uses one. After that you can still read your scripts and watch, share and delete your takes.
+- On iPhone, without a plan or the free week, you get 5 free tries: each take, Read or Repeat practice uses one. After that you can still read your scripts and watch, share and delete your takes.
+- Romy for Mac is paid once on romy.video through Stripe, before you download it. There's no free trial. If it isn't right for you, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
 
 ## Your scripts and videos
 
