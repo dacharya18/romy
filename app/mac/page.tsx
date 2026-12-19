@@ -1,0 +1,146 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import CheckoutNotice from "@/components/CheckoutNotice";
+import { Headline } from "@/components/Marked";
+import { pricing } from "@/lib/pricing";
+import { pageMeta } from "@/lib/site";
+
+export const metadata: Metadata = pageMeta(
+  "Romy for Mac: a teleprompter under your camera",
+  "Your script sits under your Mac's camera, follows your voice and stays out of the screen share. For calls, presentations and videos. One payment of $29.99.",
+  "/mac",
+);
+
+// What the Mac gets someone, each with the reason it works (owner, 11 Dec 2026: sell the outcome first).
+// Words only until the Mac app's real screens are captured: no drawn stand-ins for the app.
+const features: { title: string; word: string; text: string }[] = [
+  {
+    title: "Eyes on the camera, not your notes",
+    word: "camera",
+    text: "Your script sits right under your Mac's camera, at the top of the screen, around the notch if there is one. People see you looking at them.",
+  },
+  {
+    title: "Nobody on the call sees it",
+    word: "Nobody",
+    text: "Romy keeps its script out of screen shares and recordings, so you can share your whole screen in a meeting. Before a call, Check what others see shows you exactly what your share shows.",
+  },
+  {
+    title: "Talk the way you talk",
+    word: "you talk",
+    text: "Romy listens and scrolls with you, and waits when you stop to think. Speech is understood on your Mac and never sent anywhere. Rather have a steady scroll? Set the speed.",
+  },
+  {
+    title: "Record your video on your Mac",
+    word: "video",
+    text: "Film yourself with the Mac's camera or your webcam, the words by the lens. Do it in a few shots, add captions, then save or share.",
+  },
+  {
+    title: "Present without losing your place",
+    word: "your place",
+    text: "Keep a script or a few points in view while you present. Show, pause and go back with keyboard shortcuts, from any app.",
+  },
+];
+
+const questions: [string, string][] = [
+  [
+    "Is it a subscription?",
+    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good. You pay on this site, through Stripe, and Romy unlocks with one click.`,
+  ],
+  [
+    "Can I try it first?",
+    "Yes. Download it and use it a few times for free, with every feature, before you decide.",
+  ],
+  [
+    "Will people on my call see my script?",
+    "Romy keeps its windows out of screen shares and recordings on macOS 26 and later. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you what your share shows, before the call.",
+  ],
+  [
+    "Does my iPhone plan cover the Mac?",
+    "No. Romy for Mac and Romy for iPhone are separate purchases, each with its own scripts.",
+  ],
+  [
+    "Which Macs does it run on?",
+    "Any Mac with macOS 26 or later. Writing help (Write it for me and Improve) needs Apple Intelligence, which needs a Mac with Apple silicon.",
+  ],
+  [
+    "I lost my license key",
+    "Email romy@novarasolutions.app from the address you paid with and we'll send it again.",
+  ],
+];
+
+export default function MacPage() {
+  return (
+    <main>
+      <section className="mx-auto max-w-3xl px-4 pt-16 pb-10 text-center sm:pt-24">
+        <h1 className="text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-white sm:text-[4rem]">
+          <Headline text="Know what to say on every call" word="every call" />
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#BDB6AF] sm:text-xl">
+          Your script sits under your Mac&apos;s camera, follows your voice, and stays out of the screen share.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/mac/download"
+            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+          >
+            Download for Mac
+          </Link>
+          <a
+            href="/mac/buy"
+            className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
+          >
+            Buy for {pricing.mac}
+          </a>
+        </div>
+        <p className="mt-4 text-[15px] text-[#A9A29B]">Free to try. One-time payment. macOS 26 or later.</p>
+        <Suspense fallback={null}>
+          <CheckoutNotice />
+        </Suspense>
+      </section>
+
+      {features.map((feature) => (
+        <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
+          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.6rem]">
+            <Headline text={feature.title} word={feature.word} />
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
+        </section>
+      ))}
+
+      <section className="mx-auto max-w-5xl px-4 py-14">
+        <div className="mx-auto max-w-md rounded-3xl border border-peach/40 bg-[#17171A] px-6 py-10 text-center">
+          <h2 className="text-2xl font-extrabold text-white">Romy for Mac</h2>
+          <p className="mt-4 text-[3rem] leading-none font-extrabold tracking-[-0.03em] text-white">{pricing.mac}</p>
+          <p className="mt-2 text-[17px] text-[#BDB6AF]">Pay once. It&apos;s yours for good.</p>
+          <a
+            href="/mac/buy"
+            className="mt-7 inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+          >
+            Buy for {pricing.mac}
+          </a>
+          <p className="mt-4 text-[14px] leading-relaxed text-[#A9A29B]">
+            Paid securely through Stripe. Sales tax is worked out at checkout.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-3xl px-4 py-6">
+        <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Common questions</h2>
+        <div className="mt-6 space-y-3">
+          {questions.map(([question, answer], i) => (
+            <details key={question} open={i < 2} className="group rounded-2xl border border-white/10 bg-[#17171A] p-5">
+              <summary className="cursor-pointer list-none text-lg font-bold text-white marker:hidden">
+                <span className="flex items-center justify-between gap-4">
+                  {question}
+                  <span aria-hidden="true" className="text-peach transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
+                </span>
+              </summary>
+              <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

@@ -6,4 +6,7 @@ export const pricing = {
   once: "$49.99",
   trialDays: 7,
   freeTakes: 5,
+  /** Romy for Mac, one payment on romy.video through Stripe (owner, 19 Dec 2026). Change it with the Stripe
+   *  price and public/mac/price.json, which the Mac app reads. */
+  mac: "$29.99",
 } as const;
