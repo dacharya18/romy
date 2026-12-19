@@ -88,7 +88,7 @@ const questions: [string, string][] = [
   ],
   [
     "Can I use it on more than one Mac?",
-    "Yes, on your own Macs. Your scripts stay on each Mac and aren't synced between them. A key that's shared around or resold stops working.",
+    "Yes. One license works on your own Macs. Your scripts stay on each Mac and aren't synced between them. If we see a key being shared around or resold, we switch it off, and we may not refund it.",
   ],
   [
     "Can I get a refund?",

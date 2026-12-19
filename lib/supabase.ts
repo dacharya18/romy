@@ -27,10 +27,11 @@ async function call(path: string, init: { method: string; body?: unknown; prefer
   return text ? JSON.parse(text) : null;
 }
 
-export type MacLicenseRow = { license_id: string; refunded: boolean; checked_at: string | null };
+/** `revoked` is ticked by hand in Supabase for a key that's shared around or resold (owner, 19 Dec 2026). */
+export type MacLicenseRow = { license_id: string; refunded: boolean; revoked: boolean; checked_at: string | null };
 
 export async function getMacLicense(id: string): Promise<MacLicenseRow | null> {
-  const rows = (await call(`mac_licenses?license_id=eq.${encodeURIComponent(id)}&select=license_id,refunded,checked_at`, {
+  const rows = (await call(`mac_licenses?license_id=eq.${encodeURIComponent(id)}&select=license_id,refunded,revoked,checked_at`, {
     method: "GET",
   })) as MacLicenseRow[];
   return rows[0] ?? null;

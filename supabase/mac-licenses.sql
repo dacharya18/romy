@@ -56,3 +56,8 @@ $$;
 
 revoke execute on function public.activate_mac(text, text, int) from public, anon, authenticated;
 grant execute on function public.activate_mac(text, text, int) to service_role;
+
+-- 19 Dec 2026 (owner): a key that's shared around or resold can be switched off by hand. Tick `revoked` on its
+-- row in the Table Editor (the row is the Stripe checkout session id); the site then answers "invalid", the app
+-- drops the key and says to email us. Untick to give it back.
+alter table public.mac_licenses add column if not exists revoked boolean not null default false;

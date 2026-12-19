@@ -10,7 +10,7 @@ import { activateMac, getMacLicense, saveMacLicense } from "@/lib/supabase";
  *    200 "ok"        this Mac is on the key
  *    409 "limit"     the key is on its 3 Macs already (the number is never shown to people)
  *    410 "refunded"  the payment was refunded or disputed
- *    400 "invalid"   not a key we made
+ *    400 "invalid"   not a key we made, or one we switched off for sharing or resale (`revoked`)
  *  Anything else (503, no answer) and the app keeps working: a paying customer is never locked out because
  *  this server or Supabase is down. */
 const macsPerKey = 3;
@@ -33,6 +33,7 @@ export async function POST(request: NextRequest) {
   try {
     // Stripe is asked at most once a day per key.
     const row = await getMacLicense(license.id);
+    if (row?.revoked) return answer("invalid", 400);
     const stale = !row?.checked_at || Date.now() - Date.parse(row.checked_at) > day;
     if (stale) {
       const refunded = await macRefunded(license.id).catch((error) => {
