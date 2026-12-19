@@ -1,6 +1,6 @@
 import { pricing } from "@/lib/pricing";
 
-/** The Mac license as a card you'd keep in a wallet (owner, 19 Dec 2026, from a picture he liked): the price
+/** The Mac license as a card you'd keep in a wallet (owner, 19 Dec 2026, from a picture the owner liked): the price
  *  once, and a key that never expires. The key is masked: real keys are longer than a card line. Tilted a
  *  little, flat with Reduce Motion. */
 export default function LicenseCard({ className = "" }: { className?: string }) {

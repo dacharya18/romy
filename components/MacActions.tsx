@@ -1,6 +1,6 @@
 import { pricing } from "@/lib/pricing";
 
-/** The Mac's two choices, side by side and the same size (owner, 19 Dec 2026, from a picture he liked): try it
+/** The Mac's two choices, side by side and the same size (owner, 19 Dec 2026, from a picture the owner liked): try it
  *  free, or buy the license now. On a narrow phone they stack. No Apple logo: Apple allows it only in its own
  *  badges. The line under them says what you need and what you pay. */
 export default function MacActions({ className = "" }: { className?: string }) {
