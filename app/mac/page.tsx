@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
+import MacHero from "@/components/MacHero";
 import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
@@ -13,17 +14,17 @@ export const metadata: Metadata = pageMeta(
 );
 
 // What the Mac gets someone, each with the reason it works (owner, 11 Dec 2026: sell the outcome first).
-// Words only until the Mac app's real screens are captured: no drawn stand-ins for the app.
+// Only what the Mac app was seen doing (19 Dec 2026).
 const features: { title: string; word: string; text: string }[] = [
   {
     title: "Eyes on the camera, not your notes",
     word: "camera",
-    text: "Your script sits right under your Mac's camera, at the top of the screen, around the notch if there is one. People see you looking at them.",
+    text: "Your script hangs from the top of the screen, right under your Mac's camera. Two or three lines at a time, so your eyes barely move and people see you looking at them.",
   },
   {
     title: "Nobody on the call sees it",
     word: "Nobody",
-    text: "Romy keeps its script out of screen shares and recordings, so you can share your whole screen in a meeting. Before a call, Check what others see shows you exactly what your share shows.",
+    text: "Romy keeps all its windows out of screen shares, screenshots and screen recordings, so you can share your whole screen. Before a call, Check what others see shows you exactly what your share shows.",
   },
   {
     title: "Talk the way you talk",
@@ -33,13 +34,21 @@ const features: { title: string; word: string; text: string }[] = [
   {
     title: "Record your video on your Mac",
     word: "video",
-    text: "Film yourself with the Mac's camera or your webcam, the words by the lens. Do it in a few shots, add captions, then save or share.",
+    text: "Film yourself with the Mac's camera or your webcam, the words by the lens. Do it in a few shots, then save or share.",
   },
   {
     title: "Present without losing your place",
     word: "your place",
-    text: "Keep a script or a few points in view while you present. Show, pause and go back with keyboard shortcuts, from any app.",
+    text: "Keep a script or a few points in view while you present. The arrow keys move it a line or a sentence, and shortcuts start, pause and hide it from any app.",
   },
+];
+
+// More of what Romy does on the Mac, as a plain list.
+const extras: [string, string][] = [
+  ["Practise first", "Read it out loud with nothing recorded, so the words feel like yours before the call."],
+  ["Record a voiceover", "Read your script into the mic, hands-free, while the words follow your voice."],
+  ["Hear it", "Romy reads your script to you in a natural voice, so you know how it sounds before you say it."],
+  ["Hear it, then say it", "Learning a language? Romy says each sentence, then listens while you say it back."],
 ];
 
 const questions: [string, string][] = [
@@ -57,7 +66,7 @@ const questions: [string, string][] = [
   ],
   [
     "Will people on my call see my script?",
-    "Romy keeps its windows out of screen shares and recordings on macOS 26 and later. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you what your share shows, before the call.",
+    "No. Romy keeps all its windows out of screen shares, screenshots and screen recordings on macOS 26 and later. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you what your share shows, before the call. A screen mirrored to a TV or projector shows everything, Romy included.",
   ],
   [
     "Does my iPhone plan cover the Mac?",
@@ -76,14 +85,11 @@ const questions: [string, string][] = [
 export default function MacPage() {
   return (
     <main>
-      <section className="mx-auto max-w-3xl px-4 pt-16 pb-10 text-center sm:pt-24">
-        <h1 className="text-[2.5rem] leading-[1.05] font-extrabold tracking-[-0.035em] text-balance text-white sm:text-[4rem]">
-          <Headline text="Know what to say on every call" word="every call" />
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#BDB6AF] sm:text-xl">
-          Your script sits under your Mac&apos;s camera, follows your voice, and stays out of the screen share.
+      <MacHero>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
+          Your script sits right under your Mac&apos;s camera, hidden from screen shares and recordings.
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mt-8 flex flex-wrap justify-center gap-3 lg:mt-5">
           <Link
             href="/mac/download"
             className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
@@ -104,7 +110,7 @@ export default function MacPage() {
         <Suspense fallback={null}>
           <CheckoutNotice />
         </Suspense>
-      </section>
+      </MacHero>
 
       {features.map((feature) => (
         <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
@@ -114,6 +120,20 @@ export default function MacPage() {
           <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
         </section>
       ))}
+
+      <section className="py-14">
+        <div className="mx-auto max-w-5xl px-4">
+          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Also in Romy for Mac</h2>
+          <ul className="mx-auto mt-10 grid max-w-3xl gap-x-14 gap-y-8 sm:grid-cols-2">
+            {extras.map(([title, text]) => (
+              <li key={title}>
+                <h3 className="text-lg font-bold text-white">{title}</h3>
+                <p className="mt-1 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14">
         <div className="mx-auto max-w-md rounded-3xl border border-peach/40 bg-[#17171A] px-6 py-10 text-center">
