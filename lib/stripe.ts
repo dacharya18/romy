@@ -51,6 +51,8 @@ export function startMacCheckout(origin: string): Promise<CheckoutSession> {
       "line_items[0][price]": price,
       "line_items[0][quantity]": "1",
       "metadata[product]": "romy-mac",
+      // The 14-day refund shows in checkout through the Stripe product's description: Managed Payments refuses
+      // custom_text ("You cannot use custom_text with Managed Payments", 19 Dec 2026).
       success_url: `${origin}/mac/thanks?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/mac`,
     },

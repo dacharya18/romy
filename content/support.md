@@ -39,7 +39,7 @@ $29.99 a year or $4.99 a month, both with the first 7 days free, or $49.99 once 
 Apple handles every payment. Open Settings on your iPhone, tap your name, then Subscriptions.
 
 **How do I get a refund?**
-Refunds come from Apple. Go to reportaproblem.apple.com and choose the purchase.
+On iPhone, refunds come from Apple. Go to reportaproblem.apple.com and choose the purchase. For Romy for Mac, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
 
 **I bought Romy before. How do I get it back on a new iPhone?**
 Open the plans page and tap Restore at the top left.

@@ -10,7 +10,8 @@ export default function Header() {
           <Image src="/app-icon.png" alt="" width={52} height={52} className="h-10 w-10 rounded-[22%] sm:h-[52px] sm:w-[52px]" priority />
           <span className="text-[1.6rem] leading-none font-extrabold tracking-[-0.03em] text-white sm:text-[1.9rem]">Romy</span>
         </Link>
-        {/* Three links fit beside the name on a 360px phone; Privacy and Terms are in the footer. */}
+        {/* Four links fit beside the name on a 360px phone (a size smaller under 380px, since Mac joined them on 19 Dec
+            2026); Privacy and Terms are in the footer. */}
         <NavLinks />
       </nav>
     </header>

@@ -48,6 +48,10 @@ const questions: [string, string][] = [
     `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good. You pay on this site, through Stripe, and Romy unlocks with one click.`,
   ],
   [
+    "Can I get a refund?",
+    `Yes. If Romy isn't right for you, email romy@novarasolutions.app within ${pricing.macRefundDays} days of buying and you'll get a full refund. No questions asked.`,
+  ],
+  [
     "Can I try it first?",
     "Yes. Download it and use it a few times for free, with every feature, before you decide.",
   ],
@@ -93,7 +97,10 @@ export default function MacPage() {
             Buy for {pricing.mac}
           </a>
         </div>
-        <p className="mt-4 text-[15px] text-[#A9A29B]">Free to try. One-time payment. macOS 26 or later.</p>
+        <p className="mt-4 text-[15px] text-[#A9A29B]">Free to try. One-time payment,{" "}
+          <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
+          <span className="whitespace-nowrap">macOS 26 or later.</span>
+        </p>
         <Suspense fallback={null}>
           <CheckoutNotice />
         </Suspense>
@@ -119,7 +126,10 @@ export default function MacPage() {
           >
             Buy for {pricing.mac}
           </a>
-          <p className="mt-4 text-[14px] leading-relaxed text-[#A9A29B]">
+          <p className="mt-4 text-[15px] font-semibold leading-relaxed text-white">
+            Not happy? Get a full refund within {pricing.macRefundDays} days, no questions asked.
+          </p>
+          <p className="mt-1 text-[14px] leading-relaxed text-[#A9A29B]">
             Paid securely through Stripe. Sales tax is worked out at checkout.
           </p>
         </div>

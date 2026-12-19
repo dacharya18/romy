@@ -9,4 +9,7 @@ export const pricing = {
   /** Romy for Mac, one payment on romy.video through Stripe (owner, 19 Dec 2026). Change it with the Stripe
    *  price and public/mac/price.json, which the Mac app reads. */
   mac: "$29.99",
+  /** Full refund on request within this many days of buying the Mac license, no questions asked (owner, 19 Dec 2026).
+   *  Checkout shows it through the Stripe product's description (Managed Payments refuses custom text). */
+  macRefundDays: 14,
 } as const;

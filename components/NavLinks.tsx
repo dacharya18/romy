@@ -14,7 +14,7 @@ const links = [
 export default function NavLinks() {
   const path = usePathname();
   return (
-    <div className="flex items-center gap-3.5 text-[15px] font-semibold text-[#D6D0CA] sm:gap-6">
+    <div className="flex items-center gap-3 text-[14px] font-semibold text-[#D6D0CA] min-[380px]:gap-3.5 min-[380px]:text-[15px] sm:gap-6">
       {links.map(({ href, label }) => {
         const here = href === path;
         return (
