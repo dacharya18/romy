@@ -1,8 +1,8 @@
 # Privacy Policy
 
-Last updated: 13 December 2026
+Last updated: 19 December 2026
 
-Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia limited liability company ("we", "us").
+Romy is an app for iPhone and Mac, and a website (romy.video), made by Novara LLC, a Virginia limited liability company ("we", "us").
 
 ## The short version
 
@@ -10,13 +10,21 @@ Romy is an iPhone app and a website (romy.video) made by Novara LLC, a Virginia 
 - There's no account and no login.
 - The app has no analytics, ads, tracking or cookies.
 - The website counts visits with Vercel Web Analytics, which uses no cookies and doesn't identify you.
-- The only personal data we may hold is an email you send us.
+- The only personal data we may hold is an email you send us, and, if you buy Romy for Mac, what Stripe gives us about the purchase.
 
 ## What stays on your iPhone
 
 Your scripts, takes, captions, practice results and settings are kept in the app's own storage. Deleting the app deletes them. Videos you saved to Photos stay in Photos.
 
 The number of free tries you've used is kept in your iPhone's keychain, so it's still there if you delete the app and install it again. It doesn't identify you, and we never receive it.
+
+## Romy for Mac
+
+Romy for Mac keeps your scripts and recordings on your Mac, the same way. Its free tries are counted in your Mac's keychain.
+
+- **Buying:** you pay on romy.video through Stripe, which is the seller and handles the payment and any tax. Stripe tells us the purchase went through, with the email you gave it, so we can send your key again or refund you. We never see your card.
+- **Your license key** holds Stripe's id for the purchase and the day you bought it. It has no name or email in it.
+- **Checking the key:** when you enter your key, and every few days after, the app sends romy.video the key and a code made from your Mac's hardware id. The code can't be turned back into the id, and it isn't your Mac's name or serial number. We keep which codes each key is used on, and whether the purchase was refunded, in our database (Supabase, in the United States). Remove from this Mac in Romy's Settings deletes that Mac's code.
 
 ## Your voice, your face and writing help
 

@@ -2,7 +2,7 @@
 
 Last updated: 19 December 2026
 
-Romy is an iPhone app made by Novara LLC, a Virginia limited liability company ("we", "us"). By using it you agree to these terms and to Apple's Standard License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Where the two differ, Apple's agreement decides.
+Romy is an app for iPhone and Mac made by Novara LLC, a Virginia limited liability company ("we", "us"). By using it you agree to these terms and, on iPhone, to Apple's Standard License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Where the two differ, Apple's agreement decides.
 
 ## Plans and payment
 
@@ -11,11 +11,12 @@ Romy is an iPhone app made by Novara LLC, a Virginia limited liability company (
 - Lifetime is paid once and never renews.
 - Refunds for the iPhone app are handled by Apple (reportaproblem.apple.com).
 - On iPhone, without a plan or the free week, you get 5 free tries: each take, Read or Repeat practice uses one. After that you can still read your scripts and watch, share and delete your takes.
-- Romy for Mac is paid once on romy.video through Stripe, before you download it. There's no free trial. If it isn't right for you, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
+- Romy for Mac is free to try: download it from romy.video and you get 5 free tries, where each call, video or practice uses one. After that, buy it once on romy.video, paid through Stripe. The price shown is the whole price: any sales tax or VAT is included in it. If it isn't right for you, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
+- A Romy for Mac license key is for your own Macs, not to share or resell. The app checks it with romy.video when you enter it and every few days after. A key that's refunded, or used on more Macs than a person reasonably owns, stops unlocking Romy. To move it to a new Mac, use Remove from this Mac in Romy's Settings on the old one, or email us.
 
 ## Your scripts and videos
 
-What you write and record is yours. It stays on your iPhone, and we never receive it. You're responsible for what you record and share, including having permission from anyone else who appears in it, and the right to use any words, music or other material in it.
+What you write and record is yours. It stays on your iPhone or Mac, and we never receive it. You're responsible for what you record and share, including having permission from anyone else who appears in it, and the right to use any words, music or other material in it.
 
 ## Writing help from Apple Intelligence
 

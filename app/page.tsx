@@ -277,7 +277,7 @@ export default function Home() {
         <div className="mt-10 text-left">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 className="text-2xl font-extrabold text-white">Romy for Mac</h3>
-            <p className="text-[16px] text-[#BDB6AF]">Paid on this site, then downloaded.</p>
+            <p className="text-[16px] text-[#BDB6AF]">Try it free, then pay once.</p>
           </div>
           <div className="mt-4">
             <MacPlan />

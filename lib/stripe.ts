@@ -3,7 +3,9 @@ import "server-only";
 /** A small Stripe client for the Mac's checkout: two calls, so no SDK. Secrets are set only on Vercel:
  *  STRIPE_SECRET_KEY (test keys until launch) and STRIPE_MAC_PRICE_ID (the $29.99 price of the "Romy for
  *  Mac" product, tax code txcd_10202000, Downloadable Software, personal use). Managed Payments makes
- *  Stripe the seller of record, so it works out and files sales tax and VAT (owner, 19 Dec 2026). */
+ *  Stripe the seller of record, so it works out and files sales tax and VAT (owner, 19 Dec 2026). The price is
+ *  tax-inclusive (the Stripe price's tax_behavior is "inclusive"): people pay $29.99 and the tax comes out of it
+ *  (owner, 19 Dec 2026). Said only in the terms, never on a selling page. The live price must be set the same way. */
 const api = "https://api.stripe.com/v1";
 const version = "2025-03-31.basil";
 
@@ -62,4 +64,27 @@ export function startMacCheckout(origin: string): Promise<CheckoutSession> {
 /** A checkout, to see whether it was paid. Ids only ever come from Stripe's own redirect. */
 export function getCheckout(id: string): Promise<CheckoutSession> {
   return call<CheckoutSession>(`/checkout/sessions/${encodeURIComponent(id)}`, { method: "GET" });
+}
+
+type ExpandedCheckout = CheckoutSession & {
+  payment_intent: { latest_charge: { refunded: boolean; amount_refunded: number; disputed: boolean } | null } | null;
+};
+
+/** Whether the purchase behind a Mac license was refunded or disputed, which switches the key off (owner,
+ *  19 Dec 2026). A refund is always the whole price (the 14-day guarantee), so any refund counts. A key whose
+ *  checkout Stripe can't find (one made by hand for a customer) is left alone: null. */
+export async function macRefunded(id: string): Promise<boolean | null> {
+  if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id)) return null;
+  try {
+    const session = await call<ExpandedCheckout>(
+      `/checkout/sessions/${encodeURIComponent(id)}?expand[]=payment_intent.latest_charge`,
+      { method: "GET" },
+    );
+    const charge = session.payment_intent?.latest_charge;
+    if (session.payment_status !== "paid" || !charge) return null;
+    return charge.refunded || charge.amount_refunded > 0 || charge.disputed;
+  } catch (error) {
+    if (String(error).includes("No such checkout.session")) return null;
+    throw error;
+  }
 }

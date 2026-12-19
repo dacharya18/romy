@@ -58,16 +58,16 @@ const extras: [string, string][] = [
 
 const questions: [string, string][] = [
   [
+    "Can I try it before I buy?",
+    "Yes. Download it free and use it on your next few calls and videos. When you're ready, buy it in the app or here, and it unlocks with one click.",
+  ],
+  [
     "Is it a subscription?",
-    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good. You pay on this site, through Stripe, then download Romy and unlock it with one click.`,
+    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good.`,
   ],
   [
     "Can I get a refund?",
     `Yes. If Romy isn't right for you, email romy@novarasolutions.app within ${pricing.macRefundDays} days of buying and you'll get a full refund. No questions asked.`,
-  ],
-  [
-    "Is there a free trial?",
-    `No. You buy it, then download it straight away, with ${pricing.macRefundDays} days to ask for your money back.`,
   ],
   [
     "Will people on my call see my script?",
@@ -98,18 +98,25 @@ export default function MacPage() {
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
           Look people in the eye and sound sure of every word.
         </p>
-        {/* Bought before it's downloaded (owner, 19 Dec 2026): one button, and the download comes after paying. */}
-        <div className="mt-8 flex justify-center lg:mt-5">
+        {/* Tried free first (owner, 19 Dec 2026: "push for try for free"): the download is the main button, buying
+            the quieter one beside it. */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:mt-5">
+          <a
+            href="/mac/download"
+            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+          >
+            Download free
+          </a>
           <a
             href="/mac/buy"
-            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+            className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
           >
             Buy for {pricing.mac}
           </a>
         </div>
         <p className="mt-4 text-[15px] text-[#A9A29B]">
+          <span className="whitespace-nowrap">Try it on your next call.</span>{" "}
           <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
-          <span className="whitespace-nowrap">Download it right after paying.</span>{" "}
           <span className="whitespace-nowrap">macOS 15 or later.</span>
         </p>
         <Suspense fallback={null}>
@@ -145,17 +152,25 @@ export default function MacPage() {
           <h2 className="text-2xl font-extrabold text-white">Romy for Mac</h2>
           <p className="mt-4 text-[3rem] leading-none font-extrabold tracking-[-0.03em] text-white">{pricing.mac}</p>
           <p className="mt-2 text-[17px] text-[#BDB6AF]">Pay once. It&apos;s yours for good.</p>
-          <a
-            href="/mac/buy"
-            className="mt-7 inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-          >
-            Buy for {pricing.mac}
-          </a>
-          <p className="mt-4 text-[15px] font-semibold leading-relaxed text-white">
-            Not happy? Get a full refund within {pricing.macRefundDays} days, no questions asked.
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/mac/download"
+              className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+            >
+              Download free
+            </a>
+            <a
+              href="/mac/buy"
+              className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
+            >
+              Buy for {pricing.mac}
+            </a>
+          </div>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#BDB6AF]">
+            Try it on your next few calls first, then unlock it in the app.
           </p>
-          <p className="mt-1 text-[14px] leading-relaxed text-[#A9A29B]">
-            Paid securely through Stripe. Sales tax is worked out at checkout.
+          <p className="mt-1 text-[15px] font-semibold leading-relaxed text-white">
+            Not happy? Get a full refund within {pricing.macRefundDays} days, no questions asked.
           </p>
         </div>
       </section>

@@ -81,14 +81,18 @@ export function MacPlan() {
         </p>
       </div>
       <ul className="space-y-2.5 md:flex-1 md:px-8">
-        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Pay once, yours for good.</li>
+        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Yours for good, on your next call and every one after.</li>
         <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Full refund within {pricing.macRefundDays} days, no questions asked.</li>
       </ul>
+      {/* Tried free first (owner, 19 Dec 2026): the download leads, buying and the Mac page follow. */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
-          href="/mac/buy"
+          href="/mac/download"
           className="inline-flex min-h-12 items-center rounded-full bg-peach px-6 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
         >
+          Download free
+        </a>
+        <a href="/mac/buy" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
           Buy for {pricing.mac}
         </a>
         <Link href="/mac" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">

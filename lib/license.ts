@@ -32,3 +32,14 @@ export function readLicense(text: string, publicKeyPem: string): License | null 
     return null;
   }
 }
+
+/** A Mac license sent by the app, checked with the public half of LICENSE_PRIVATE_KEY. */
+export function readMacLicense(text: string): License | null {
+  const privateKey = process.env.LICENSE_PRIVATE_KEY;
+  if (!privateKey || typeof text !== "string" || text.length > 1000) return null;
+  const publicKey = createPublicKey(createPrivateKey(privateKey.replace(/\\n/g, "\n")))
+    .export({ type: "spki", format: "pem" })
+    .toString();
+  const license = readLicense(text, publicKey);
+  return license && license.for.includes("mac") ? license : null;
+}
