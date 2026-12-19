@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pricing } from "@/lib/pricing";
 
 const plans = [
@@ -67,11 +68,42 @@ export default function PricingPlans() {
   );
 }
 
+/** Romy for Mac's one price, as wide as the three iPhone plans above it (owner, 19 Dec 2026: pricing broken down
+ *  for both). One obvious choice, Buy, with a quiet link to the Mac page beside it. */
+export function MacPlan() {
+  return (
+    <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#17171A] p-6 text-left md:flex-row md:items-center md:justify-between">
+      <div>
+        <h3 className="text-sm font-semibold tracking-wider text-peach uppercase">Mac</h3>
+        <p className="mt-3 flex items-baseline gap-2">
+          <span className="text-5xl leading-none font-extrabold tracking-tight text-white">{pricing.mac}</span>
+          <span className="text-lg text-[#A9A29B]">once</span>
+        </p>
+      </div>
+      <ul className="space-y-2.5 md:flex-1 md:px-8">
+        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Pay once, yours for good.</li>
+        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Full refund within {pricing.macRefundDays} days, no questions asked.</li>
+      </ul>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a
+          href="/mac/buy"
+          className="inline-flex min-h-12 items-center rounded-full bg-peach px-6 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+        >
+          Buy for {pricing.mac}
+        </a>
+        <Link href="/mac" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
+          See Romy for Mac
+        </Link>
+      </div>
+    </div>
+  );
+}
+
 /** Every plan has every feature. The free tries aren't sold here (owner, 12 Dec 2026): they're in the app and the terms. */
 export function PricingIntro({ className = "" }: { className?: string }) {
   return (
     <p className={`mx-auto max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] ${className}`}>
-      Every feature in every plan. Try it free for a week.
+      Every feature in every plan, on iPhone and on Mac.
     </p>
   );
 }

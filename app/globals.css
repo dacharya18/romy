@@ -63,3 +63,17 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .marker-draw { animation: none; }
 }
+
+/* The line under a hero tab fills while its view shows, so the next change never comes as a surprise.
+   Transform only; with Reduce Motion nothing moves by itself, so the line simply shows full. */
+.tab-fill {
+  transform-origin: left;
+  animation: tab-fill var(--tab-ms, 2000ms) linear both;
+}
+@keyframes tab-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tab-fill { animation: none; }
+}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
 import AppStoreSoon from "./AppStoreSoon";
+import HeroTabs from "./HeroTabs";
 import { Marked } from "./Marked";
 
 /** Each step of the hero: the words that finish "Always know what to say…" (the app's first screen
@@ -38,7 +39,9 @@ const placeClass = {
 
 /** The centered hero: the headline's last words and the phone below move through filming, video calls
  *  and webinars together. Tapping a tab picks one and stops the cycle; with Reduce Motion
- *  on, nothing moves on its own. Every line sits in the same grid cell, so nothing jumps. */
+ *  on, nothing moves on its own. Every line sits in the same grid cell, so nothing jumps.
+ *  Slimmed down 19 Dec 2026 (owner: "clanky"): one line under the headline, the App Store note as plain
+ *  text, slim tabs with a line that fills, and phones lit by a plain shadow rather than a peach glow. */
 export default function RotatingHero() {
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -68,7 +71,7 @@ export default function RotatingHero() {
 
   return (
     <section className="hero-dots relative overflow-hidden">
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-14 text-center sm:pt-20 lg:pt-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 text-center sm:pt-16 lg:pt-12">
         <h1 className="text-[2.85rem] leading-[1.06] font-extrabold tracking-[-0.035em] text-balance text-white sm:text-[4.1rem] lg:text-[4rem]">
           {opening.map((word, i) => (
             <Fragment key={word}>
@@ -94,35 +97,27 @@ export default function RotatingHero() {
           </span>
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3 lg:max-w-2xl">
-          Make more videos, with less effort. Your script scrolls right under the lens as you talk.
+        {/* The outcome in one line (owner, 13 Dec 2026, the same words as the first App Store picture). */}
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-4">
+          Make more videos, with less effort.
         </p>
 
-        <div className="mt-8 flex flex-col items-center gap-3 lg:mt-5">
-          <AppStoreSoon />
-        </div>
+        <AppStoreSoon className="mt-3" />
 
-        <div role="tablist" aria-label="Where Romy helps" className="mt-12 flex rounded-full border lg:mt-6 border-white/10 bg-white/[0.06] p-1">
-          {slides.map((slide, i) => (
-            <button
-              key={slide.tab}
-              role="tab"
-              type="button"
-              aria-selected={i === index}
-              aria-controls="hero-phone"
-              onClick={() => pick(i)}
-              className={`min-h-11 rounded-full px-4 text-[15px] font-semibold transition-colors sm:px-6 ${
-                i === index ? "bg-peach text-[#1A120D]" : "text-[#BDB6AF] hover:text-white"
-              }`}
-            >
-              {slide.tab}
-            </button>
-          ))}
-        </div>
+        <HeroTabs
+          labels={slides.map((slide) => slide.tab)}
+          index={index}
+          auto={auto}
+          stepMs={stepMs}
+          onPick={pick}
+          controls="hero-phone"
+          label="Where Romy helps"
+          className="mt-9 lg:mt-7"
+        />
 
         {/* The phones: the view picked in the middle, the ones before and after it either side
             (on wider screens), all gliding one step left with each change. */}
-        <div id="hero-phone" className="mt-8 grid lg:mt-5 w-[290px] sm:w-[320px] lg:w-[340px]">
+        <div id="hero-phone" className="mt-6 grid w-[290px] sm:w-[320px] lg:w-[330px]">
           {slides.map((slide, i) => {
             const place = (i - index + slides.length) % slides.length;
             const side = place === 1 || place === slides.length - 1;
@@ -135,7 +130,7 @@ export default function RotatingHero() {
                   placeClass[place === 0 ? "center" : place === 1 ? "right" : place === slides.length - 1 ? "left" : "back"]
                 } ${side ? "cursor-pointer" : ""}`}
               >
-                <div className="rounded-[2.6rem] bg-[#1A1A1D] p-2.5 shadow-[0_0_0_1px_#2A2A2E,0_30px_90px_rgba(232,162,124,0.2)]">
+                <div className="rounded-[2.6rem] bg-[#161618] p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_28px_70px_rgba(0,0,0,0.7)]">
                   {/* Dark while the screen loads, like the camera, never a white flash. */}
                   <div className="relative overflow-hidden rounded-[2.1rem] bg-[#161616]">
                   {/* The Dynamic Island, where the iPhone has it, so the screen reads as a phone. */}

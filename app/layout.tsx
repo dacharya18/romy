@@ -9,12 +9,12 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 // Search and sharing (12 Dec 2026): the words people search for, "teleprompter app for iPhone", lead the title;
-// the description says what it does in plain words. The picture shared with links is app/opengraph-image.png.
+// the description leads with what people get, then what it is (owner, 19 Dec 2026). The picture shared with links is app/opengraph-image.png.
 export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Romy: Teleprompter App for iPhone That Follows Your Voice", template: "%s · Romy" },
   description:
-    "A voice-activated teleprompter app for iPhone. Your script sits under the camera and scrolls as you talk, for videos, video calls and webinars.",
+    "Always know what to say on camera, on video calls and in webinars. Romy is a teleprompter app for iPhone that follows your voice, with your script right under the lens.",
   applicationName: "Romy",
   authors: [{ name: "Novara LLC" }],
   openGraph: { siteName: "Romy", type: "website", url: "/", locale: "en_US" },

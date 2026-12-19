@@ -6,48 +6,54 @@ import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
 
+// Outcome first, then how (owner, 19 Dec 2026: "give users the output not the features").
 export const metadata: Metadata = pageMeta(
-  "Romy for Mac: a teleprompter under your camera",
-  "Your script sits under your Mac's camera, follows your voice and stays out of the screen share. For calls, presentations and videos. One payment of $29.99.",
+  "Romy for Mac: know what to say on every call",
+  "Look people in the eye and sound sure of every word on calls, demos and videos. Your script sits under your Mac's camera, follows your voice and stays off the screen share. $29.99 once.",
   "/mac",
 );
 
-// What the Mac gets someone, each with the reason it works (owner, 11 Dec 2026: sell the outcome first).
-// Only what the Mac app was seen doing (19 Dec 2026).
+// What the Mac gets someone, then how (owner, 11 and 19 Dec 2026: the outcome, never the feature, as the
+// headline, and never "lose your place"). Only what the Mac app was seen doing (19 Dec 2026).
 const features: { title: string; word: string; text: string }[] = [
   {
-    title: "Eyes on the camera, not your notes",
-    word: "camera",
-    text: "Your script hangs from the top of the screen, right under your Mac's camera. Two or three lines at a time, so your eyes barely move and people see you looking at them.",
+    title: "Look people in the eye",
+    word: "in the eye",
+    text: "Your words hang right under your Mac's camera, two or three lines at a time, so your eyes stay close to the lens instead of drifting to notes at the side of the screen.",
   },
   {
-    title: "Nobody on the call sees it",
-    word: "Nobody",
-    text: "Romy keeps all its windows out of screen shares, screenshots and screen recordings, so you can share your whole screen. Before a call, Check what others see shows you exactly what your share shows.",
+    title: "Keep your notes to yourself",
+    word: "to yourself",
+    text: "Share your whole screen, record it or take a screenshot, and Romy isn't in any of them. Check what others see shows you exactly what your share shows, before the call starts.",
   },
   {
-    title: "Talk the way you talk",
-    word: "you talk",
-    text: "Romy listens and scrolls with you, and waits when you stop to think. Speech is understood on your Mac and never sent anywhere. Rather have a steady scroll? Set the speed.",
+    title: "Never blank mid-sentence",
+    word: "blank",
+    text: "The next words are always under the camera. Romy listens and moves with you, and waits while you stop to think. What you say is understood on your Mac and never sent anywhere.",
   },
   {
-    title: "Record your video on your Mac",
-    word: "video",
-    text: "Film yourself with the Mac's camera or your webcam, the words by the lens. Do it in a few shots, then save or share.",
+    title: "Make the video you keep putting off",
+    word: "putting off",
+    text: "Film yourself with your Mac's camera or webcam, the words by the lens. Do it in a few short shots, then save it or share it.",
   },
   {
-    title: "Present without losing your place",
-    word: "your place",
-    text: "Keep a script or a few points in view while you present. Point at it to pause, drag its edges to make it bigger, or drag it anywhere on the screen. The arrow keys move it a line or a sentence, and shortcuts start, pause and hide it from any app.",
+    title: "Present like you know it by heart",
+    word: "by heart",
+    text: "Keep your talk or a few points in view while you present. Point at it to pause, make it bigger, or drag it anywhere. The arrow keys step through it, and shortcuts work from any app.",
+  },
+  {
+    title: "Your script, ready in seconds",
+    word: "ready in seconds",
+    text: "Open a Word file, a PDF, Markdown or a PowerPoint deck, and its words or speaker notes become your script, points and all.",
   },
 ];
 
-// More of what Romy does on the Mac, as a plain list.
+// More of what someone gets from Romy on the Mac, as a plain list.
 const extras: [string, string][] = [
-  ["Practice first", "Read it out loud with nothing recorded, so the words feel like yours before the call."],
-  ["Record a voiceover", "Read your script into the mic, hands-free, while the words follow your voice."],
-  ["Hear it", "Romy reads your script to you in a natural voice, so you know how it sounds before you say it."],
-  ["Hear it, then say it", "Learning a language? Romy says each sentence, then listens while you say it back."],
+  ["Walk into the call ready", "Read it out loud first with nothing recorded, so the words feel like yours."],
+  ["Get the voiceover done in one sitting", "Read into the mic, hands-free, while the words follow your voice. Saved as a WAV file."],
+  ["Hear it before anyone else does", "Romy reads your script to you in a natural voice, so clunky lines show up early."],
+  ["Say it with confidence in a new language", "Romy says each sentence, then listens while you say it back."],
 ];
 
 const questions: [string, string][] = [
@@ -73,7 +79,11 @@ const questions: [string, string][] = [
   ],
   [
     "Which Macs does it run on?",
-    "Any Mac with macOS 26 or later. Writing help (Write it for me and Improve) needs Apple Intelligence, which needs a Mac with Apple silicon.",
+    "Any Mac with macOS 26 or later: every Mac with Apple silicon, and a few Intel Macs from 2019 and 2020. Writing help (Write it for me and Improve) needs Apple Intelligence, which needs Apple silicon.",
+  ],
+  [
+    "Is there a version for Windows or my phone?",
+    "Not for Windows. On iPhone there's Romy for iPhone, coming soon to the App Store, sold separately.",
   ],
   [
     "I lost my license key",
@@ -86,7 +96,7 @@ export default function MacPage() {
     <main>
       <MacHero>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
-          Your script sits right under your Mac&apos;s camera, hidden from screen shares and recordings.
+          Look people in the eye and sound sure of every word.
         </p>
         {/* Bought before it's downloaded (owner, 19 Dec 2026): one button, and the download comes after paying. */}
         <div className="mt-8 flex justify-center lg:mt-5">
@@ -97,8 +107,9 @@ export default function MacPage() {
             Buy for {pricing.mac}
           </a>
         </div>
-        <p className="mt-4 text-[15px] text-[#A9A29B]">Download it right after paying.{" "}
+        <p className="mt-4 text-[15px] text-[#A9A29B]">
           <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
+          <span className="whitespace-nowrap">Download it right after paying.</span>{" "}
           <span className="whitespace-nowrap">macOS 26 or later.</span>
         </p>
         <Suspense fallback={null}>

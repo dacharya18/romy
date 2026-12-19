@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import AppStoreSoon from "@/components/AppStoreSoon";
 import { Headline } from "@/components/Marked";
-import PricingPlans, { PricingIntro } from "@/components/PricingPlans";
+import PricingPlans, { MacPlan, PricingIntro } from "@/components/PricingPlans";
 import RotatingHero from "@/components/RotatingHero";
 import { pricing } from "@/lib/pricing";
 import { site } from "@/lib/site";
@@ -46,23 +46,23 @@ type Feature = { title: string; underline: string; text: string; art: string; al
 
 const features: Feature[] = [
   {
-    title: "Look at the camera, not your notes",
-    underline: "camera",
-    text: "The line you're reading sits right under the lens, so your eyes stay on your viewers. Romy also tells you when the phone is at eye level.",
+    title: "Look your viewers in the eye",
+    underline: "in the eye",
+    text: "The line you're on sits right under the lens, so your eyes stay where your viewers are. Romy even tells you when the phone is at eye level.",
     art: "/art/2026-12-14/eye-line.png",
     alt: "Romy's camera with the script right under the lens, above a woman on the camera (an illustration, made with AI), and the note Eyes level with the lens, shown larger beside the phone",
   },
   {
-    title: "Go at your own pace",
-    underline: "own pace",
-    text: "Romy listens and scrolls with you. Pause or go off script and it waits. Rather have a steady scroll? Pick Auto and set the speed.",
+    title: "Take a breath. It waits for you",
+    underline: "waits",
+    text: "Romy listens and moves with your voice. Stop to think or go off script and it holds still until you're back. Rather have a steady scroll? Pick Auto and set the speed.",
     art: "/art/2026-12-14/keeps-up.png",
     alt: "Romy's camera before recording, the script above a woman on it (an illustration, made with AI), with the choice of following your voice or scrolling by itself at 1x, shown larger beside the phone",
   },
   {
-    title: "Read your script in any camera app",
-    underline: "any camera app",
-    text: "Tap Over other apps and your script floats on top of the iPhone's Camera app or a video call, still following your voice. Film where you always do.",
+    title: "Film where you always film",
+    underline: "always",
+    text: "Your script floats over the iPhone's Camera app or a video call, still following your voice. Keep the app you already know.",
     art: "/art/2026-12-14/over-other-apps.png",
     alt: "Romy's script floating in a small window over the iPhone's Camera app while a man films (an illustration, made with AI), the window shown larger",
   },
@@ -74,16 +74,16 @@ const features: Feature[] = [
     alt: "A few points above Romy's camera while a man films (an illustration, made with AI), the one being talked about in a soft box, shown larger",
   },
   {
-    title: "Say it once. Caption it in another language",
+    title: "Reach people in another language",
     underline: "another language",
-    text: "Spanish, French, Japanese and 20 more. The captions come from what you said, translated on your iPhone, and it works the other way round too.",
+    text: "Say it once in English and post it with Spanish, French or Japanese captions, or 20 more, and it works the other way round too. The captions come from what you said, translated on your iPhone.",
     art: "/art/2026-12-14/other-language-es.png",
     alt: "A take of a man (an illustration, made with AI) playing in Romy with Spanish captions, the caption lo que era shown larger beside the phone",
   },
   {
-    title: "Cut the ums. Post it today",
+    title: "Post it today, not next week",
     underline: "today",
-    text: "Cut the pauses, \"um\"s and false starts in one tap. Add captions and it's ready to post.",
+    text: "One tap cuts the pauses, \"um\"s and false starts. Add captions and it's ready to post.",
     art: "/art/2026-12-14/cut-ums.png",
     alt: "A take of a woman (an illustration, made with AI) in Romy, offering to make it 5 seconds shorter by cutting pauses, shown larger beside the phone",
   },
@@ -127,9 +127,9 @@ const extras = [
   ["Never stare at a blank page", "Give it a topic and get a script to edit. Needs Apple Intelligence."],
   ["Look good in a dark room", "Your screen becomes a soft light, with the script still on it."],
   ["Catch clunky lines early", "Hear your script read aloud before you record."],
-  ["Your notes on every call", "Keep your script on screen over other apps and video calls."],
-  ["Film it a part at a time", "Record in shots. Romy joins them into one video."],
-  ["Film in landscape too", "Turn the phone and the script moves beside the lens."],
+  ["Sound prepared on every call", "Keep your notes on screen over your video calls."],
+  ["Nail it one part at a time", "Record in short shots. Romy joins them into one video."],
+  ["Turn the phone, keep your eyes up", "On its side, the script moves beside the lens."],
 ];
 
 // The answers as plain words too, for search engines (FAQPage below). Only true, checked answers.
@@ -143,11 +143,11 @@ const faqs: [string, ReactNode, string?][] = [
   [
     "What does it cost?",
     <>
-      {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once} once (US
-      prices).{" "}
+      On iPhone, {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once}{" "}
+      once. Romy for Mac is {pricing.mac} once (US prices).{" "}
       <Link href="/#pricing" className="font-semibold text-peach underline underline-offset-2">See pricing</Link>
     </>,
-    `${pricing.yearly} a year or ${pricing.monthly} a month, each with ${pricing.trialDays} days free, or ${pricing.once} once (US prices).`,
+    `On iPhone, ${pricing.yearly} a year or ${pricing.monthly} a month, each with ${pricing.trialDays} days free, or ${pricing.once} once. Romy for Mac is ${pricing.mac} once (US prices).`,
   ],
   [
     "Can I post my videos to TikTok, Instagram or YouTube?",
@@ -157,7 +157,14 @@ const faqs: [string, ReactNode, string?][] = [
     "Which languages does it follow?",
     "We test English, Spanish, French, German, Italian, Portuguese, Japanese, Korean, Chinese and Hindi. Other languages work where your iPhone supports them.",
   ],
-  ["Is there an Android or Mac version?", "Not yet. iPhone only for now."],
+  [
+    "Is there a Mac or Android version?",
+    <>
+      There&apos;s <Link href="/mac" className="font-semibold text-peach underline underline-offset-2">Romy for Mac</Link>, a separate
+      purchase of {pricing.mac} once. No Android version yet.
+    </>,
+    `There's Romy for Mac, a separate purchase of ${pricing.mac} once. No Android version yet.`,
+  ],
 ];
 
 /** What the page is about, in the words search engines read (schema.org). No ratings or reviews until there are real
@@ -176,7 +183,7 @@ const structured = {
       operatingSystem: "iOS 26 or later",
       applicationCategory: "MultimediaApplication",
       description:
-        "A teleprompter app for iPhone that follows your voice. The script sits right under the camera and scrolls as you talk, for videos, video calls and webinars, with captions in 20+ languages and practice modes for speaking.",
+        "Always know what to say on camera, on video calls and in webinars. A teleprompter app for iPhone that follows your voice, with the script right under the camera, captions in 20+ languages and practice for speaking.",
       publisher: { "@id": `${site}/#novara` },
     },
     {
@@ -227,7 +234,7 @@ export default function Home() {
           <Headline text="More than a teleprompter" word="More" />
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">
-          Practice speaking, for a new language or a long read.
+          Get comfortable saying it out loud, in a new language or for a long read.
         </p>
       </section>
       <div className="bg-[#121214]">
@@ -257,9 +264,28 @@ export default function Home() {
           <Headline text="A fair price. No catches." word="No catches" />
         </h2>
         <PricingIntro className="mt-4" />
-        <div className="mt-8">
-          <PricingPlans />
+        {/* iPhone and Mac each under its own name (owner, 19 Dec 2026). Separate purchases, said once, under both. */}
+        <div className="mt-10 text-left">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="text-2xl font-extrabold text-white">Romy for iPhone</h3>
+            <p className="text-[16px] text-[#BDB6AF]">Every plan starts with {pricing.trialDays} days free.</p>
+          </div>
+          <div className="mt-4">
+            <PricingPlans />
+          </div>
         </div>
+        <div className="mt-10 text-left">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className="text-2xl font-extrabold text-white">Romy for Mac</h3>
+            <p className="text-[16px] text-[#BDB6AF]">Paid on this site, then downloaded.</p>
+          </div>
+          <div className="mt-4">
+            <MacPlan />
+          </div>
+        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-relaxed text-[#A9A29B]">
+          iPhone and Mac are separate purchases, each with its own scripts. US prices.
+        </p>
       </section>
 
       <section className="mx-auto max-w-5xl px-4 py-14">

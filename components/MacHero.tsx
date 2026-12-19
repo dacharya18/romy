@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import HeroTabs from "./HeroTabs";
 import { Marked } from "./Marked";
 
 /** Each step of the Mac hero: the words that finish "Know what to say…", the tab, and the real Mac
@@ -67,7 +68,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
 
   return (
     <section className="hero-dots relative overflow-hidden">
-      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-14 text-center sm:pt-20 lg:pt-10">
+      <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 text-center sm:pt-16 lg:pt-12">
         <h1 className="text-[2.3rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-white min-[400px]:text-[2.6rem] sm:text-[4.1rem] lg:text-[4rem]">
           Know what to say
           <span className="sr-only"> on every call, in every demo, in your videos, in webinars, in voiceovers and in a new language.</span>
@@ -89,29 +90,21 @@ export default function MacHero({ children }: { children: ReactNode }) {
 
         {children}
 
-        <div ref={tabs} className="-mx-4 mt-12 w-[calc(100%+2rem)] overflow-x-auto px-4 [scrollbar-width:none] lg:mt-6">
-          <div role="tablist" aria-label="Where Romy for Mac helps" className="mx-auto flex w-max rounded-full border border-white/10 bg-white/[0.06] p-1">
-            {slides.map((slide, i) => (
-              <button
-                key={slide.tab}
-                role="tab"
-                type="button"
-                aria-selected={i === index}
-                aria-controls="mac-screen"
-                onClick={() => setPicked(i)}
-                className={`min-h-11 rounded-full px-4 text-[15px] font-semibold whitespace-nowrap transition-colors sm:px-5 ${
-                  i === index ? "bg-peach text-[#1A120D]" : "text-[#BDB6AF] hover:text-white"
-                }`}
-              >
-                {slide.tab}
-              </button>
-            ))}
-          </div>
-        </div>
+        <HeroTabs
+          labels={slides.map((slide) => slide.tab)}
+          index={index}
+          auto={auto}
+          stepMs={stepMs}
+          onPick={setPicked}
+          controls="mac-screen"
+          label="Where Romy for Mac helps"
+          rowRef={tabs}
+          className="mt-10 lg:mt-7"
+        />
 
         {/* The Mac: its screen, the notch with the camera in it, and the script hanging from it. */}
-        <div id="mac-screen" className="mt-8 w-full max-w-[1000px] lg:mt-6">
-          <div className="rounded-[1.6rem] bg-[#0E0E10] p-[6px] shadow-[0_0_0_1px_#2A2A2E,0_30px_90px_rgba(232,162,124,0.18)] sm:p-[10px] md:rounded-[1.4rem]">
+        <div id="mac-screen" className="mt-6 w-full max-w-[1000px]">
+          <div className="rounded-[1.6rem] bg-[#0E0E10] p-[6px] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_28px_70px_rgba(0,0,0,0.7)] sm:p-[10px] md:rounded-[1.4rem]">
             <div className="relative aspect-[480/400] overflow-hidden rounded-[1.2rem] bg-[#1A120D] md:aspect-[1100/688] md:rounded-[0.9rem]">
               {/* The whole screen; phones see its top middle, around the camera, at a size that reads. */}
               <div className="absolute top-0 left-[-64.583%] aspect-[1100/688] w-[229.167%] md:left-0 md:w-full">
