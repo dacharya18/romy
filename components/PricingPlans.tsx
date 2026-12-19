@@ -1,4 +1,6 @@
 import Link from "next/link";
+import LicenseCard from "@/components/LicenseCard";
+import MacActions from "@/components/MacActions";
 import { pricing } from "@/lib/pricing";
 
 const plans = [
@@ -27,7 +29,7 @@ const plans = [
     per: "once",
     tag: "No subscription",
     points: [
-      "Pay once, yours for good.",
+      "Pay once. It never expires.",
     ],
   },
 ];
@@ -71,34 +73,21 @@ export default function PricingPlans() {
 /** Romy for Mac's one price, as wide as the three iPhone plans above it (owner, 19 Dec 2026: pricing broken down
  *  for both). One obvious choice, Buy, with a quiet link to the Mac page beside it. */
 export function MacPlan() {
+  // The license card and the same two choices as /mac (owner, 19 Dec 2026).
   return (
-    <div className="flex flex-col gap-6 rounded-2xl border border-white/10 bg-[#17171A] p-6 text-left md:flex-row md:items-center md:justify-between">
-      <div>
-        <h3 className="text-sm font-semibold tracking-wider text-peach uppercase">Mac</h3>
-        <p className="mt-3 flex items-baseline gap-2">
-          <span className="text-5xl leading-none font-extrabold tracking-tight text-white">{pricing.mac}</span>
-          <span className="text-lg text-[#A9A29B]">once</span>
-        </p>
+    <div className="rounded-2xl border border-white/10 bg-[#17171A] px-5 py-8 sm:px-8">
+      <div className="grid items-center gap-8 md:grid-cols-[1fr_1fr]">
+        <LicenseCard className="mx-auto w-full max-w-[380px]" />
+        <div className="text-center md:text-left">
+          <p className="text-[19px] leading-relaxed text-[#BDB6AF]">
+            Look people in the eye on every call, with your script under the camera and out of the screen share.
+          </p>
+          <Link href="/mac" className="mt-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
+            See Romy for Mac
+          </Link>
+        </div>
       </div>
-      <ul className="space-y-2.5 md:flex-1 md:px-8">
-        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Yours for good, on your next call and every one after.</li>
-        <li className="flex gap-2.5 text-[16px] leading-relaxed text-[#BDB6AF]"><Tick />Full refund within {pricing.macRefundDays} days, no questions asked.</li>
-      </ul>
-      {/* Tried free first (owner, 19 Dec 2026): the download leads, buying and the Mac page follow. */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <a
-          href="/mac/download"
-          className="inline-flex min-h-12 items-center rounded-full bg-peach px-6 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-        >
-          Download free
-        </a>
-        <a href="/mac/buy" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
-          Buy for {pricing.mac}
-        </a>
-        <Link href="/mac" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
-          See Romy for Mac
-        </Link>
-      </div>
+      <MacActions className="mt-8" />
     </div>
   );
 }

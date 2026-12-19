@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
+import LicenseCard from "@/components/LicenseCard";
+import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
@@ -56,14 +58,37 @@ const extras: [string, string][] = [
   ["Say it with confidence in a new language", "Romy says each sentence, then listens while you say it back."],
 ];
 
+/** What a license gets you, said as what you can do (owner, 19 Dec 2026: outcomes first, never features). */
+const peach = "bg-peach/15 text-peach";
+const sand = "bg-[#DDCBB7]/15 text-[#E9D8C8]";
+const sage = "bg-[#82896E]/30 text-[#D3D9BE]";
+const clay = "bg-[#A86545]/30 text-[#F0B08C]";
+const outcomes: [string, string, string, string][] = [
+  ["Look people", "in the eye", "on every call", peach],
+  ["Keep", "your notes", "out of the screen share", sand],
+  ["Never", "go blank", "mid-sentence", sage],
+  ["Film", "the video", "you keep putting off", clay],
+  ["Turn", "a Word file or PDF", "into your script", sand],
+  ["Get", "the voiceover", "done in one sitting", peach],
+  ["Sound sure", "in a new language", "", sage],
+];
+
 const questions: [string, string][] = [
   [
     "Can I try it before I buy?",
-    "Yes. Download it free and use it on your next few calls and videos. When you're ready, buy it in the app or here, and it unlocks with one click.",
+    "Yes. Download it free and use it on your next few calls and videos. When you're ready, buy a license in the app or here, and it unlocks with one click.",
   ],
   [
     "Is it a subscription?",
-    `No. Romy for Mac is one payment of ${pricing.mac}, and it's yours for good.`,
+    `No. It's ${pricing.mac} once, and the license never expires.`,
+  ],
+  [
+    "How do I get my license key?",
+    "It's shown right after checkout, with a button that unlocks Romy in one click. You can also paste it into Romy when it asks.",
+  ],
+  [
+    "Can I use it on more than one Mac?",
+    "Yes, on your own Macs. Your scripts stay on each Mac and aren't synced between them. A key that's shared around or resold stops working.",
   ],
   [
     "Can I get a refund?",
@@ -98,27 +123,8 @@ export default function MacPage() {
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
           Look people in the eye and sound sure of every word.
         </p>
-        {/* Tried free first (owner, 19 Dec 2026: "push for try for free"): the download is the main button, buying
-            the quieter one beside it. */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:mt-5">
-          <a
-            href="/mac/download"
-            className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-          >
-            Download free
-          </a>
-          <a
-            href="/mac/buy"
-            className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
-          >
-            Buy for {pricing.mac}
-          </a>
-        </div>
-        <p className="mt-4 text-[15px] text-[#A9A29B]">
-          <span className="whitespace-nowrap">Try it on your next call.</span>{" "}
-          <span className="whitespace-nowrap">{pricing.macRefundDays}-day money-back guarantee.</span>{" "}
-          <span className="whitespace-nowrap">macOS 15 or later.</span>
-        </p>
+        {/* Try it free or buy the license, side by side (owner, 19 Dec 2026). */}
+        <MacActions className="mt-8 lg:mt-5" />
         <Suspense fallback={null}>
           <CheckoutNotice />
         </Suspense>
@@ -147,32 +153,24 @@ export default function MacPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-4 py-14">
-        <div className="mx-auto max-w-md rounded-3xl border border-peach/40 bg-[#17171A] px-6 py-10 text-center">
-          <h2 className="text-2xl font-extrabold text-white">Romy for Mac</h2>
-          <p className="mt-4 text-[3rem] leading-none font-extrabold tracking-[-0.03em] text-white">{pricing.mac}</p>
-          <p className="mt-2 text-[17px] text-[#BDB6AF]">Pay once. It&apos;s yours for good.</p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="/mac/download"
-              className="inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
-            >
-              Download free
-            </a>
-            <a
-              href="/mac/buy"
-              className="inline-flex min-h-12 items-center rounded-full border border-white/25 px-7 text-[17px] font-bold text-white hover:border-peach"
-            >
-              Buy for {pricing.mac}
-            </a>
-          </div>
-          <p className="mt-4 text-[15px] leading-relaxed text-[#BDB6AF]">
-            Try it on your next few calls first, then unlock it in the app.
-          </p>
-          <p className="mt-1 text-[15px] font-semibold leading-relaxed text-white">
-            Not happy? Get a full refund within {pricing.macRefundDays} days, no questions asked.
-          </p>
+      {/* The license as a card, what it gets you beside it, then the same two choices (owner, 19 Dec 2026). */}
+      <section className="mx-auto max-w-5xl px-4 py-16">
+        <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
+          One license. <Headline text="Every call after it." word="Every call" />
+        </h2>
+        <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
+          <LicenseCard className="mx-auto w-full max-w-[440px]" />
+          <ul className="mx-auto space-y-4 text-[19px] leading-snug text-[#BDB6AF] sm:text-[20px]">
+            {outcomes.map(([before, chip, after, tone]) => (
+              <li key={chip}>
+                {before}
+                <span className={`mx-1 inline-block rounded-lg px-2 py-0.5 font-bold ${tone}`}>{chip}</span>
+                {after}
+              </li>
+            ))}
+          </ul>
         </div>
+        <MacActions className="mt-14" />
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-6">

@@ -77,3 +77,15 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tab-fill { animation: none; }
 }
+
+/* The Mac license card: warm brushed metal, tilted a little (owner, 19 Dec 2026). */
+.license-card {
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.035) 2px 3px),
+    linear-gradient(115deg, #e9e2d9 0%, #fbf8f4 36%, #e2d8cc 64%, #f6f1ea 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transform: rotateX(10deg) rotateY(-16deg) rotateZ(-3deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .license-card { transform: none; }
+}
