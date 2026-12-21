@@ -5,7 +5,6 @@ import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
 import { Controls, GetStarted, MoreThan, Moments, Privacy, WithoutWith } from "@/components/MacSections";
-import ShareSplit from "@/components/ShareSplit";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
 
@@ -107,7 +106,6 @@ export default function MacPage() {
 
       <WithoutWith />
       <Moments />
-      <ShareSplit />
       <Controls />
       <Privacy />
       <MoreThan />

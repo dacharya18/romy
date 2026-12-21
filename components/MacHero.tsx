@@ -1,186 +1,162 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import HeroTabs from "./HeroTabs";
+import { useEffect, useState, type ReactNode } from "react";
 import { Marked } from "./Marked";
 
-/** Each step of the Mac hero: the words that finish "Know what to say…", the tab, and the real Mac
- *  screens for it (captured from the app, 19 Dec 2026): the script under the camera with a script
- *  for that use, and the Romy window that goes with it. Sizes are in the screen's points. */
-const slides = [
-  { words: "in your videos", tab: "Videos", key: "videos", w: 1100, h: 688, full: true, illustration: true, alt: "A launch video's script under the Mac's camera, over Romy's camera filling the screen, with a woman about to record (an illustration, made with AI)" },
-  { words: "on every call", tab: "Calls", key: "calls", w: 520, h: 212, alt: "Notes for a team meeting under the Mac's camera, the words already said in peach, with Romy's small bar of controls below" },
-  { words: "in every demo", tab: "Demos", key: "demos", w: 520, h: 212, alt: "A product demo's script under the Mac's camera, the words already said in peach" },
-  { words: "in webinars", tab: "Webinars", key: "webinars", w: 520, h: 212, alt: "The opening of a webinar under the Mac's camera, the words already said in peach" },
-  { words: "in voiceovers", tab: "Voiceovers", key: "voiceovers", w: 520, h: 212, alt: "A podcast intro under the Mac's camera, above Romy's small voiceover bar with its record button" },
-  { words: "in a new language", tab: "Languages", key: "practice", w: 520, h: 212, alt: "A short Spanish script under the Mac's camera, being practised a sentence at a time" },
-] as const;
+/** The Mac hero (owner, 21 Dec 2026: the six tabs of uses were "too redundant and confusing"; replaced
+ *  with the two things that sell it, shown once): a call on a Mac, the script under the camera reading
+ *  itself word by word, and one switch between what you see and what the people on the call see. It
+ *  flips by itself until it's picked; with Reduce Motion on, nothing moves by itself. Drawn, not
+ *  captured: no person and no invented numbers. */
 
-const stepMs = 2000;
+const sentences = [
+  "Thanks for joining, everyone.",
+  "The launch moves to Thursday, so support has time to prepare.",
+  "Please send me your budgets by Friday.",
+  "That's all from me, so you get ten minutes back.",
+];
+const wordMs = 300;
+const flipMs = 5200;
 
-/** The screen the pictures sit on, in points, a little smaller than a MacBook's so the script reads
- *  at a glance. Windows are shown a little smaller than captured (they can be any size). */
-const screen = { w: 1100, h: 688 };
-/** The script under the camera: 440 points wide, as the app makes it. */
-const panel = { w: 440, h: 138 };
-const pct = (part: number, whole: number) => `${(part / whole) * 100}%`;
-/** How wide a window is shown on the screen, in points. */
-const shownWidth = (slide: { h: number }) => (slide.h > 450 ? 470 : 480);
-
-const noChanges = () => () => {};
-/** The view a link asks for, e.g. romy.video/mac?view=demos, or -1. */
-function linkedView() {
-  const view = new URLSearchParams(window.location.search).get("view")?.toLowerCase();
-  return slides.findIndex((slide) => slide.tab.toLowerCase() === view || slide.key === view);
+/** Where the reading is: which sentence, and how many of its words are said. */
+function useReading(still: boolean) {
+  const [at, setAt] = useState({ sentence: 0, word: 0 });
+  useEffect(() => {
+    if (still) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      setAt(({ sentence, word }) => {
+        const words = sentences[sentence].split(" ").length;
+        // A short pause at the end of each sentence, as a speaker takes a breath.
+        if (word < words + 2) return { sentence, word: word + 1 };
+        return { sentence: (sentence + 1) % sentences.length, word: 0 };
+      });
+    }, wordMs);
+    return () => window.clearInterval(timer);
+  }, [still]);
+  return still ? { sentence: 1, word: 6 } : at;
 }
 
-/** The Mac hero (owner, 19 Dec 2026: "rotating Know what to say on every call", every use that sells):
- *  the headline's last words and the Mac screen below move through calls, demos, videos, webinars,
- *  voiceovers and languages together, a step every 2 seconds. Tapping a tab picks one and stops the
- *  cycle; with Reduce Motion on, nothing moves by itself. On phones the picture closes in on the
- *  camera, so the script can be read. */
+function useReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => setReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
+  return reduced;
+}
+
 export default function MacHero({ children }: { children: ReactNode }) {
-  const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const linked = useSyncExternalStore(noChanges, linkedView, () => -1);
-  const index = picked ?? (linked >= 0 ? linked : step);
-  const auto = picked === null && linked < 0;
-  const tabs = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const [theirs, setTheirs] = useState(false);
+  const [picked, setPicked] = useState(false);
+  const { sentence, word } = useReading(reduced);
 
   useEffect(() => {
-    if (!auto) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (picked || reduced) return;
     const timer = window.setInterval(() => {
-      if (document.visibilityState === "visible") setStep((i) => (i + 1) % slides.length);
-    }, stepMs);
+      if (document.visibilityState === "visible") setTheirs((t) => !t);
+    }, flipMs);
     return () => window.clearInterval(timer);
-  }, [auto]);
+  }, [picked, reduced]);
 
-  // On phones the tabs scroll sideways: keep the one showing in view, without moving the page.
-  useEffect(() => {
-    const row = tabs.current;
-    const tab = row?.querySelectorAll<HTMLElement>("[role=tab]")[index];
-    if (!row || !tab || row.scrollWidth <= row.clientWidth) return;
-    const left = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
-    row.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }, [index]);
+  const pick = (value: boolean) => {
+    setPicked(true);
+    setTheirs(value);
+  };
+
+  const before = sentences[(sentence + sentences.length - 1) % sentences.length];
+  const words = sentences[sentence].split(" ");
+  const choices: [string, boolean][] = [
+    ["What you see", false],
+    ["What they see", true],
+  ];
 
   return (
     <section className="hero-dots relative overflow-hidden">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 text-center sm:pt-16 lg:pt-12">
         <h1 className="text-[2.3rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-white min-[400px]:text-[2.6rem] sm:text-[4.1rem] lg:text-[4rem]">
-          Know what to say
-          <span className="sr-only"> in your videos, on every call, in every demo, in webinars, in voiceovers and in a new language.</span>
-          <span aria-hidden="true" className="grid justify-items-center">
-            {slides.map((slide, i) => (
-              <span
-                key={slide.words}
-                className="col-start-1 row-start-1 pb-[0.12em] transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none"
-                style={{
-                  opacity: i === index ? 1 : 0,
-                  transform: i === index ? "none" : `translateY(${i < index ? "-0.35em" : "0.35em"})`,
-                }}
-              >
-                <Marked draw after="." key={i === index ? `on-${index}` : "off"}>{slide.words}</Marked>
-              </span>
-            ))}
-          </span>
+          Know what to say <Marked draw after=".">on every call</Marked>
         </h1>
 
         {children}
 
-        <HeroTabs
-          labels={slides.map((slide) => slide.tab)}
-          index={index}
-          auto={auto}
-          stepMs={stepMs}
-          onPick={setPicked}
-          controls="mac-screen"
-          label="Where Romy for Mac helps"
-          rowRef={tabs}
-          // Well clear of the buttons, so the page reads as two steps (owner, 21 Dec 2026: too busy).
-          className="mt-16 lg:mt-14"
-        />
+        {/* One switch: the same Mac, as you see it and as the call sees it. */}
+        <div role="radiogroup" aria-label="Whose screen" className="mt-14 inline-flex rounded-full border border-white/10 bg-[#17171A] p-1 lg:mt-12">
+          {choices.map(([label, value]) => {
+            const on = theirs === value;
+            return (
+              <button
+                key={label}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => pick(value)}
+                className={`min-h-11 cursor-pointer rounded-full px-5 text-[15px] font-semibold transition-colors duration-200 motion-reduce:transition-none ${
+                  on ? "bg-peach text-[#1A1310]" : "text-[#A9A29B] hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
 
-        {/* The Mac: its screen, the notch with the camera in it, and the script hanging from it. */}
-        <div id="mac-screen" className="mt-6 w-full max-w-[1000px]">
+        {/* The Mac, with a call on it. */}
+        <div className="mt-6 w-full max-w-[1000px]">
           <div className="rounded-[1.6rem] bg-[#0E0E10] p-[6px] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_28px_70px_rgba(0,0,0,0.7)] sm:p-[10px] md:rounded-[1.4rem]">
-            <div className="relative aspect-[480/400] overflow-hidden rounded-[1.2rem] bg-[#1A120D] md:aspect-[1100/688] md:rounded-[0.9rem]">
-              {/* The whole screen; phones see its top middle, around the camera, at a size that reads. */}
-              <div className="absolute top-0 left-[-64.583%] aspect-[1100/688] w-[229.167%] md:left-0 md:w-full">
-                {/* A plain warm desktop in Romy's colours, nothing else on it. */}
-                <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_115%,#E8A27C_0%,#A86545_32%,#3A2219_68%,#140D0A_100%)]" />
-                {slides.map((slide, i) => (
-                  <div
-                    key={slide.key}
-                    aria-hidden={i !== index}
-                    className="absolute inset-0 transition-opacity duration-[400ms] ease-out motion-reduce:transition-none"
-                    style={{ opacity: i === index ? 1 : 0 }}
-                  >
-                    {/* The Romy window for this use, under the script. */}
-                    <div
-                      className="absolute"
-                      style={
-                        // Filming fills the Mac's screen (owner, 20 Dec 2026); the other uses are a small bar.
-                        "full" in slide && slide.full
-                          ? { left: 0, top: 0, width: "100%", height: "100%" }
-                          : {
-                              left: pct((screen.w - shownWidth(slide)) / 2, screen.w),
-                              top: pct(slide.h > 450 ? 172 : 226, screen.h),
-                              width: pct(shownWidth(slide), screen.w),
-                            }
-                      }
-                    >
-                      <Image
-                        src={`/mac/hero/${slide.key}-${"full" in slide && slide.full ? "fullscreen" : "window"}.webp`}
-                        alt=""
-                        width={slide.w * 2}
-                        height={slide.h * 2}
-                        // The full-screen picture spans the whole Mac (up to 1000px, more on phones, where only the
-                        // middle shows): ask for a copy that size, not the small window's.
-                        sizes={"full" in slide && slide.full ? "(min-width: 768px) 1000px, 230vw" : "(min-width: 768px) 420px, 330px"}
-                        quality={"full" in slide && slide.full ? 90 : undefined}
-                        loading="eager"
-                        className={"full" in slide && slide.full ? "h-full w-full object-cover" : "h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"}
-                        style={"full" in slide && slide.full ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
-                      />
-                    </div>
-                    {/* The script under the camera, as captured. */}
-                    <Image
-                      src={`/mac/hero/${slide.key}-panel.webp`}
-                      alt={i === index ? slide.alt : ""}
-                      width={panel.w * 2}
-                      height={panel.h * 2}
-                      sizes="(min-width: 768px) 350px, 280px"
-                      priority={i === 0}
-                      loading="eager"
-                      className="absolute top-0 h-auto"
-                      style={{ left: pct((screen.w - panel.w) / 2, screen.w), width: pct(panel.w, screen.w) }}
-                    />
+            <div className="relative aspect-[4/3.4] overflow-hidden rounded-[1.2rem] bg-[#1B1B1F] sm:aspect-[16/10] md:rounded-[0.9rem]">
+              {/* The call: a shared slide and the people on it, drawn plainly. */}
+              <div aria-hidden="true" className="absolute inset-0">
+                <div className="absolute inset-x-[6%] top-[19%] bottom-[22%] rounded-xl bg-[#F6F1EA] sm:inset-x-[14%]">
+                  <div className="absolute inset-x-[10%] top-[22%]">
+                    <div className="h-[clamp(8px,1.6vw,16px)] w-[48%] rounded-full bg-[#264025]" />
+                    <div className="mt-[4%] h-[clamp(5px,0.8vw,8px)] w-[74%] rounded-full bg-[#264025]/25" />
+                    <div className="mt-[2.5%] h-[clamp(5px,0.8vw,8px)] w-[62%] rounded-full bg-[#264025]/25" />
                   </div>
-                ))}
-                {/* The notch, with the camera in it: the script sits right under it. */}
-                <div
-                  aria-hidden="true"
-                  className="absolute top-0 flex items-center justify-center rounded-b-[14%_32%] bg-black"
-                  style={{ left: pct((screen.w - 186) / 2, screen.w), width: pct(186, screen.w), height: pct(34, screen.h) }}
-                >
-                  <span className="block aspect-square w-[5.5%] rounded-full bg-[#16161C] shadow-[inset_0_0_0_1px_#26262E]" />
+                  <div className="absolute bottom-[14%] left-[10%] flex h-[34%] w-[40%] items-end gap-[6%]">
+                    {[45, 70, 58, 92].map((h) => (
+                      <div key={h} className="flex-1 rounded-t-md bg-[#A86545]/85" style={{ height: `${h}%` }} />
+                    ))}
+                  </div>
                 </div>
+                <div className="absolute inset-x-[6%] bottom-[5%] flex h-[12%] gap-[2%] sm:inset-x-[14%]">
+                  {["#82896E", "#A86545", "#DDCBB7", "#264025"].map((tone) => (
+                    <div key={tone} className="flex flex-1 items-center justify-center rounded-lg bg-[#26262B]">
+                      <span className="block aspect-square h-[55%] rounded-full opacity-80" style={{ background: tone }} />
+                    </div>
+                  ))}
+                </div>
+                {/* The share's own banner, so it's clear a screen is being shared. */}
+                <div className="absolute top-[11%] left-1/2 -translate-x-1/2 rounded-full bg-[#2E7D4F] px-3 py-1 text-[clamp(9px,1vw,12px)] font-semibold whitespace-nowrap text-white">
+                  You&rsquo;re sharing your screen
+                </div>
+              </div>
+
+              {/* The script under the camera: only on your own screen. */}
+              <div
+                className="absolute top-0 left-1/2 w-[74%] rounded-b-[1.4rem] bg-black px-[4%] pt-[6.5%] pb-[2.5%] text-center shadow-[0_14px_40px_rgba(0,0,0,0.55)] transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none sm:w-[42%] sm:rounded-b-[1.6rem] sm:pt-[4.2%]"
+                style={{ opacity: theirs ? 0 : 1, transform: `translateX(-50%) translateY(${theirs ? "-12px" : "0"})` }}
+                aria-hidden={theirs}
+              >
+                <p className="truncate text-[clamp(10px,1.25vw,14px)] font-bold text-peach/70">{before}</p>
+                <p className="mt-1 min-h-[2.6em] text-[clamp(13px,1.75vw,20px)] leading-snug font-bold text-balance">
+                  {words.map((w, i) => (
+                    <span key={i} className={`transition-colors duration-200 motion-reduce:transition-none ${i < word ? "text-peach" : "text-white"}`}>
+                      {w}
+                      {i < words.length - 1 ? " " : ""}
+                    </span>
+                  ))}
+                </p>
+              </div>
+
+              {/* The notch, with the camera in it. */}
+              <div aria-hidden="true" className="absolute top-0 left-1/2 flex h-[5%] w-[24%] -translate-x-1/2 items-center justify-center rounded-b-xl bg-black sm:w-[17%]">
+                <span className="block aspect-square h-[38%] rounded-full bg-[#16161C] shadow-[inset_0_0_0_1px_#26262E]" />
               </div>
             </div>
           </div>
           {/* The Mac's base, on wider screens. */}
           <div aria-hidden="true" className="mx-auto hidden h-3 w-[108%] -translate-x-[3.7%] rounded-b-[1.2rem] bg-gradient-to-b from-[#3A3A40] to-[#1C1C20] md:block" />
-          {/* Said quietly under the Mac rather than on her picture (owner, 21 Dec 2026). Its room stays when
-              she isn't shown, so nothing below moves. */}
-          <p
-            className="mt-4 text-center text-xs text-white/60 transition-opacity duration-200"
-            style={{ opacity: "illustration" in slides[index] && slides[index].illustration ? 1 : 0 }}
-            aria-hidden={!("illustration" in slides[index] && slides[index].illustration)}
-          >
-            The presenter is an illustration, made with AI.
+          <p className="mt-5 text-center text-[15px] text-[#A9A29B]" aria-live="polite">
+            {theirs ? "The call sees your slides. Your script isn't in the share." : "Your script sits under the camera and moves with your voice."}
           </p>
         </div>
       </div>
