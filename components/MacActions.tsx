@@ -28,9 +28,9 @@ export default async function MacActions({ className = "", note = true }: { clas
       </div>
       {note && (
         // Three short facts with ticks, as other Mac apps' pages do, not one long line (owner, 21 Dec 2026:
-        // the hero was too busy). Updates and the refund are on the pricing page.
+        // the hero was too busy). Lifetime updates said here too (owner, 21 Dec 2026); the refund is on the pricing page.
         <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[14px] text-[#A9A29B]">
-          {["Free to try", "Pay once", "macOS 15 or later"].map((fact) => (
+          {["Free to try", "Pay once", "Lifetime updates included", "macOS 15 or later"].map((fact) => (
             <li key={fact} className="inline-flex items-center gap-1.5">
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 text-peach" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m5 12 5 5 9-10" />

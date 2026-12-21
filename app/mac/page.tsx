@@ -4,6 +4,7 @@ import CheckoutNotice from "@/components/CheckoutNotice";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
+import ShareSplit from "@/components/ShareSplit";
 import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
@@ -22,11 +23,6 @@ const features: { title: string; word: string; text: string }[] = [
     title: "Look people in the eye",
     word: "in the eye",
     text: "Your words hang right under your Mac's camera, two or three lines at a time, so your eyes stay close to the lens instead of drifting to notes at the side of the screen.",
-  },
-  {
-    title: "Keep your notes to yourself",
-    word: "to yourself",
-    text: "Share your whole screen, record it or take a screenshot, and Romy isn't in any of them. Check what others see shows you exactly what your share shows, before the call starts.",
   },
   {
     title: "Never blank mid-sentence",
@@ -69,7 +65,7 @@ const questions: [string, string][] = [
   ],
   [
     "Are updates included?",
-    "Yes, every one. Romy tells you when there's a new version and installs it with one click. Your license carries over.",
+    "Yes, for life. Every new version is included: Romy tells you when there's a new version and installs it with one click. Your license carries over.",
   ],
   [
     "How do I get my license key?",
@@ -86,6 +82,18 @@ const questions: [string, string][] = [
   [
     "Will people on my call see my script?",
     "No. Romy keeps all its windows out of screen shares, screenshots and screen recordings. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you exactly what your share shows, before the call. A screen mirrored to a TV or projector shows everything, Romy included.",
+  ],
+  [
+    "Does it work with my video call app?",
+    "Yes. Romy sits on your screen, not inside the call, so it works with any video call, webinar or recording app that uses your Mac's camera.",
+  ],
+  [
+    "Does it work on an iMac or an external screen?",
+    "Yes. Romy hangs from the top of the screen with the camera, the built-in one at first. Move it to another screen once and it opens there from then on, or drag it anywhere you like.",
+  ],
+  [
+    "Does it work on an Intel Mac?",
+    "Yes. Romy runs on Apple silicon and Intel Macs with macOS 15 or later.",
   ],
   [
     "Does my iPhone plan cover the Mac?",
@@ -119,7 +127,18 @@ export default function MacPage() {
         </Suspense>
       </MacHero>
 
-      {features.map((feature) => (
+      {features.slice(0, 1).map((feature) => (
+        <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
+          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.6rem]">
+            <Headline text={feature.title} word={feature.word} />
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
+        </section>
+      ))}
+
+      <ShareSplit />
+
+      {features.slice(1).map((feature) => (
         <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
           <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.6rem]">
             <Headline text={feature.title} word={feature.word} />

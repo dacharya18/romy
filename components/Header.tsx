@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import NavLinks from "./NavLinks";
+import NotchCue from "./NotchCue";
 
 export default function Header() {
   return (
-    <header className="border-b border-white/10 bg-[#0B0B0C]">
+    <header className="relative border-b border-white/10 bg-[#0B0B0C]">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5">
         <Link href="/" className="flex items-center gap-2.5 sm:gap-3" aria-label="Romy home">
           <Image src="/app-icon.png" alt="" width={52} height={52} className="h-10 w-10 rounded-[22%] sm:h-[52px] sm:w-[52px]" priority />
@@ -14,6 +15,7 @@ export default function Header() {
             2026); Privacy and Terms are in the footer. */}
         <NavLinks />
       </nav>
+      <NotchCue />
     </header>
   );
 }
