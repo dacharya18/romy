@@ -4,8 +4,8 @@ import CheckoutNotice from "@/components/CheckoutNotice";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
+import { Controls, GetStarted, MoreThan, Moments, Privacy, WithoutWith } from "@/components/MacSections";
 import ShareSplit from "@/components/ShareSplit";
-import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
 
@@ -15,44 +15,6 @@ export const metadata: Metadata = pageMeta(
   "Look people in the eye and sound sure of every word on calls, demos and videos. Your script sits under your Mac's camera, follows your voice and stays off the screen share. $29.99 once.",
   "/mac",
 );
-
-// What the Mac gets someone, then how (owner, 11 and 19 Dec 2026: the outcome, never the feature, as the
-// headline, and never "lose your place"). Only what the Mac app was seen doing (19 Dec 2026).
-const features: { title: string; word: string; text: string }[] = [
-  {
-    title: "Look people in the eye",
-    word: "in the eye",
-    text: "Your words hang right under your Mac's camera, two or three lines at a time, so your eyes stay close to the lens instead of drifting to notes at the side of the screen.",
-  },
-  {
-    title: "Never blank mid-sentence",
-    word: "blank",
-    text: "The next words are always under the camera. Romy listens and moves with you, and waits while you stop to think. What you say is understood on your Mac and never sent anywhere.",
-  },
-  {
-    title: "Make the video you keep putting off",
-    word: "putting off",
-    text: "Film yourself with your Mac's camera or webcam, the words by the lens. Do it in a few short shots, then save it or share it.",
-  },
-  {
-    title: "Present like you know it by heart",
-    word: "by heart",
-    text: "Keep your talk or a few points in view while you present. Point at it to pause, make it bigger, or drag it anywhere. The arrow keys step through it, and shortcuts work from any app.",
-  },
-  {
-    title: "Your script, ready in seconds",
-    word: "ready in seconds",
-    text: "Open a Word file, a PDF, Markdown or a PowerPoint deck, and its words or speaker notes become your script, points and all.",
-  },
-];
-
-// More of what someone gets from Romy on the Mac, as a plain list.
-const extras: [string, string][] = [
-  ["Walk into the call ready", "Read it out loud first with nothing recorded, so the words feel like yours."],
-  ["Get the voiceover done in one sitting", "Read into the mic, hands-free, while the words follow your voice. Saved as a WAV file."],
-  ["Hear it before anyone else does", "Romy reads your script to you in a natural voice, so clunky lines show up early."],
-  ["Say it with confidence in a new language", "Romy says each sentence, then listens while you say it back."],
-];
 
 const questions: [string, string][] = [
   [
@@ -96,6 +58,22 @@ const questions: [string, string][] = [
     "Yes. Romy runs on Apple silicon and Intel Macs with macOS 15 or later.",
   ],
   [
+    "What does Romy need permission for?",
+    "The microphone and speech recognition, so it can follow your voice, and the camera when you record. It never asks for Accessibility. Check what others see asks to record the screen only when you use it, so it can show you your share.",
+  ],
+  [
+    "Does it need the internet?",
+    "No. Following your voice runs on your Mac. Romy only goes online to check your license and look for updates.",
+  ],
+  [
+    "Does it work on a Mac without a notch?",
+    "Yes. On a Mac without one, the script hangs from the top middle of the screen, just under the camera.",
+  ],
+  [
+    "Can people see it if I want them to?",
+    "Yes. Turn off Hide Romy from screen shares in Settings, for a demo or a walkthrough, and turn it back on after.",
+  ],
+  [
     "Does my iPhone plan cover the Mac?",
     "No. Romy for Mac and Romy for iPhone are separate purchases, each with its own scripts.",
   ],
@@ -127,42 +105,16 @@ export default function MacPage() {
         </Suspense>
       </MacHero>
 
-      {features.slice(0, 1).map((feature) => (
-        <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
-          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.6rem]">
-            <Headline text={feature.title} word={feature.word} />
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
-        </section>
-      ))}
-
+      <WithoutWith />
+      <Moments />
       <ShareSplit />
-
-      {features.slice(1).map((feature) => (
-        <section key={feature.title} className="mx-auto max-w-3xl px-4 py-10 text-center">
-          <h2 className="text-[2rem] font-extrabold tracking-[-0.025em] leading-tight text-balance text-white sm:text-[2.6rem]">
-            <Headline text={feature.title} word={feature.word} />
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-[#BDB6AF]">{feature.text}</p>
-        </section>
-      ))}
-
-      <section className="py-14">
-        <div className="mx-auto max-w-5xl px-4">
-          <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Also in Romy for Mac</h2>
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-x-14 gap-y-8 sm:grid-cols-2">
-            {extras.map(([title, text]) => (
-              <li key={title}>
-                <h3 className="text-lg font-bold text-white">{title}</h3>
-                <p className="mt-1 text-[16px] leading-relaxed text-[#BDB6AF]">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Controls />
+      <Privacy />
+      <MoreThan />
 
       {/* The license, what it gets you and one way to buy it (owner, 20 Dec 2026: no download here). */}
       <MacLicenseOffer />
+      <GetStarted />
 
       <section className="mx-auto max-w-3xl px-4 py-6">
         <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Common questions</h2>
