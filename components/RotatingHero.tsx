@@ -102,7 +102,7 @@ export default function RotatingHero() {
           Make more videos, with less effort.
         </p>
 
-        <AppStoreSoon className="mt-3" />
+        <AppStoreSoon className="mt-7" />
 
         <HeroTabs
           labels={slides.map((slide) => slide.tab)}
@@ -130,7 +130,7 @@ export default function RotatingHero() {
                   placeClass[place === 0 ? "center" : place === 1 ? "right" : place === slides.length - 1 ? "left" : "back"]
                 } ${side ? "cursor-pointer" : ""}`}
               >
-                <div className="rounded-[2.6rem] bg-[#161618] p-2.5 shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_28px_70px_rgba(0,0,0,0.7)]">
+                <div className="keep-dark rounded-[2.6rem] bg-[#161618] p-2.5 shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_24px_60px_rgba(0,0,0,0.22)]">
                   {/* Dark while the screen loads, like the camera, never a white flash. */}
                   <div className="relative overflow-hidden rounded-[2.1rem] bg-[#161616]">
                   {/* The Dynamic Island, where the iPhone has it, so the screen reads as a phone. */}

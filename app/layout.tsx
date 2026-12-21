@@ -22,15 +22,15 @@ export const metadata: Metadata = {
   appleWebApp: { title: "Romy" },
 };
 
-// The phone's browser bar matches the dark page.
-export const viewport: Viewport = { themeColor: "#0b0b0c", colorScheme: "dark" };
+// The phone's browser bar matches the light page (owner, 21 Dec 2026: the site went light).
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
-        <main className="flex-1">{children}</main>
+        <main className="page-light flex-1">{children}</main>
         <Footer />
         {/* Visit counts for the website only: no cookies, nothing that identifies anyone. The app has no analytics. */}
         <Analytics />
