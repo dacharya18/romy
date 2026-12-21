@@ -9,7 +9,7 @@ import { Marked } from "./Marked";
  *  screens for it (captured from the app, 19 Dec 2026): the script under the camera with a script
  *  for that use, and the Romy window that goes with it. Sizes are in the screen's points. */
 const slides = [
-  { words: "in your videos", tab: "Videos", key: "videos", w: 560, h: 560, illustration: true, alt: "A launch video's script under the Mac's camera, above Romy's camera window with a woman about to record (an illustration, made with AI)" },
+  { words: "in your videos", tab: "Videos", key: "videos", w: 1100, h: 688, full: true, illustration: true, alt: "A launch video's script under the Mac's camera, over Romy's camera filling the screen, with a woman about to record (an illustration, made with AI)" },
   { words: "on every call", tab: "Calls", key: "calls", w: 520, h: 212, alt: "Notes for a team meeting under the Mac's camera, the words already said in peach, with Romy's small bar of controls below" },
   { words: "in every demo", tab: "Demos", key: "demos", w: 520, h: 212, alt: "A product demo's script under the Mac's camera, the words already said in peach" },
   { words: "in webinars", tab: "Webinars", key: "webinars", w: 520, h: 212, alt: "The opening of a webinar under the Mac's camera, the words already said in peach" },
@@ -120,20 +120,26 @@ export default function MacHero({ children }: { children: ReactNode }) {
                     {/* The Romy window for this use, under the script. */}
                     <div
                       className="absolute"
-                      style={{
-                        left: pct((screen.w - shownWidth(slide)) / 2, screen.w),
-                        top: pct(slide.h > 450 ? 172 : 226, screen.h),
-                        width: pct(shownWidth(slide), screen.w),
-                      }}
+                      style={
+                        // Filming fills the Mac's screen (owner, 20 Dec 2026); the other uses are a small bar.
+                        "full" in slide && slide.full
+                          ? { left: 0, top: 0, width: "100%", height: "100%" }
+                          : {
+                              left: pct((screen.w - shownWidth(slide)) / 2, screen.w),
+                              top: pct(slide.h > 450 ? 172 : 226, screen.h),
+                              width: pct(shownWidth(slide), screen.w),
+                            }
+                      }
                     >
                       <Image
-                        src={`/mac/hero/${slide.key}-window.webp`}
+                        src={`/mac/hero/${slide.key}-${"full" in slide && slide.full ? "fullscreen" : "window"}.webp`}
                         alt=""
                         width={slide.w * 2}
                         height={slide.h * 2}
                         sizes="(min-width: 768px) 420px, 330px"
                         loading="eager"
-                        className="h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+                        className={"full" in slide && slide.full ? "h-full w-full object-cover" : "h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"}
+                        style={"full" in slide && slide.full ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
                       />
                       {"illustration" in slide && slide.illustration && (
                         <span className="absolute bottom-[3%] left-[3%] rounded-full bg-black/35 px-1.5 py-px text-[9px] font-semibold text-white/90">Illustration</span>
