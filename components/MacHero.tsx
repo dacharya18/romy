@@ -124,7 +124,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
                     </div>
                   ))}
                 </div>
-                {/* The share's own banner, so it's clear a screen is being shared. */}
+                {/* The share's own banner, so it's clear a screen is being shared (owner, 21 Dec 2026: keep it). */}
                 <div className="absolute top-[11%] left-1/2 -translate-x-1/2 rounded-full bg-[#2E7D4F] px-3 py-1 text-[clamp(9px,1vw,12px)] font-semibold whitespace-nowrap text-white">
                   You&rsquo;re sharing your screen
                 </div>
@@ -148,7 +148,12 @@ export default function MacHero({ children }: { children: ReactNode }) {
               </div>
 
               {/* The notch, with the camera in it. */}
-              <div aria-hidden="true" className="absolute top-0 left-1/2 flex h-[5%] w-[24%] -translate-x-1/2 items-center justify-center rounded-b-xl bg-black sm:w-[17%]">
+              {/* Only on your own Mac: the people on the call see the screen, not the notch (owner, 21 Dec 2026). */}
+              <div
+                aria-hidden="true"
+                className="absolute top-0 left-1/2 flex h-[5%] w-[24%] -translate-x-1/2 items-center justify-center rounded-b-xl bg-black transition-opacity duration-300 motion-reduce:transition-none sm:w-[17%]"
+                style={{ opacity: theirs ? 0 : 1 }}
+              >
                 <span className="block aspect-square h-[38%] rounded-full bg-[#16161C] shadow-[inset_0_0_0_1px_#26262E]" />
               </div>
             </div>

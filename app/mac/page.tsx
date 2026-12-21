@@ -5,17 +5,24 @@ import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
 import { Controls, GetStarted, MoreThan, Moments, Privacy, WithoutWith } from "@/components/MacSections";
+import { macOffer } from "@/lib/macOffer";
 import { pricing } from "@/lib/pricing";
-import { pageMeta } from "@/lib/site";
+import { pageMeta, site } from "@/lib/site";
 
 // Outcome first, then how (owner, 19 Dec 2026: "give users the output not the features").
+// Search (owner, 21 Dec 2026: "optimize for people searching for a teleprompter for Mac"): the words people
+// type lead the title and the description; the page itself still leads with the outcome.
 export const metadata: Metadata = pageMeta(
-  "Romy for Mac: know what to say on camera",
-  "Look people in the eye and sound sure of every word on calls, demos and videos. Your script sits under your Mac's camera, follows your voice and stays off the screen share. $29.99 once.",
+  "Teleprompter for Mac That Follows Your Voice",
+  "Romy is a teleprompter for Mac that sits right under your camera, follows your voice and stays out of screen shares. For videos, calls, demos and webinars. Free to try, then pay once.",
   "/mac",
 );
 
 const questions: [string, string][] = [
+  [
+    "How is Romy different from other teleprompters for Mac?",
+    "It sits right under the camera, so your eyes stay near the lens. It follows your voice and waits when you pause, stays out of screen shares, opens Word, PDF and PowerPoint files, and can also film you, record a voiceover or help you practice. You pay once.",
+  ],
   [
     "Can I try it before I buy?",
     "Yes. Download it free and use it on your next few calls and videos. When you're ready, buy a license in the app or here, and it unlocks with one click.",
@@ -90,12 +97,36 @@ const questions: [string, string][] = [
   ],
 ];
 
-export default function MacPage() {
+export default async function MacPage() {
+  const offer = await macOffer();
+  // What search engines read about the app and its questions.
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        name: "Romy for Mac",
+        alternateName: "Romy Teleprompter for Mac",
+        url: `${site}/mac`,
+        image: `${site}/app-icon.png`,
+        operatingSystem: "macOS 15 or later",
+        applicationCategory: "BusinessApplication",
+        description: "A teleprompter for Mac that sits under the camera, follows your voice and stays out of screen shares, for videos, calls, demos and webinars.",
+        offers: { "@type": "Offer", price: offer.price.replace("$", ""), priceCurrency: "USD", url: `${site}/mac/pricing` },
+        publisher: { "@type": "Organization", name: "Novara LLC" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: questions.map(([question, answer]) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
+      },
+    ],
+  };
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
       <MacHero>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
-          Look into the lens and sound sure of every word, in videos, calls and demos.
+          The teleprompter for Mac that sits under your camera and follows your voice, in videos, calls and demos.
         </p>
         {/* Try it free or buy the license, side by side (owner, 19 Dec 2026). */}
         <MacActions className="mt-8 lg:mt-5" />
