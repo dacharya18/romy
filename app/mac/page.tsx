@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
-import EarlyPricing from "@/components/EarlyPricing";
-import LicenseCard from "@/components/LicenseCard";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
+import MacLicenseOffer from "@/components/MacLicenseOffer";
 import { Headline } from "@/components/Marked";
 import { pricing } from "@/lib/pricing";
 import { pageMeta } from "@/lib/site";
@@ -57,21 +56,6 @@ const extras: [string, string][] = [
   ["Get the voiceover done in one sitting", "Read into the mic, hands-free, while the words follow your voice. Saved as a WAV file."],
   ["Hear it before anyone else does", "Romy reads your script to you in a natural voice, so clunky lines show up early."],
   ["Say it with confidence in a new language", "Romy says each sentence, then listens while you say it back."],
-];
-
-/** What a license gets you, said as what you can do (owner, 19 Dec 2026: outcomes first, never features). */
-const peach = "bg-peach/15 text-peach";
-const sand = "bg-[#DDCBB7]/15 text-[#E9D8C8]";
-const sage = "bg-[#82896E]/30 text-[#D3D9BE]";
-const clay = "bg-[#A86545]/30 text-[#F0B08C]";
-const outcomes: [string, string, string, string][] = [
-  ["Look people", "in the eye", "on every call", peach],
-  ["Keep", "your notes", "out of the screen share", sand],
-  ["Never", "go blank", "mid-sentence", sage],
-  ["Film", "the video", "you keep putting off", clay],
-  ["Turn", "a Word file or PDF", "into your script", sand],
-  ["Get", "the voiceover", "done in one sitting", peach],
-  ["Sound sure", "in a new language", "", sage],
 ];
 
 const questions: [string, string][] = [
@@ -158,32 +142,8 @@ export default function MacPage() {
         </div>
       </section>
 
-      {/* The license as a card, what it gets you beside it, then the same two choices (owner, 19 Dec 2026). */}
-      <section className="mx-auto max-w-5xl px-4 py-16">
-        <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
-          Pay once. <Headline text="Know what to say on every call from now on." word="every call" />
-        </h2>
-        <p className="mx-auto mt-4 max-w-xl text-center text-[18px] leading-relaxed text-pretty text-[#BDB6AF]">
-          One payment, no subscription. Your license lasts a lifetime, and every update is included.
-        </p>
-        <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
-          <LicenseCard className="mx-auto w-full max-w-[440px]" />
-          <ul className="mx-auto space-y-4 text-[19px] leading-snug text-[#BDB6AF] sm:text-[20px]">
-            {outcomes.map(([before, chip, after, tone]) => (
-              <li key={chip}>
-                {before}
-                <span className={`mx-1 inline-block rounded-lg px-2 py-0.5 font-bold ${tone}`}>{chip}</span>
-                {after}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <EarlyPricing className="mt-14" />
-        <MacActions className="mt-8" note={false} />
-        <p className="mt-4 text-center text-[15px] leading-relaxed text-[#A9A29B]">
-          Paid through Stripe. Your key shows right after checkout. Full refund within {pricing.macRefundDays} days.
-        </p>
-      </section>
+      {/* The license, what it gets you and one way to buy it (owner, 20 Dec 2026: no download here). */}
+      <MacLicenseOffer />
 
       <section className="mx-auto max-w-3xl px-4 py-6">
         <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Common questions</h2>
