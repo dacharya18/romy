@@ -12,11 +12,12 @@ const clay = "bg-[#A86545]/30 text-[#F0B08C]";
 const outcomes: [string, string, string, string][] = [
   ["Look people", "in the eye", "on every call", peach],
   ["Keep", "your notes", "out of the screen share", sand],
-  ["Never", "go blank", "mid-sentence", sage],
+  ["Know", "what comes next", "every time you speak", sage],
   ["Film", "the video", "you keep putting off", clay],
-  ["Turn", "a Word file or PDF", "into your script", sand],
+  ["Look good", "in any room", "with a new background", sand],
+  ["Turn", "a Word file or PDF", "into your script", sage],
   ["Get", "the voiceover", "done in one sitting", peach],
-  ["Sound sure", "in a new language", "", sage],
+  ["Sound sure", "in a new language", "", clay],
 ];
 
 /** The license on its own (owner, 20 Dec 2026, after slideshow.sh): what you pay and what you get, the early

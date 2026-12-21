@@ -3,7 +3,8 @@ import { Headline } from "@/components/Marked";
 
 /** The /mac page after the hero (owner, 21 Dec 2026: "short, great outcomes, not a lot of scrolling, keywords
  *  and title points, not long descriptions"): the mess without Romy against one calm screen with it, then
- *  everything it does as short keyword tiles. Only what the Mac app does. */
+ *  everything it does as short tiles: what you can do, then how (owner, 21 Dec 2026: "wording that is user outcome friendly and understood by real users";
+ *  never "lost your place"). Only what the Mac app does. */
 
 const card = "rounded-2xl border border-white/10 bg-[#141416]";
 const heading = "text-center text-[2rem] leading-tight font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.6rem]";
@@ -43,7 +44,7 @@ function Screen({ children }: { children: ReactNode }) {
   );
 }
 
-/** Without Romy: notes in every corner, the slide buried under them, the place lost. */
+/** Without Romy: notes in every corner, the slide buried under them. */
 function Mess() {
   return (
     <Screen>
@@ -92,8 +93,8 @@ function Calm() {
 
 export function WithoutWith() {
   const sides = [
-    { title: "Without Romy", picture: <Mess />, points: ["Eyes off the camera", "Lost your place", "Notes in the share", "Windows everywhere"] },
-    { title: "With Romy", picture: <Calm />, points: ["Eyes on the lens", "Always on the right line", "Only you see it", "One clean screen"] },
+    { title: "Without Romy", picture: <Mess />, points: ["You look away to read", "You stop to find your notes", "Everyone sees your notes", "Windows all over your screen"] },
+    { title: "With Romy", picture: <Calm />, points: ["You look right at people", "You always know what's next", "Only you see your notes", "One clean screen"] },
   ];
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">
@@ -105,7 +106,7 @@ export function WithoutWith() {
           <div key={title} className={`${card} p-6 sm:p-7`}>
             <h3 className={`text-2xl font-extrabold ${i ? "text-peach" : "text-[#A9A29B]"}`}>{title}</h3>
             <div className="mt-5 mb-6">{picture}</div>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-[16px] font-semibold">
+            <ul className="grid gap-x-4 gap-y-2 text-[16px] font-semibold sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
               {points.map((point) => (
                 <li key={point} className={`flex items-center gap-2 ${i ? "text-white" : "text-[#A9A29B]"}`}>
                   <span aria-hidden="true" className={`text-[15px] ${i ? "text-peach" : "text-red-400"}`}>
@@ -125,22 +126,22 @@ export function WithoutWith() {
 /** Everything it does, a keyword and a few words each (it replaces four longer sections). */
 export function Features() {
   const features: [string, string][] = [
-    ["Follows your voice", "Waits when you pause"],
-    ["Under the camera", "Eyes stay on the lens"],
-    ["Hidden from screen shares", "And from recordings"],
-    ["Opens your files", "Word, PDF, PowerPoint"],
-    ["Speed keys", "Left and Right"],
-    ["Clicker ready", "Page Up and Page Down"],
-    ["Works from any app", "Control-Option keys"],
-    ["Menu bar controls", "Start, pause, hide"],
-    ["Any screen", "iMac or external display"],
-    ["Your look", "Size, font, color, opacity"],
-    ["Record video", "With your Mac's camera"],
-    ["Voiceovers", "Hands-free, saved as WAV"],
-    ["Practice", "Out loud, nothing recorded"],
-    ["New languages", "Hear it, say it back"],
-    ["Private", "Voice and scripts stay on your Mac"],
-    ["No account", "Download and start"],
+    ["Talk at your own pace", "It follows your voice and waits for you"],
+    ["Look right at people", "Your words sit under the camera"],
+    ["Share your screen", "Nobody else sees your script"],
+    ["Change what's behind you", "Blur, a new room or a green screen"],
+    ["Use the script you have", "Word, PowerPoint, PDF or text"],
+    ["Speed up or slow down", "Press an arrow key while you talk"],
+    ["Use your clicker", "It moves your script line by line"],
+    ["Control it mid-call", "Start and pause from any app"],
+    ["Film yourself", "Record, trim and save in one place"],
+    ["Post with captions", "Made from what you said"],
+    ["Record a voiceover", "Hands free, ready for any editor"],
+    ["Practice out loud", "Nothing gets recorded"],
+    ["Speak a new language", "Hear each line, then say it back"],
+    ["Make it easy to read", "Pick the size, font and colors"],
+    ["Use any screen", "MacBook, iMac or a second display"],
+    ["Keep it to yourself", "Voice and scripts stay on your Mac"],
   ];
   return (
     <section className="mx-auto max-w-5xl px-4 py-12">

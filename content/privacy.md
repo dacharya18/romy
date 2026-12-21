@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 19 December 2026
+Last updated: 21 December 2026
 
 Romy is an app for iPhone and Mac, and a website (romy.video), made by Novara LLC, a Virginia limited liability company ("we", "us").
 
@@ -32,6 +32,7 @@ These use Apple's built-in tools and run on your iPhone.
 
 - **Voice:** your speech is turned into words so the script can follow you, and to make captions.
 - **Face:** after a take, the app checks how often you faced the camera. It finds where a face is and which way it points, not whose face it is. It makes no face print.
+- **Background, on Mac:** if you change what's behind you in a video, the app finds which part of the picture is you so it can change the rest. This runs on your Mac. Pictures you add stay there too.
 
 Your iPhone may download speech files for your language from Apple.
 

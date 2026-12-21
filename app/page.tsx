@@ -13,7 +13,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const steps = [
   ["Add your script", "Paste it, type it, or get a first draft from a topic."],
-  ["Hit record and talk", "The words sit under the lens and wait when you pause."],
+  ["Hit record and talk", "Your words sit under the camera and wait when you pause."],
   ["Post it", "Add captions, then save or share."],
 ];
 
@@ -48,7 +48,7 @@ const features: Feature[] = [
   {
     title: "Look your viewers in the eye",
     underline: "in the eye",
-    text: "The line you're on sits right under the lens, so your eyes stay where your viewers are. Romy even tells you when the phone is at eye level.",
+    text: "The line you're on sits right under the camera, so you're looking at your viewers while you read. Romy even tells you when the phone is at eye level.",
     art: "/art/2026-12-14/eye-line.png",
     alt: "Romy's camera with the script right under the lens, above a woman on the camera (an illustration, made with AI), and the note Eyes level with the lens, shown larger beside the phone",
   },
@@ -69,7 +69,7 @@ const features: Feature[] = [
   {
     title: "Sound like you, not a script",
     underline: "you",
-    text: "Write a few points instead of every word and talk around them. Romy moves on when you start the next one.",
+    text: "Write a few points instead of every word and talk around them. Romy moves on when you do.",
     art: "/art/2026-12-14/points.png",
     alt: "A few points above Romy's camera while a man films (an illustration, made with AI), the one being talked about in a soft box, shown larger",
   },
@@ -124,12 +124,12 @@ function FeatureRow({ feature, flip }: { feature: Feature; flip: boolean }) {
 }
 
 const extras = [
-  ["Never stare at a blank page", "Give it a topic and get a script to edit. Needs Apple Intelligence."],
+  ["Start with a first draft", "Give it a topic and get a script to edit. Needs Apple Intelligence."],
   ["Look good in a dark room", "Your screen becomes a soft light, with the script still on it."],
-  ["Catch clunky lines early", "Hear your script read aloud before you record."],
+  ["Hear how it sounds first", "Hear your script read aloud before you record."],
   ["Sound prepared on every call", "Keep your notes on screen over your video calls."],
-  ["Nail it one part at a time", "Record in short shots. Romy joins them into one video."],
-  ["Turn the phone, keep your eyes up", "On its side, the script moves beside the lens."],
+  ["Film it one part at a time", "Record in short shots. Romy joins them into one video."],
+  ["Turn the phone, keep your eyes up", "On its side, the script moves beside the camera."],
 ];
 
 // The answers as plain words too, for search engines (FAQPage below). Only true, checked answers.
@@ -137,7 +137,7 @@ const faqs: [string, ReactNode, string?][] = [
   ["Do I need an account?", "No. Open Romy, add a script and hit record."],
   [
     "Will people see I'm reading?",
-    "Your eyes stay by the lens, where the line you're on sits. Talk around a few points to sound even more like yourself.",
+    "You're looking at the camera: the line you're on sits right by it. Talk around a few points to sound even more like yourself.",
   ],
   ["Can you see my scripts or videos?", "No. They stay on your iPhone unless you share them."],
   [

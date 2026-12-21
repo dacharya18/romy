@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
+import MacBackgrounds from "@/components/MacBackgrounds";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
@@ -21,7 +22,7 @@ export const metadata: Metadata = pageMeta(
 const questions: [string, string][] = [
   [
     "How is Romy different from other teleprompters for Mac?",
-    "It sits right under the camera, so your eyes stay near the lens. It follows your voice and waits when you pause, stays out of screen shares, opens Word, PDF and PowerPoint files, and can also film you, record a voiceover or help you practice. You pay once.",
+    "It sits right under the camera, so you look at people while you read. It follows your voice and waits when you pause, stays out of screen shares and opens Word, PDF and PowerPoint files. It can also film you with a new background, record a voiceover or help you practice. You pay once.",
   ],
   [
     "Can I try it before I buy?",
@@ -46,6 +47,10 @@ const questions: [string, string][] = [
   [
     "Will people on my call see my script?",
     "No. Romy keeps all its windows out of screen shares, screenshots and screen recordings. Apple can change how screen capture works in an update, so Romy's Check what others see button shows you exactly what your share shows, before the call. A screen mirrored to a TV or projector shows everything, Romy included. For a demo, turn off Hide Romy from screen shares in Settings.",
+  ],
+  [
+    "Can I change the background behind me?",
+    "Yes, in the videos you record. Blur your room, pick one of the backgrounds that come with Romy, use your own picture, or choose a green screen to add something else in your video editor. You don't need a real green screen. Your original recording is kept, so you can change your mind later. In a live call, use the background setting in your call app.",
   ],
   [
     "Does it work with my video call app?",
@@ -112,6 +117,7 @@ export default async function MacPage() {
       </MacHero>
 
       <WithoutWith />
+      <MacBackgrounds />
       <Features />
 
       {/* The license, what it gets you and one way to buy it (owner, 20 Dec 2026: no download here). */}

@@ -11,7 +11,7 @@ No. There's nothing to sign up for. Open Romy, add a script and press record.
 Romy listens on your iPhone as you speak and moves the script along with you. Pause or go off script and it waits. If you'd rather keep a steady pace, tap Auto above the record button and set the speed with minus and plus.
 
 **Where does the script sit?**
-At the top of the screen, right under the camera, so your eyes stay close to the lens. Pinch the words to make them bigger or smaller.
+At the top of the screen, right under the camera, so you look at your viewers while you read. Pinch the words to make them bigger or smaller.
 
 **Can I talk around a few points instead of reading every word?**
 Yes. Start a line with a dash, like "- New prices from March 1", and it becomes a point. Talk about it in your own words, and Romy moves on when you start the next one.
