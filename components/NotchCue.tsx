@@ -31,7 +31,7 @@ export default function NotchCue() {
   if (!onMac) return null;
 
   return (
-    <div aria-hidden="true" className="keep-dark pointer-events-none absolute top-0 left-1/2 z-10 hidden -translate-x-1/2 lg:block">
+    <div aria-hidden="true" className="pointer-events-none absolute top-0 left-1/2 z-10 hidden -translate-x-1/2 lg:block">
       <div className="rounded-b-[22px] bg-black px-7 pt-2.5 pb-3 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_30px_rgba(0,0,0,0.5)]">
         <p className="text-[15px] font-bold whitespace-nowrap">
           {words.map((word, i) => (

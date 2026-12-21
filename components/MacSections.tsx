@@ -32,7 +32,7 @@ function Slide() {
 
 function Screen({ children }: { children: ReactNode }) {
   return (
-    <div className="keep-dark relative mx-auto w-full max-w-[420px]">
+    <div className="relative mx-auto w-full max-w-[420px]">
       <div className="rounded-[0.9rem] bg-[#0E0E10] p-[5px] shadow-[0_0_0_1px_rgba(255,255,255,0.1)]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[0.6rem] bg-[#F6F1EA]">
           {children}

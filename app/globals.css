@@ -119,33 +119,3 @@ body {
 }
 .buy-white:hover { background: #F6F1EA; }
 .buy-white:focus-visible { outline: 3px solid #E8A27C; outline-offset: 3px; }
-
-/* The /mac page is light (owner, 21 Dec 2026: "very clean and not distracting"): its page carries .page-light,
- * and the same components the dark pages use take light colours there. Anything drawn as a Mac or under the
- * camera keeps its dark look (.keep-dark). Unlayered, so these win over Tailwind's utilities. */
-body:has(.page-light) { background: #fff; color: #141414; }
-body:has(.page-light) :is(header, footer) { background: #fff; border-color: rgb(0 0 0 / 0.08); }
-body:has(.page-light) :is(.text-white, .text-\[\#F4EEE8\]):not(.keep-dark, .keep-dark *) { color: #141414; }
-body:has(.page-light) .text-\[\#BDB6AF\]:not(.keep-dark *) { color: #57534e; }
-body:has(.page-light) :is(.text-\[\#A9A29B\], .text-\[\#D6D0CA\]):not(.keep-dark *) { color: #625c57; }
-body:has(.page-light) .text-\[\#6F6963\] { color: #a8a29e; }
-body:has(.page-light) .text-peach:not(.keep-dark *) { color: #9a5a3b; }
-body:has(.page-light) .text-\[\#E9D8C8\] { color: #6e5236; }
-body:has(.page-light) .text-\[\#D3D9BE\] { color: #4a5239; }
-body:has(.page-light) .text-\[\#F0B08C\] { color: #8a4f33; }
-body:has(.page-light) .text-\[\#F4E3C3\] { color: #7a5200; }
-body:has(.page-light) .border-white\/10:not(.keep-dark *) { border-color: rgb(0 0 0 / 0.09); }
-body:has(.page-light) .bg-white\/10:not(.keep-dark *) { background-color: rgb(0 0 0 / 0.07); }
-body:has(.page-light) :is(.bg-\[\#141416\], .bg-\[\#17171A\]):not(.keep-dark *) { background-color: #f7f5f2; }
-body:has(.page-light) :is(.hover\:text-white, .hover\:text-peach):hover { color: #141414; }
-body:has(.page-light) .hero-dots::before { background-image: radial-gradient(circle, rgb(0 0 0 / 0.07) 1.2px, transparent 1.6px); }
-body:has(.page-light) .buy-white {
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.14), 0 10px 28px -12px rgba(232, 162, 124, 0.7);
-}
-body:has(.page-light) .buy-white:hover { background: #f7f5f2; }
-body:has(.page-light) .bg-\[\#121214\] { background-color: #f7f5f2; }
-body:has(.page-light) .bg-\[\#0b0b0c\]:not(.keep-dark *) { background-color: #141414; }
-body:has(.page-light) .bg-\[\#0b0b0c\]:not(.keep-dark *).text-white { color: #fff; }
-body:has(.page-light) :is(.border-white\/15, .border-white\/20, .border-white\/25):not(.keep-dark *) { border-color: rgb(0 0 0 / 0.15); }
-body:has(.page-light) .bg-white\/15:not(.keep-dark *) { background-color: rgb(0 0 0 / 0.12); }
-body:has(.page-light) .text-\[\#E6E1DC\] { color: #292524; }
