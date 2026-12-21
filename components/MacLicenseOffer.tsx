@@ -51,7 +51,7 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
       <div className="mx-auto mt-8 max-w-[560px]">
         <a
           href="/mac/buy"
-          className="flex min-h-16 w-full items-center justify-center rounded-2xl bg-white px-6 text-[19px] font-bold text-[#141414] shadow-[0_18px_50px_-14px_rgba(232,162,124,0.55)] hover:bg-[#F6F1EA]"
+          className="buy-white flex min-h-16 w-full items-center justify-center rounded-2xl px-6 text-[19px] font-bold"
         >
           Buy a license · {offer.price}
         </a>

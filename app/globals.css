@@ -89,3 +89,33 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .license-card { transform: none; }
 }
+
+/* "Buy license": white on the dark page, with a soft warm light along its bottom edge (owner, 20 Dec 2026,
+   after slideshow.sh's button; our peach, terracotta and sage, never a rainbow). */
+.buy-white {
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  color: #141414;
+  box-shadow:
+    inset 0 -2px 0 rgba(232, 162, 124, 0.55),
+    0 10px 28px -10px rgba(232, 162, 124, 0.55),
+    0 14px 34px -16px rgba(130, 137, 110, 0.6);
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.buy-white::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -7px;
+  height: 14px;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(50% 100% at 28% 50%, rgba(232, 162, 124, 0.9), transparent),
+    radial-gradient(50% 100% at 72% 50%, rgba(130, 137, 110, 0.85), transparent);
+  filter: blur(7px);
+  pointer-events: none;
+}
+.buy-white:hover { background: #F6F1EA; }
+.buy-white:focus-visible { outline: 3px solid #E8A27C; outline-offset: 3px; }

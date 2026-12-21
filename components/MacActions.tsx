@@ -22,7 +22,7 @@ export default async function MacActions({ className = "", note = true }: { clas
         </a>
         <a
           href="/mac/pricing"
-          className="inline-flex min-h-14 items-center justify-center rounded-2xl border border-peach/35 bg-[#17171A] px-6 text-[17px] font-bold text-white shadow-[0_14px_40px_-12px_rgba(232,162,124,0.45)] hover:border-peach"
+          className="buy-white inline-flex min-h-14 items-center justify-center rounded-2xl px-6 text-[17px] font-bold"
         >
           Buy license · {offer.price}
         </a>
