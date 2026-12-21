@@ -101,7 +101,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
 
         {/* The Mac, with a call on it. */}
         <div className="mt-6 w-full max-w-[1000px]">
-          <div className="rounded-[1.6rem] bg-[#0E0E10] p-[6px] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_28px_70px_rgba(0,0,0,0.7)] sm:p-[10px] md:rounded-[1.4rem]">
+          <div className="keep-dark rounded-[1.6rem] bg-[#0E0E10] p-[6px] shadow-[0_0_0_1px_rgba(0,0,0,0.12),0_24px_60px_rgba(0,0,0,0.22)] sm:p-[10px] md:rounded-[1.4rem]">
             <div className="relative aspect-[4/3.4] overflow-hidden rounded-[1.2rem] bg-[#1B1B1F] sm:aspect-[16/10] md:rounded-[0.9rem]">
               {/* The call: a shared slide and the people on it, drawn plainly. */}
               <div aria-hidden="true" className="absolute inset-0">

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
 import MacActions from "@/components/MacActions";
@@ -12,6 +12,8 @@ import { pageMeta, site } from "@/lib/site";
 // Outcome first, then how (owner, 19 Dec 2026: "give users the output not the features").
 // Search (owner, 21 Dec 2026: "optimize for people searching for a teleprompter for Mac"): the words people
 // type lead the title and the description; the page itself still leads with the outcome.
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
+
 export const metadata: Metadata = pageMeta(
   "Teleprompter for Mac That Follows Your Voice",
   "Romy is a teleprompter for Mac that sits right under your camera, follows your voice and stays out of screen shares. For videos, calls, demos and webinars. Free to try, then pay once.",
@@ -98,7 +100,7 @@ export default async function MacPage() {
     ],
   };
   return (
-    <main>
+    <main className="page-light">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
       <MacHero>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
