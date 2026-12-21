@@ -9,9 +9,9 @@ import { Marked } from "./Marked";
  *  screens for it (captured from the app, 19 Dec 2026): the script under the camera with a script
  *  for that use, and the Romy window that goes with it. Sizes are in the screen's points. */
 const slides = [
+  { words: "in your videos", tab: "Videos", key: "videos", w: 560, h: 560, illustration: true, alt: "A launch video's script under the Mac's camera, above Romy's camera window with a woman about to record (an illustration, made with AI)" },
   { words: "on every call", tab: "Calls", key: "calls", w: 520, h: 212, alt: "Notes for a team meeting under the Mac's camera, the words already said in peach, with Romy's small bar of controls below" },
   { words: "in every demo", tab: "Demos", key: "demos", w: 520, h: 212, alt: "A product demo's script under the Mac's camera, the words already said in peach" },
-  { words: "in your videos", tab: "Videos", key: "videos", w: 560, h: 560, illustration: true, alt: "A launch video's script under the Mac's camera, above Romy's camera window with a woman about to record (an illustration, made with AI)" },
   { words: "in webinars", tab: "Webinars", key: "webinars", w: 520, h: 212, alt: "The opening of a webinar under the Mac's camera, the words already said in peach" },
   { words: "in voiceovers", tab: "Voiceovers", key: "voiceovers", w: 520, h: 212, alt: "A podcast intro under the Mac's camera, above Romy's small voiceover bar with its record button" },
   { words: "in a new language", tab: "Languages", key: "practice", w: 520, h: 212, alt: "A short Spanish script under the Mac's camera, being practised a sentence at a time" },
@@ -71,7 +71,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 text-center sm:pt-16 lg:pt-12">
         <h1 className="text-[2.3rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-white min-[400px]:text-[2.6rem] sm:text-[4.1rem] lg:text-[4rem]">
           Know what to say
-          <span className="sr-only"> on every call, in every demo, in your videos, in webinars, in voiceovers and in a new language.</span>
+          <span className="sr-only"> in your videos, on every call, in every demo, in webinars, in voiceovers and in a new language.</span>
           <span aria-hidden="true" className="grid justify-items-center">
             {slides.map((slide, i) => (
               <span
