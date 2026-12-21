@@ -144,10 +144,10 @@ const faqs: [string, ReactNode, string?][] = [
     "What does it cost?",
     <>
       On iPhone, {pricing.yearly} a year or {pricing.monthly} a month, each with {pricing.trialDays} days free, or {pricing.once}{" "}
-      once. Romy for Mac is {pricing.mac} once (US prices).{" "}
+      once. Romy for Mac is a one-time payment, from {pricing.mac} (US prices).{" "}
       <Link href="/#pricing" className="font-semibold text-peach underline underline-offset-2">See pricing</Link>
     </>,
-    `On iPhone, ${pricing.yearly} a year or ${pricing.monthly} a month, each with ${pricing.trialDays} days free, or ${pricing.once} once. Romy for Mac is ${pricing.mac} once (US prices).`,
+    `On iPhone, ${pricing.yearly} a year or ${pricing.monthly} a month, each with ${pricing.trialDays} days free, or ${pricing.once} once. Romy for Mac is a one-time payment, from ${pricing.mac} (US prices).`,
   ],
   [
     "Can I post my videos to TikTok, Instagram or YouTube?",
@@ -161,9 +161,9 @@ const faqs: [string, ReactNode, string?][] = [
     "Is there a Mac or Android version?",
     <>
       There&apos;s <Link href="/mac" className="font-semibold text-peach underline underline-offset-2">Romy for Mac</Link>, a separate
-      purchase of {pricing.mac} once. No Android version yet.
+      one-time purchase. No Android version yet.
     </>,
-    `There's Romy for Mac, a separate purchase of ${pricing.mac} once. No Android version yet.`,
+    `There's Romy for Mac, a separate one-time purchase. No Android version yet.`,
   ],
 ];
 

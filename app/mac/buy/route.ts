@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { macOfferNow } from "@/lib/macOffer";
 import { startMacCheckout } from "@/lib/stripe";
 import { site } from "@/lib/site";
 
@@ -24,7 +25,8 @@ export async function GET(request: NextRequest) {
   }
   const origin = process.env.VERCEL_ENV === "production" ? site : request.nextUrl.origin;
   try {
-    const session = await startMacCheckout(origin);
+    const offer = await macOfferNow();
+    const session = await startMacCheckout(origin, offer.priceId);
     if (!session.url) throw new Error("no checkout url");
     return NextResponse.redirect(session.url, 303);
   } catch (error) {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LicenseCard from "@/components/LicenseCard";
+import EarlyPricing from "@/components/EarlyPricing";
 import MacActions from "@/components/MacActions";
 import { pricing } from "@/lib/pricing";
 
@@ -82,12 +83,14 @@ export function MacPlan() {
           <p className="text-[19px] leading-relaxed text-[#BDB6AF]">
             Look people in the eye on every call, with your script under the camera and out of the screen share.
           </p>
+          <p className="mt-3 text-[16px] leading-relaxed text-[#BDB6AF]">One payment, no subscription. A lifetime license, updates included.</p>
           <Link href="/mac" className="mt-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
             See Romy for Mac
           </Link>
         </div>
       </div>
-      <MacActions className="mt-8" />
+      <EarlyPricing className="mt-8" />
+      <MacActions className="mt-6" />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import "server-only";
 
 /** A small Stripe client for the Mac's checkout: two calls, so no SDK. Secrets are set only on Vercel:
- *  STRIPE_SECRET_KEY (test keys until launch) and STRIPE_MAC_PRICE_ID (the $29.99 price of the "Romy for
- *  Mac" product, tax code txcd_10202000, Downloadable Software, personal use). Managed Payments makes
+ *  STRIPE_SECRET_KEY (test keys until launch) and STRIPE_MAC_PRICE_ID (the early $29.99 price of the "Romy for
+ *  Mac" product), STRIPE_MAC_LATER_PRICE_ID (its $49.99 price, once the early licenses are gone; lib/macOffer.ts, tax code txcd_10202000, Downloadable Software, personal use). Managed Payments makes
  *  Stripe the seller of record, so it works out and files sales tax and VAT (owner, 19 Dec 2026). The price is
  *  tax-inclusive (the Stripe price's tax_behavior is "inclusive"): people pay $29.99 and the tax comes out of it
  *  (owner, 19 Dec 2026). Said only in the terms, never on a selling page. The live price must be set the same way. */
@@ -41,10 +41,25 @@ export type CheckoutSession = {
   customer_details: { email: string | null } | null;
 };
 
+/** How many Romy for Mac licenses have been paid for: completed checkouts of the Mac product (both
+ *  prices), at most a few hundred pages a call. Used for the early price's count, so it's never made up. */
+export async function paidMacLicenses(): Promise<number> {
+  let count = 0;
+  let after: string | undefined;
+  for (let page = 0; page < 20; page++) {
+    const list = await call<{ data: CheckoutSession[]; has_more: boolean }>(
+      `/checkout/sessions?status=complete&limit=100${after ? `&starting_after=${after}` : ""}`,
+      { method: "GET" },
+    );
+    count += list.data.filter((s) => s.metadata?.product === "romy-mac" && s.payment_status === "paid").length;
+    if (!list.has_more || list.data.length === 0) break;
+    after = list.data[list.data.length - 1].id;
+  }
+  return count;
+}
+
 /** A hosted checkout for one Romy for Mac license. It comes back to /mac/thanks with the session's id. */
-export function startMacCheckout(origin: string): Promise<CheckoutSession> {
-  const price = process.env.STRIPE_MAC_PRICE_ID;
-  if (!price) throw new Error("STRIPE_MAC_PRICE_ID is not set");
+export function startMacCheckout(origin: string, price: string): Promise<CheckoutSession> {
   return call<CheckoutSession>("/checkout/sessions", {
     method: "POST",
     form: {

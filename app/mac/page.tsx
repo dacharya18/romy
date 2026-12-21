@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import CheckoutNotice from "@/components/CheckoutNotice";
+import EarlyPricing from "@/components/EarlyPricing";
 import LicenseCard from "@/components/LicenseCard";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
@@ -80,7 +81,11 @@ const questions: [string, string][] = [
   ],
   [
     "Is it a subscription?",
-    `No. It's ${pricing.mac} once, and the license never expires.`,
+    "No. You pay once, and the license lasts a lifetime.",
+  ],
+  [
+    "Are updates included?",
+    "Yes, every one. Romy tells you when there's a new version and installs it with one click. Your license carries over.",
   ],
   [
     "How do I get my license key?",
@@ -156,8 +161,11 @@ export default function MacPage() {
       {/* The license as a card, what it gets you beside it, then the same two choices (owner, 19 Dec 2026). */}
       <section className="mx-auto max-w-5xl px-4 py-16">
         <h2 className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
-          One license. <Headline text="Every call after it." word="Every call" />
+          Pay once. <Headline text="Know what to say on every call from now on." word="every call" />
         </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center text-[18px] leading-relaxed text-pretty text-[#BDB6AF]">
+          One payment, no subscription. Your license lasts a lifetime, and every update is included.
+        </p>
         <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
           <LicenseCard className="mx-auto w-full max-w-[440px]" />
           <ul className="mx-auto space-y-4 text-[19px] leading-snug text-[#BDB6AF] sm:text-[20px]">
@@ -170,7 +178,11 @@ export default function MacPage() {
             ))}
           </ul>
         </div>
-        <MacActions className="mt-14" />
+        <EarlyPricing className="mt-14" />
+        <MacActions className="mt-8" note={false} />
+        <p className="mt-4 text-center text-[15px] leading-relaxed text-[#A9A29B]">
+          Paid through Stripe. Your key shows right after checkout. Full refund within {pricing.macRefundDays} days.
+        </p>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 py-6">
