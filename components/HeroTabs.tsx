@@ -44,7 +44,7 @@ export default function HeroTabs({
               }`}
             >
               {text}
-              <span aria-hidden="true" className="absolute inset-x-3 bottom-1.5 h-[2px] overflow-hidden rounded-full bg-white/15">
+              <span aria-hidden="true" className={`absolute inset-x-3 bottom-1.5 h-[2px] overflow-hidden rounded-full ${on ? "bg-white/15" : ""}`}>
                 {on && (
                   <span
                     // Re-keyed each time, so the line starts filling again with every change.

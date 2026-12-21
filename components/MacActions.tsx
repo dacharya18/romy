@@ -1,5 +1,4 @@
 import { macOffer } from "@/lib/macOffer";
-import { pricing } from "@/lib/pricing";
 
 /** The Mac's two choices, side by side and the same size (owner, 19 Dec 2026, from a picture the owner liked): try it
  *  free, or buy the license now. On a narrow phone they stack. No Apple logo: Apple allows it only in its own
@@ -28,12 +27,18 @@ export default async function MacActions({ className = "", note = true }: { clas
         </a>
       </div>
       {note && (
-        <p className="mt-4 text-center text-[15px] leading-relaxed text-[#A9A29B]">
-          <span className="whitespace-nowrap">macOS 15 or later</span> ·{" "}
-          <span className="whitespace-nowrap">One-time payment, no subscription</span> ·{" "}
-          <span className="whitespace-nowrap">Updates included</span> ·{" "}
-          <span className="whitespace-nowrap">Full refund within {pricing.macRefundDays} days</span>
-        </p>
+        // Three short facts with ticks, as other Mac apps' pages do, not one long line (owner, 21 Dec 2026:
+        // the hero was too busy). Updates and the refund are on the pricing page.
+        <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[14px] text-[#A9A29B]">
+          {["Free to try", "Pay once", "macOS 15 or later"].map((fact) => (
+            <li key={fact} className="inline-flex items-center gap-1.5">
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-3.5 w-3.5 text-peach" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m5 12 5 5 9-10" />
+              </svg>
+              {fact}
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

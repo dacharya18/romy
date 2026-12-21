@@ -99,7 +99,8 @@ export default function MacHero({ children }: { children: ReactNode }) {
           controls="mac-screen"
           label="Where Romy for Mac helps"
           rowRef={tabs}
-          className="mt-10 lg:mt-7"
+          // Well clear of the buttons, so the page reads as two steps (owner, 21 Dec 2026: too busy).
+          className="mt-16 lg:mt-14"
         />
 
         {/* The Mac: its screen, the notch with the camera in it, and the script hanging from it. */}
