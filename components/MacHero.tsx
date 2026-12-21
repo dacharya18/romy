@@ -144,9 +144,6 @@ export default function MacHero({ children }: { children: ReactNode }) {
                         className={"full" in slide && slide.full ? "h-full w-full object-cover" : "h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"}
                         style={"full" in slide && slide.full ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
                       />
-                      {"illustration" in slide && slide.illustration && (
-                        <span className="absolute bottom-[3%] left-[3%] rounded-full bg-black/35 px-1.5 py-px text-[9px] font-semibold text-white/90">Illustration</span>
-                      )}
                     </div>
                     {/* The script under the camera, as captured. */}
                     <Image
@@ -175,6 +172,15 @@ export default function MacHero({ children }: { children: ReactNode }) {
           </div>
           {/* The Mac's base, on wider screens. */}
           <div aria-hidden="true" className="mx-auto hidden h-3 w-[108%] -translate-x-[3.7%] rounded-b-[1.2rem] bg-gradient-to-b from-[#3A3A40] to-[#1C1C20] md:block" />
+          {/* Said quietly under the Mac rather than on her picture (owner, 21 Dec 2026). Its room stays when
+              she isn't shown, so nothing below moves. */}
+          <p
+            className="mt-4 text-center text-xs text-white/60 transition-opacity duration-200"
+            style={{ opacity: "illustration" in slides[index] && slides[index].illustration ? 1 : 0 }}
+            aria-hidden={!("illustration" in slides[index] && slides[index].illustration)}
+          >
+            The presenter is an illustration, made with AI.
+          </p>
         </div>
       </div>
     </section>
