@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     return [{ source: "/pricing", destination: "/#pricing", permanent: true }];
   },
   partialPrefetching: true,
+  // 90 for the Mac's full-screen picture, where a face fills the screen (MacHero); 75 everywhere else.
+  images: { qualities: [75, 90] },
   turbopack: {
     rules: {
       "*.css": {

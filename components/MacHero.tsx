@@ -136,7 +136,10 @@ export default function MacHero({ children }: { children: ReactNode }) {
                         alt=""
                         width={slide.w * 2}
                         height={slide.h * 2}
-                        sizes="(min-width: 768px) 420px, 330px"
+                        // The full-screen picture spans the whole Mac (up to 1000px, more on phones, where only the
+                        // middle shows): ask for a copy that size, not the small window's.
+                        sizes={"full" in slide && slide.full ? "(min-width: 768px) 1000px, 230vw" : "(min-width: 768px) 420px, 330px"}
+                        quality={"full" in slide && slide.full ? 90 : undefined}
                         loading="eager"
                         className={"full" in slide && slide.full ? "h-full w-full object-cover" : "h-auto w-full drop-shadow-[0_18px_40px_rgba(0,0,0,0.55)]"}
                         style={"full" in slide && slide.full ? { width: "100%", height: "100%", objectFit: "cover" } : undefined}
