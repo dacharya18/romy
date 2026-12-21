@@ -4,7 +4,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Marked } from "./Marked";
 
 /** The Mac hero (owner, 21 Dec 2026: the six tabs of uses were "too redundant and confusing"; replaced
- *  with the two things that sell it, shown once): a call on a Mac, the script under the camera reading
+ *  with the two things that sell it, shown once; "on camera", not "on every call": it's for videos too, owner, 21 Dec 2026): a call on a Mac, the script under the camera reading
  *  itself word by word, and one switch between what you see and what the people on the call see. It
  *  flips by itself until it's picked; with Reduce Motion on, nothing moves by itself. Drawn, not
  *  captured: no person and no invented numbers. */
@@ -73,7 +73,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
     <section className="hero-dots relative overflow-hidden">
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 pt-12 pb-16 text-center sm:pt-16 lg:pt-12">
         <h1 className="text-[2.3rem] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-white min-[400px]:text-[2.6rem] sm:text-[4.1rem] lg:text-[4rem]">
-          Know what to say <Marked draw after=".">on every call</Marked>
+          Know what to say <Marked draw after=".">on camera</Marked>
         </h1>
 
         {children}
@@ -156,7 +156,7 @@ export default function MacHero({ children }: { children: ReactNode }) {
           {/* The Mac's base, on wider screens. */}
           <div aria-hidden="true" className="mx-auto hidden h-3 w-[108%] -translate-x-[3.7%] rounded-b-[1.2rem] bg-gradient-to-b from-[#3A3A40] to-[#1C1C20] md:block" />
           <p className="mt-5 text-center text-[15px] text-[#A9A29B]" aria-live="polite">
-            {theirs ? "The call sees your slides. Your script isn't in the share." : "Your script sits under the camera and moves with your voice."}
+            {theirs ? "Calls and recordings see your screen, never your script." : "Your script sits under the camera and moves with your voice."}
           </p>
         </div>
       </div>

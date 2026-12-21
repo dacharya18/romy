@@ -10,7 +10,7 @@ import { pageMeta } from "@/lib/site";
 
 // Outcome first, then how (owner, 19 Dec 2026: "give users the output not the features").
 export const metadata: Metadata = pageMeta(
-  "Romy for Mac: know what to say on every call",
+  "Romy for Mac: know what to say on camera",
   "Look people in the eye and sound sure of every word on calls, demos and videos. Your script sits under your Mac's camera, follows your voice and stays off the screen share. $29.99 once.",
   "/mac",
 );
@@ -95,7 +95,7 @@ export default function MacPage() {
     <main>
       <MacHero>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
-          Look people in the eye and sound sure of every word.
+          Look into the lens and sound sure of every word, in videos, calls and demos.
         </p>
         {/* Try it free or buy the license, side by side (owner, 19 Dec 2026). */}
         <MacActions className="mt-8 lg:mt-5" />

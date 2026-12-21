@@ -29,7 +29,7 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
     <section className={plain ? "" : "mx-auto max-w-5xl px-4 py-16"}>
       {!plain && (
         <Title className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
-          Pay once. <Headline text="Know what to say on every call from now on." word="every call" />
+          Pay once. <Headline text="Know what to say on camera from now on." word="on camera" />
         </Title>
       )}
       <p className={`mx-auto max-w-xl text-center text-[18px] leading-relaxed text-pretty text-[#BDB6AF] ${plain ? "" : "mt-4"}`}>
