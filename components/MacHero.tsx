@@ -9,12 +9,12 @@ import { Marked } from "./Marked";
  *  screens for it (captured from the app, 19 Dec 2026): the script under the camera with a script
  *  for that use, and the Romy window that goes with it. Sizes are in the screen's points. */
 const slides = [
-  { words: "on every call", tab: "Calls", key: "calls", w: 520, h: 392, alt: "Notes for a team meeting under the Mac's camera, the words already said in peach, with Romy's small window of controls below" },
-  { words: "in every demo", tab: "Demos", key: "demos", w: 520, h: 392, alt: "A product demo's script under the Mac's camera, the words already said in peach" },
+  { words: "on every call", tab: "Calls", key: "calls", w: 520, h: 212, alt: "Notes for a team meeting under the Mac's camera, the words already said in peach, with Romy's small bar of controls below" },
+  { words: "in every demo", tab: "Demos", key: "demos", w: 520, h: 212, alt: "A product demo's script under the Mac's camera, the words already said in peach" },
   { words: "in your videos", tab: "Videos", key: "videos", w: 560, h: 560, illustration: true, alt: "A launch video's script under the Mac's camera, above Romy's camera window with a woman about to record (an illustration, made with AI)" },
-  { words: "in webinars", tab: "Webinars", key: "webinars", w: 520, h: 392, alt: "The opening of a webinar under the Mac's camera, the words already said in peach" },
-  { words: "in voiceovers", tab: "Voiceovers", key: "voiceovers", w: 520, h: 392, alt: "A podcast intro under the Mac's camera, above Romy's voiceover window with its record button" },
-  { words: "in a new language", tab: "Languages", key: "practice", w: 520, h: 392, alt: "A short Spanish script under the Mac's camera, being practised a sentence at a time" },
+  { words: "in webinars", tab: "Webinars", key: "webinars", w: 520, h: 212, alt: "The opening of a webinar under the Mac's camera, the words already said in peach" },
+  { words: "in voiceovers", tab: "Voiceovers", key: "voiceovers", w: 520, h: 212, alt: "A podcast intro under the Mac's camera, above Romy's small voiceover bar with its record button" },
+  { words: "in a new language", tab: "Languages", key: "practice", w: 520, h: 212, alt: "A short Spanish script under the Mac's camera, being practised a sentence at a time" },
 ] as const;
 
 const stepMs = 2000;
