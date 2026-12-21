@@ -1,6 +1,6 @@
 /** The two ways to get Romy, side by side (owner, 21 Dec 2026): the iPhone app on the App Store, coming soon
  *  until launch (a dark button that says so and goes nowhere yet; it becomes the App Store link at launch), and
- *  the Mac, which goes to its license page, where it can be bought. No Apple logo: Apple allows it only inside
+ *  the Mac, which goes to its page, where it can be downloaded free or bought (owner, 21 Dec 2026). No Apple logo: Apple allows it only inside
  *  its own badge. On a narrow phone they stack. */
 export default function AppStoreSoon({ className = "" }: { className?: string }) {
   return (
@@ -15,7 +15,7 @@ export default function AppStoreSoon({ className = "" }: { className?: string })
         <span className="mt-1 text-[17px] leading-none font-bold">App Store</span>
       </span>
       <a
-        href="/mac/pricing"
+        href="/mac"
         className="inline-flex min-h-14 flex-col items-center justify-center rounded-2xl bg-peach px-5 text-[#1A1310] hover:bg-[#F0B08C]"
       >
         <span className="text-[12px] leading-none font-semibold text-[#1A1310]/75">Get it for</span>

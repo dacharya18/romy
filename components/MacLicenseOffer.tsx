@@ -20,7 +20,7 @@ const outcomes: [string, string, string, string][] = [
 ];
 
 /** The license on its own (owner, 20 Dec 2026, after slideshow.sh): what you pay and what you get, the early
- *  price, and one big button to buy. No download here: "Buy license" on /mac comes to /mac/pricing, where this is
+ *  price, and a button to try it free beside the one to buy (owner, 21 Dec 2026; there was no download here from 20 Dec): "Buy license" on /mac comes to /mac/pricing, where this is
  *  the page; the bottom of /mac and the home page's pricing show it too (`plain`: under their own title). */
 export default async function MacLicenseOffer({ heading = "h2", plain = false }: { heading?: "h1" | "h2"; plain?: boolean }) {
   const offer = await macOffer();
@@ -73,15 +73,29 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
         </tbody>
       </table>
       <EarlyPricing className="mt-14" />
+      {/* Try it free or buy, side by side, here too (owner, 21 Dec 2026: the pricing page needs both). */}
       <div className="mx-auto mt-8 max-w-[560px]">
-        <a
-          href="/mac/buy"
-          className="buy-white flex min-h-16 w-full items-center justify-center rounded-2xl px-6 text-[19px] font-bold"
-        >
-          Buy a license · {offer.price}
-        </a>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <a
+            href="/mac/download"
+            className="inline-flex min-h-16 items-center justify-center gap-2.5 rounded-2xl bg-peach px-6 text-[18px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 4v11" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M5 20h14" />
+            </svg>
+            Download free
+          </a>
+          <a
+            href="/mac/buy"
+            className="buy-white inline-flex min-h-16 items-center justify-center rounded-2xl px-6 text-[18px] font-bold"
+          >
+            Buy a license · {offer.price}
+          </a>
+        </div>
         <p className="mt-4 text-center text-[15px] leading-relaxed text-[#A9A29B]">
-          Paid through Stripe. Your key shows right after checkout. Full refund within {pricing.macRefundDays} days.
+          Try it free first. Paid through Stripe, and your key shows right after checkout. Full refund within {pricing.macRefundDays} days.
         </p>
       </div>
     </section>
