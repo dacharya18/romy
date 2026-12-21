@@ -21,16 +21,18 @@ const outcomes: [string, string, string, string][] = [
 
 /** The license on its own (owner, 20 Dec 2026, after slideshow.sh): what you pay and what you get, the early
  *  price, and one big button to buy. No download here: "Buy license" on /mac comes to /mac/pricing, where this is
- *  the page; the bottom of /mac shows it too. */
-export default async function MacLicenseOffer({ heading = "h2" }: { heading?: "h1" | "h2" }) {
+ *  the page; the bottom of /mac and the home page's pricing show it too (`plain`: under their own title). */
+export default async function MacLicenseOffer({ heading = "h2", plain = false }: { heading?: "h1" | "h2"; plain?: boolean }) {
   const offer = await macOffer();
   const Title = heading;
   return (
-    <section className="mx-auto max-w-5xl px-4 py-16">
-      <Title className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
-        Pay once. <Headline text="Know what to say on every call from now on." word="every call" />
-      </Title>
-      <p className="mx-auto mt-4 max-w-xl text-center text-[18px] leading-relaxed text-pretty text-[#BDB6AF]">
+    <section className={plain ? "" : "mx-auto max-w-5xl px-4 py-16"}>
+      {!plain && (
+        <Title className="text-center text-[2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">
+          Pay once. <Headline text="Know what to say on every call from now on." word="every call" />
+        </Title>
+      )}
+      <p className={`mx-auto max-w-xl text-center text-[18px] leading-relaxed text-pretty text-[#BDB6AF] ${plain ? "" : "mt-4"}`}>
         One payment, no subscription. Your license lasts a lifetime, and every update is included.
       </p>
       <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import LicenseCard from "@/components/LicenseCard";
-import EarlyPricing from "@/components/EarlyPricing";
-import MacActions from "@/components/MacActions";
+import MacLicenseOffer from "@/components/MacLicenseOffer";
 import { pricing } from "@/lib/pricing";
 
 const plans = [
@@ -74,23 +72,15 @@ export default function PricingPlans() {
 /** Romy for Mac's one price, as wide as the three iPhone plans above it (owner, 19 Dec 2026: pricing broken down
  *  for both). One obvious choice, Buy, with a quiet link to the Mac page beside it. */
 export function MacPlan() {
-  // The license card and the same two choices as /mac (owner, 19 Dec 2026).
+  // The same as /mac/pricing: the license, early pricing and one button to buy (owner, 20 Dec 2026).
   return (
-    <div className="rounded-2xl border border-white/10 bg-[#17171A] px-5 py-8 sm:px-8">
-      <div className="grid items-center gap-8 md:grid-cols-[1fr_1fr]">
-        <LicenseCard className="mx-auto w-full max-w-[380px]" />
-        <div className="text-center md:text-left">
-          <p className="text-[19px] leading-relaxed text-[#BDB6AF]">
-            Look people in the eye on every call, with your script under the camera and out of the screen share.
-          </p>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#BDB6AF]">One payment, no subscription. A lifetime license, updates included.</p>
-          <Link href="/mac" className="mt-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
-            See Romy for Mac
-          </Link>
-        </div>
-      </div>
-      <EarlyPricing className="mt-8" />
-      <MacActions className="mt-6" />
+    <div className="rounded-2xl border border-white/10 bg-[#17171A] px-5 py-10 sm:px-8">
+      <MacLicenseOffer plain />
+      <p className="mt-6 text-center">
+        <Link href="/mac" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-white underline underline-offset-4 hover:text-peach">
+          See Romy for Mac, and try it free
+        </Link>
+      </p>
     </div>
   );
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romy for Mac's updates, read by the app once a day (Sparkle). Each new version adds an <item> made by
+     Sparkle's generate_appcast with the update key (keychain account "romy"): its version, the signed DMG's
+     address and its EdDSA signature. Empty until the first release. -->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Romy for Mac</title>
+    <link>https://www.romy.video/mac/appcast.xml</link>
+    <description>Updates to Romy for Mac. Every update is included with a license.</description>
+    <language>en</language>
+  </channel>
+</rss>
