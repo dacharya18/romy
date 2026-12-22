@@ -28,12 +28,12 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
       </div>
       <EarlyPricing className="mt-14" />
       {/* Try it free or buy, side by side, here too (owner, 21 Dec 2026: the pricing page needs both). */}
-      <div className="mx-auto mt-8 max-w-[560px]">
+      <div className="mx-auto mt-8 max-w-[600px]">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <DownloadForMac />
           <a
             href="/mac/buy"
-            className="buy-glow inline-flex min-h-14 items-center justify-center rounded-2xl px-6 text-[17px] font-bold whitespace-nowrap text-white"
+            className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap text-white"
           >
             Buy a license · {offer.price}
           </a>

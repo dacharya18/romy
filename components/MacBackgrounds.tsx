@@ -43,7 +43,7 @@ export default function MacBackgrounds() {
         {choices.map(([file, name], i) => (
           <Image
             key={file}
-            src={`/mac/backgrounds/${file}.webp`}
+            src={`/mac/rooms/${file}.webp`}
             alt={i === index ? `A woman filming in Romy for Mac (an illustration, made with AI). Background: ${name}` : ""}
             aria-hidden={i !== index}
             fill

@@ -8,7 +8,7 @@ export default async function EarlyPricing({ className = "" }: { className?: str
   if (!offer.counted || offer.left === null) return null;
   const labels = ["First 97", "Next 50", "From then on"];
   return (
-    <div className={`mx-auto max-w-[560px] ${className}`}>
+    <div className={`mx-auto max-w-[600px] ${className}`}>
       <p className="text-center text-[19px] leading-snug text-balance text-[#A9A29B] sm:text-[21px]">
         <span className="font-bold text-white">Early pricing.</span> {offer.left} left at {offer.price}, then {steps[offer.step + 1].price}.
       </p>

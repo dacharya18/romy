@@ -8,11 +8,11 @@ export default async function MacActions({ className = "", note = true }: { clas
   const offer = await macOffer();
   return (
     <div className={className}>
-      <div className="mx-auto grid max-w-[520px] grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="mx-auto grid max-w-[560px] grid-cols-1 gap-3 sm:grid-cols-2">
         <DownloadForMac />
         <a
           href="/mac/pricing"
-          className="buy-glow inline-flex min-h-14 items-center justify-center rounded-2xl px-6 text-[17px] font-bold whitespace-nowrap text-white"
+          className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap text-white"
         >
           Buy license · {offer.price}
         </a>

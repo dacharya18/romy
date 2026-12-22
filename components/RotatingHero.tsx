@@ -9,7 +9,7 @@ import { Marked } from "./Marked";
 /** Each step of the hero: the words that finish "Always know what to say…" (the app's first screen
  *  says the same), the tab under the button, and the real app screen the phone shows for it. */
 const slides = [
-  { words: "on camera", tab: "Video", screen: "/screens/2026-12-14/camera.png", illustration: true, alt: "Romy's camera while filming: the script right under the lens, the words already said in peach, above a woman talking to the camera (an illustration, made with AI)" },
+  { words: "on camera", tab: "Video", screen: "/screens/2026-12-21/camera.png", illustration: true, alt: "Romy's camera while filming: the script right under the lens, the words already said in peach, above a woman talking to the camera (an illustration, made with AI)" },
   { words: "on video calls", tab: "Calls", screen: "/screens/2026-12-14/call.png", illustration: false, alt: "Notes for a meeting in Romy, on a light page, the first words already said in peach" },
   { words: "in webinars", tab: "Webinars", screen: "/screens/2026-12-14/webinar.png", illustration: false, alt: "The opening of a webinar in Romy, the words already said in peach" },
 ] as const;
