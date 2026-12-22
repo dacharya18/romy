@@ -61,7 +61,7 @@ async function Thanks({ searchParams }: Props) {
       <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">Thank you. Download it, then unlock it with one click.</p>
       <ol className="mt-10 space-y-8 text-left">
         <li>
-          <h2 className="text-lg font-bold text-white">1. Download Romy and drag it to Applications</h2>
+          <h2 className="text-lg font-bold text-white">1. Download Romy</h2>
           <a
             href={`/mac/download?session_id=${encodeURIComponent(session_id ?? "")}`}
             className="mt-3 inline-flex min-h-12 items-center rounded-full bg-peach px-7 text-[17px] font-bold text-[#1A1310] hover:bg-[#F0B08C]"
