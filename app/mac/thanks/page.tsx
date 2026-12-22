@@ -30,7 +30,7 @@ type Props = { searchParams: Promise<{ session_id?: string }> };
 
 export default function MacThanks({ searchParams }: Props) {
   return (
-    <Suspense fallback={<main className="mx-auto max-w-xl px-4 py-20 text-center text-lg text-[#BDB6AF]">Checking your payment…</main>}>
+    <Suspense fallback={<div className="mx-auto max-w-xl px-4 py-20 text-center text-lg text-[#BDB6AF]">Checking your payment…</div>}>
       <Thanks searchParams={searchParams} />
     </Suspense>
   );
@@ -42,21 +42,21 @@ async function Thanks({ searchParams }: Props) {
 
   if (!key) {
     return (
-      <main className="mx-auto max-w-xl px-4 py-20 text-center">
+      <div className="mx-auto max-w-xl px-4 py-20 text-center">
         <h1 className="text-[2rem] font-extrabold tracking-[-0.025em] text-white">We couldn&apos;t find that payment</h1>
         <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">
           If you&apos;ve just paid, give it a minute and reload this page. Still stuck? Email{" "}
           <a href="mailto:romy@novarasolutions.app" className="font-semibold text-peach underline underline-offset-2">romy@novarasolutions.app</a>{" "}
           from the address you paid with and we&apos;ll send your key.
         </p>
-      </main>
+      </div>
     );
   }
 
   const unlock = `romyprompter://activate?key=${encodeURIComponent(key)}`;
   // Bought before it's downloaded (owner, 19 Dec 2026): download first, then one click unlocks it.
   return (
-    <main className="mx-auto max-w-xl px-4 py-16 text-center">
+    <div className="mx-auto max-w-xl px-4 py-16 text-center">
       <h1 className="text-[2.2rem] font-extrabold tracking-[-0.025em] text-balance text-white sm:text-[2.7rem]">Romy for Mac is yours</h1>
       <p className="mt-4 text-lg leading-relaxed text-[#BDB6AF]">Thank you. Download it, then unlock it with one click.</p>
       <ol className="mt-10 space-y-8 text-left">
@@ -85,6 +85,6 @@ async function Thanks({ searchParams }: Props) {
         Save it in your password manager or notes. You&apos;ll need it to unlock Romy on a new Mac. Stripe emails your receipt, but not this key.
       </p>
       <CopyKey text={key} />
-    </main>
+    </div>
   );
 }

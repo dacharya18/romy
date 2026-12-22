@@ -1,8 +1,23 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
+  poweredByHeader: false,
+  // Nobody can put our pages, checkout button or key page inside theirs, and a link followed from the thank-you page
+  // doesn't pass its address on.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // Prices live in one place, the home page's pricing section, so the page scrolls up to the top
   // like everywhere else. Old links to /pricing land there.
   async redirects() {

@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Support",
-  "Help with Romy, the teleprompter app for iPhone: answers to common questions, plans and refunds, and how to reach a person by email.",
+  "Help with Romy, the teleprompter app for iPhone and Mac: answers to common questions, plans and refunds, and how to reach a person by email.",
   "/support",
 );
 

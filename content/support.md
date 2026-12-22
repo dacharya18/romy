@@ -2,6 +2,8 @@
 
 Have a question or run into a problem? Email romy@novarasolutions.app and tell us your iPhone model and what happened. Emails started from the app (Settings, then Email support) include its version. Every message is read by a person.
 
+Using Romy on a Mac? See [Romy for Mac Help](https://www.romy.video/mac/help).
+
 ## Getting started
 
 **Do I need an account?**

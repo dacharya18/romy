@@ -8,7 +8,7 @@ export default function AppStoreSoon({ className = "" }: { className?: string })
       <span
         role="link"
         aria-disabled="true"
-        aria-label="iPhone app on the App Store, coming soon"
+        aria-label="Coming soon to the App Store, for iPhone"
         className="inline-flex min-h-14 cursor-default flex-col items-center justify-center rounded-2xl border border-white/25 bg-[#1C1C20] px-5 text-white"
       >
         <span className="text-[12px] leading-none font-semibold text-white/80">Coming soon to the</span>

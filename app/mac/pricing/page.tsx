@@ -11,8 +11,8 @@ export const metadata: Metadata = pageMeta(
 /** Where "Buy license" on /mac leads (owner, 20 Dec 2026): the license and one button to buy it, nothing else. */
 export default function MacPricingPage() {
   return (
-    <main>
+    <div>
       <MacLicenseOffer heading="h1" />
-    </main>
+    </div>
   );
 }

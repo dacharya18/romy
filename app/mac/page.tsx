@@ -108,7 +108,7 @@ export default async function MacPage() {
     ],
   };
   return (
-    <main>
+    <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
       <MacHero>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-balance text-[#BDB6AF] sm:text-xl lg:mt-3">
@@ -149,8 +149,13 @@ export default async function MacPage() {
             </details>
           ))}
         </div>
+        <p className="mt-6 text-center">
+          <a href="/mac/help" className="inline-flex min-h-11 items-center text-[17px] font-semibold text-peach underline underline-offset-4">
+            How to use Romy on your Mac
+          </a>
+        </p>
       </section>
       <WindowsLater />
-    </main>
+    </div>
   );
 }
