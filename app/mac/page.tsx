@@ -115,10 +115,11 @@ export default async function MacPage() {
         <Suspense fallback={null}>
           <CheckoutNotice />
         </Suspense>
+        {/* The film first, then the switch between the two screens (owner, 21 Dec 2026). */}
+        <MacFilm />
       </MacHero>
 
       <WithoutWith />
-      <MacFilm />
       <MacBackgrounds />
 
       {/* The license, what it gets you and one way to buy it (owner, 20 Dec 2026: no download here). */}
