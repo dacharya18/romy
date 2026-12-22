@@ -82,8 +82,8 @@ export function startMacCheckout(origin: string, price: string, promotion?: stri
       "line_items[0][quantity]": "1",
       "metadata[product]": "romy-mac",
       ...(promotion ? { "discounts[0][promotion_code]": promotion } : {}),
-      // The 14-day refund shows in checkout through the Stripe product's description: Managed Payments refuses
-      // custom_text ("You cannot use custom_text with Managed Payments", 19 Dec 2026).
+      // Words at checkout come from the Stripe product's description: Managed Payments refuses custom_text ("You
+      // cannot use custom_text with Managed Payments", 19 Dec 2026). No refund there (owner, 22 Dec 2026).
       success_url: `${origin}/mac/thanks?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/mac`,
     },
@@ -100,7 +100,7 @@ type ExpandedCheckout = CheckoutSession & {
 };
 
 /** Whether the purchase behind a Mac license was refunded or disputed, which switches the key off (owner,
- *  19 Dec 2026). A refund is always the whole price (the 14-day guarantee), so any refund counts. A key whose
+ *  19 Dec 2026). A refund is always the whole price, so any refund counts. A key whose
  *  checkout Stripe can't find (one made by hand for a customer) is left alone: null. */
 export async function macRefunded(id: string): Promise<boolean | null> {
   if (!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id)) return null;

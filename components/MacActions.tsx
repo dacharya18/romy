@@ -35,7 +35,7 @@ export default async function MacActions({ className = "", note = true, demo = f
       )}
       {note && (
         // Three short facts with ticks, as other Mac apps' pages do, not one long line (owner, 21 Dec 2026:
-        // the hero was too busy). Lifetime updates said here too (owner, 21 Dec 2026); the refund is on the pricing page.
+        // the hero was too busy). Lifetime updates said here too (owner, 21 Dec 2026).
         <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[14px] text-[#A9A29B]">
           {["Free to try", "One time fee", "Lifetime updates included", "macOS 15 or later"].map((fact) => (
             <li key={fact} className="inline-flex items-center gap-1.5">

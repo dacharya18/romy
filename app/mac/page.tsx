@@ -47,7 +47,7 @@ const questions: [string, string][] = [
   ],
   [
     "Can I get a refund?",
-    `Yes. If Romy isn't right for you, email romy@novarasolutions.app within ${pricing.macRefundDays} days of buying and you'll get a full refund. No questions asked.`,
+    `If something in Romy doesn't work on your Mac, email romy@novarasolutions.app and we'll help you fix it. If we can't, you get a full refund within ${pricing.macRefundDays} days of buying. You can try Romy free first, so we don't refund a change of mind, unless the law where you live gives you that right.`,
   ],
   [
     "Will people on my call see my script?",

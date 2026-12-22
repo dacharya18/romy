@@ -4,7 +4,6 @@ import LicenseOutcomes from "@/components/LicenseOutcomes";
 import { Headline } from "@/components/Marked";
 import DownloadForMac from "@/components/DownloadForMac";
 import { macOffer } from "@/lib/macOffer";
-import { pricing } from "@/lib/pricing";
 
 /** The license on its own (owner, 20 Dec 2026, after slideshow.sh): what you pay and what you get, the early
  *  price, and a button to try it free beside the one to buy (owner, 21 Dec 2026; there was no download here from 20 Dec): "Buy license" on /mac comes to /mac/pricing, where this is
@@ -39,7 +38,7 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
           </a>
         </div>
         <p className="mt-4 text-center text-[15px] leading-relaxed text-[#A9A29B]">
-          Try it free first. Paid through Stripe, and your key shows right after checkout. Full refund within {pricing.macRefundDays} days.
+          Paid through Stripe, and your key shows right after checkout.
         </p>
       </div>
     </section>

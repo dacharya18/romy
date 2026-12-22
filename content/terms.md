@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 19 December 2026
+Last updated: 22 December 2026
 
 Romy is an app for iPhone and Mac made by Novara LLC, a Virginia limited liability company ("we", "us"). By using it you agree to these terms and, on iPhone, to Apple's Standard License Agreement (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Where the two differ, Apple's agreement decides.
 
@@ -11,8 +11,9 @@ Romy is an app for iPhone and Mac made by Novara LLC, a Virginia limited liabili
 - Lifetime is paid once and never renews.
 - Refunds for the iPhone app are handled by Apple (reportaproblem.apple.com).
 - On iPhone, without a plan or the free week, you get 5 free tries: each take, Read or Repeat practice uses one. After that you can still read your scripts and watch, share and delete your takes.
-- Romy for Mac is free to try: download it from romy.video and you get 5 free tries, where each call, video or practice uses one. After that, buy it once on romy.video, paid through Stripe. The price shown is the whole price: any sales tax or VAT is included in it. If it isn't right for you, email romy@novarasolutions.app within 14 days of buying for a full refund, no questions asked.
-- A Romy for Mac license key is for your own Macs, not to share or resell. The app checks it with romy.video when you enter it and every few days after. A key that's refunded, or used on more Macs than a person reasonably owns, stops unlocking Romy. If we see a key being shared around or resold, we switch it off, and we may not refund it, even within the 14 days. To move it to a new Mac, use Remove from this Mac in Romy's Settings on the old one, or email us.
+- Romy for Mac is free to try: download it from romy.video and you get 5 free tries, where each call, video or practice uses one. After that, buy it once on romy.video, paid through Stripe. The price shown is the whole price: any sales tax or VAT is included in it.
+- If something in Romy for Mac doesn't work, email romy@novarasolutions.app within 30 days of buying and we'll help you fix it. If we can't, you get a full refund. That covers a feature that doesn't work on a Mac it's made for, and a key that won't unlock Romy. If you're charged twice, we refund the extra payment. Since you can try Romy free first, we don't refund a change of mind, a project you've finished, or a feature that needs a newer version of macOS than yours. If the law where you live gives you a right to cancel or to a refund, you keep it.
+- A Romy for Mac license key is for your own Macs, not to share or resell. The app checks it with romy.video when you enter it and every few days after. A key that's refunded, or used on more Macs than a person reasonably owns, stops unlocking Romy. If we see a key being shared around or resold, we switch it off, and we may not refund it. To move it to a new Mac, use Remove from this Mac in Romy's Settings on the old one, or email us.
 
 ## Your scripts and videos
 
