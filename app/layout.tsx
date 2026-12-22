@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: { default: "Romy: Teleprompter App for iPhone That Follows Your Voice", template: "%s · Romy" },
   description:
-    "Always know what to say on camera, on video calls and in webinars. Romy is a teleprompter app for iPhone that follows your voice, with your script right under the lens.",
+    "Always know what to say on camera, on video calls and in webinars. A teleprompter app for iPhone that follows your voice, with your script right under the camera.",
   applicationName: "Romy",
   authors: [{ name: "Novara LLC" }],
   openGraph: { siteName: "Romy", type: "website", url: "/", locale: "en_US" },

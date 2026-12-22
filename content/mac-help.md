@@ -43,7 +43,7 @@ Click My voice to change it to Steady. The words move at one speed, and Slower a
 ## Calls and screen sharing
 
 **Can people on my call see my script?**
-No. Romy keeps its windows out of screen shares, screenshots and recordings. To be sure before a call, click More, then Check what others see. A screen mirrored to a TV or projector shows everything, Romy included.
+Romy keeps its windows out of screen shares, screenshots and recordings. Before an important call, see it for yourself: click More, then Check what others see. A screen mirrored to a TV or projector shows everything, Romy included.
 
 **I want to show Romy in a demo.**
 In Romy's Settings, open General and turn off Hide Romy from screen shares.
@@ -52,6 +52,9 @@ In Romy's Settings, open General and turn off Hide Romy from screen shares.
 
 **Where are my videos?**
 Under Recordings, on the left. They stay on your Mac. Click Save to your Mac to keep a copy in any folder.
+
+**What if Romy or my Mac closes while I'm recording?**
+What you'd recorded is kept, except perhaps the last second or two. Open Romy again and it's in Recordings.
 
 **Can I undo a change to a video?**
 Yes. Your original recording is always kept, so backgrounds, logos and cut pauses can be changed or taken off later.
