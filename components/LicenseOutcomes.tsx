@@ -22,6 +22,7 @@ const icons: Record<string, ReactNode> = {
   wait: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></>,
   words: <><rect x="2.5" y="5" width="19" height="14" rx="3" /><path d="M6.5 14.5h5M14 14.5h3.5M6.5 11h3M12 11h5.5" /></>,
   lock: <><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></>,
+  logo: <><path d="M5 20C3 9 11 4 21 4c0 10-5 17-14 16" /><path d="M5 21c2.4-5.8 6.4-10 10.6-12" /></>,
   again: <><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" /></>,
 };
 const outcomes: [string, string, string, string, keyof typeof icons][] = [
@@ -33,6 +34,7 @@ const outcomes: [string, string, string, string, keyof typeof icons][] = [
   ["Look good", "in any room", "you pick", peach, "room"],
   ["Turn", "a Word file or PDF", "into your script", sand, "file"],
   ["Post it", "with captions", "already on", clay, "words"],
+  ["Put", "your logo", "on every video", peach, "logo"],
   ["Get", "the voiceover", "done in one sitting", sage, "mic"],
   ["Sound sure", "in a new language", "", peach, "talk"],
   ["Walk in", "well practiced", "", sand, "again"],
