@@ -3,7 +3,7 @@ import { clientIP, rateLimiter } from "@/lib/limit";
 import { joinWindowsList } from "@/lib/supabase";
 import { isHuman } from "@/lib/turnstile";
 
-/** "Tell me when it's on Windows" (owner, 22 Dec 2026: build it if about 300 people ask). Takes { email, token } and
+/** The Windows list (owner, 22 Dec 2026: build it if about 300 people ask). Takes { email, token } and
  *  answers { status }: "ok" (also when the email was there already: we never say who's on the list), "email" (not
  *  an email), "bot" (the check didn't pass), "busy" (too many tries) or "down". */
 const allowed = rateLimiter(6);

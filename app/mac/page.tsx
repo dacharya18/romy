@@ -75,7 +75,7 @@ const questions: [string, string][] = [
   ],
   [
     windowsQuestion,
-    "Not for Windows yet. If enough people ask, we'll build it. On iPhone there's Romy for iPhone, coming soon to the App Store, sold separately: a Mac license doesn't cover it.",
+    "Not on Windows yet. Leave your email and we'll let you know when it's available. On iPhone there's Romy for iPhone, coming soon to the App Store, sold separately: a Mac license doesn't cover it.",
   ],
   [
     "I lost my license key",
@@ -143,7 +143,7 @@ export default async function MacPage() {
               <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
               {question === windowsQuestion && (
                 <a href="#windows" className="mt-1 inline-flex min-h-11 items-center text-[17px] font-semibold text-peach underline underline-offset-4">
-                  Tell me when it&rsquo;s on Windows
+                  Notify me about Windows
                 </a>
               )}
             </details>
