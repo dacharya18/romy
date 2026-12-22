@@ -42,7 +42,7 @@ function inline(text: string, key: string): ReactNode[] {
 export function Markdown({ source }: { source: string }) {
   const blocks = source.trim().split(/\n\s*\n/);
   return (
-    <div className="space-y-5 text-[17px] leading-relaxed text-[#BDB6AF]">
+    <div className="space-y-5 text-[17px] leading-relaxed wrap-anywhere text-[#BDB6AF]">
       {blocks.map((block, i) => {
         const key = `b${i}`;
         if (block.startsWith("# ")) {
