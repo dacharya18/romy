@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 /** The film (owner, 21 Dec 2026: the sixteen boxes were "too much info, no one would read"; "auto playable demo
  *  video", the laptop "angled and cinematic", "show user how it helps them"). No button in it: the hero's is just above, and the
  *  owner uses the film for marketing too (22 Dec 2026). Silent, 24 seconds, round and round. The lines are text on the page, in step with the picture, so they're sharp on a phone.
- *  It's drawn in 3D (Teleprompter's scripts/film), with people made with AI, so it's labelled. It plays only while
+ *  It's drawn in 3D (Teleprompter's scripts/film), with people made with AI. It carried an "Illustration" label until the
+ *  owner took it off everywhere (22 Dec 2026). It plays only while
  *  it's in view, can be stopped, and with Reduce Motion waits to be asked. */
 
 const lines: [number, string][] = [
@@ -96,7 +97,6 @@ export default function MacFilm() {
               {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /> : <path d="M8 5v14l11-7z" />}
             </svg>
           </button>
-          <span className="absolute top-4 left-4 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white/90">Illustration</span>
         </div>
         <div className="px-5 py-6 text-center sm:px-8 sm:py-7">
           <div className="grid items-center">

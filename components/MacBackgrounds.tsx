@@ -44,7 +44,7 @@ export default function MacBackgrounds() {
           <Image
             key={file}
             src={`/mac/rooms/${file}.webp`}
-            alt={i === index ? `A woman filming in Romy for Mac (an illustration, made with AI). Background: ${name}` : ""}
+            alt={i === index ? `A woman filming in Romy for Mac. Background: ${name}` : ""}
             aria-hidden={i !== index}
             fill
             sizes="(min-width: 900px) 860px, 100vw"
@@ -52,7 +52,6 @@ export default function MacBackgrounds() {
             className={`object-cover transition-opacity duration-300 motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`}
           />
         ))}
-        <span className="absolute bottom-3 left-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white">Illustration</span>
       </div>
       <div role="radiogroup" aria-label="Background" className="mt-5 flex flex-wrap justify-center gap-2">
         {choices.map(([file, name], i) => {
