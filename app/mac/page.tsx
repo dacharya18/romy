@@ -115,7 +115,7 @@ export default async function MacPage() {
           The teleprompter for Mac that sits under your camera and follows your voice, in videos, calls and demos.
         </p>
         {/* Try it free or buy the license, side by side (owner, 19 Dec 2026). */}
-        <MacActions className="mt-8 lg:mt-5" />
+        <MacActions className="mt-8 lg:mt-5" demo />
         <Suspense fallback={null}>
           <CheckoutNotice />
         </Suspense>

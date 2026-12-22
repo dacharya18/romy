@@ -1,4 +1,5 @@
 import DownloadForMac from "@/components/DownloadForMac";
+import QuickDemo from "@/components/QuickDemo";
 import { WindowsForm } from "@/components/WindowsForm";
 import { macOffer } from "@/lib/macOffer";
 
@@ -6,8 +7,8 @@ import { macOffer } from "@/lib/macOffer";
  *  free, or buy the license now. On a narrow phone they stack. The download is the
  *  off-white button with the Apple logo, and Buy is the same with a moving light (owner, 22 Dec 2026). The line under them says what you need and what you pay.
  *  A Windows PC can't run it, so there it's the form that says when it can (owner, 22 Dec 2026), and a quiet way to the
- *  download for someone who has a Mac too. */
-export default async function MacActions({ className = "", note = true }: { className?: string; note?: boolean }) {
+ *  download for someone who has a Mac too. The hero also has "See quick demo" (owner, 22 Dec 2026): `demo`. */
+export default async function MacActions({ className = "", note = true, demo = false }: { className?: string; note?: boolean; demo?: boolean }) {
   const offer = await macOffer();
   return (
     <div className={className}>
@@ -27,6 +28,11 @@ export default async function MacActions({ className = "", note = true }: { clas
           Buy license · {offer.price}
         </a>
       </div>
+      {demo && (
+        <div className="mt-6">
+          <QuickDemo />
+        </div>
+      )}
       {note && (
         // Three short facts with ticks, as other Mac apps' pages do, not one long line (owner, 21 Dec 2026:
         // the hero was too busy). Lifetime updates said here too (owner, 21 Dec 2026); the refund is on the pricing page.
