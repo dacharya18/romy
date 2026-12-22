@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* On a Windows PC (`os` in app/layout.tsx says so before the page is drawn): `windows:hidden`, `windows:block`. */
+@custom-variant windows (&:where([data-os="windows"] *));
+
 /* Romy's colours. The site wears the app's studio look (owner, 12 Dec 2026): near black, white bold type, peach. */
 @theme {
   --color-forest: #264025;

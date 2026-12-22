@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 Romy is an app for iPhone and Mac, and a website (romy.video), made by Novara LLC, a Virginia limited liability company ("we", "us").
 
@@ -10,7 +10,7 @@ Romy is an app for iPhone and Mac, and a website (romy.video), made by Novara LL
 - There's no account and no login.
 - The app has no analytics, ads, tracking or cookies.
 - The website counts visits with Vercel Web Analytics, which uses no cookies and doesn't identify you.
-- The only personal data we may hold is an email you send us, and, if you buy Romy for Mac, what Stripe gives us about the purchase.
+- The only personal data we may hold is an email you send us, your email address if you ask us to tell you when Romy is on Windows, and, if you buy Romy for Mac, what Stripe gives us about the purchase.
 
 ## What stays on your iPhone
 
@@ -63,13 +63,15 @@ You can change these in iOS Settings at any time.
 - **App Store statistics:** totals such as downloads and crash counts, from people who chose to share them. We can't link these to you.
 - **The website:** romy.video is hosted by Vercel. To deliver pages and keep the site secure, Vercel processes technical data such as your IP address, browser and the page you asked for, and keeps it in logs for a short time. We don't use it to identify you.
 - **Website visit counts:** romy.video uses Vercel Web Analytics to count visits: the pages read, the site that sent you, and your country, browser and type of device. It uses no cookies and doesn't keep your IP address, so we only ever see totals that don't identify you. The app has none of this. There are no cookies, ads or tracking on the website.
+- **Romy for Windows:** if you ask us to tell you when it's ready, we keep your email address and the day you asked in our database (Supabase, in the United States). We use it to send you that one email and to count how many people want it, nothing else. We delete the list after sending it, or if we decide not to make a Windows version.
+- **Bot check:** when you start typing in that form, Cloudflare Turnstile checks that you're a person, not a bot. To do that, Cloudflare receives technical data such as your IP address and browser. It isn't loaded anywhere else on the site.
 - **Support emails and reports:** your address and what you write, and any text you report from writing help. Emails started in the app include its version. We use them to reply and fix problems, and keep them up to 12 months, or less if you ask.
 
 We don't sell or share personal data.
 
 ## Your rights
 
-You can see, change and delete everything in the app yourself. To see, correct or delete an email you sent us, write to romy@novarasolutions.app. We answer within 30 days. If you disagree with our answer, you can contact your data protection authority or state attorney general.
+You can see, change and delete everything in the app yourself. To see, correct or delete an email you sent us, or take your address off the Windows list, write to romy@novarasolutions.app. We answer within 30 days. If you disagree with our answer, you can contact your data protection authority or state attorney general.
 
 ## Children
 

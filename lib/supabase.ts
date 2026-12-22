@@ -65,3 +65,12 @@ export async function removeMac(id: string, mac: string): Promise<void> {
 export async function touch(): Promise<void> {
   await call("mac_licenses?select=license_id&limit=1", { method: "GET" });
 }
+
+/** Someone who wants to hear when Romy is on Windows (supabase/windows-waitlist.sql). The same email counts once. */
+export async function joinWindowsList(email: string): Promise<void> {
+  await call("windows_waitlist?on_conflict=email", {
+    method: "POST",
+    body: { email },
+    prefer: "resolution=ignore-duplicates,return=minimal",
+  });
+}

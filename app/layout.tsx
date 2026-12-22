@@ -25,9 +25,16 @@ export const metadata: Metadata = {
 // The phone's browser bar matches the dark page (owner, 21 Dec 2026: dark, after a day in light).
 export const viewport: Viewport = { themeColor: "#0b0b0c", colorScheme: "dark" };
 
+/** Says a Windows PC is one before anything is drawn, so the Mac page never shows it a Mac download first and swaps it
+ *  (node_modules/next/dist/docs, "Preventing flash before hydration"). It stays in the page: nothing is sent. */
+const os = `if(/Windows NT/.test(navigator.userAgent))document.documentElement.dataset.os="windows"`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="en" className={`${jakarta.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: os }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <Header />
         <main className="flex-1">{children}</main>

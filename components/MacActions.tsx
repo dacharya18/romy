@@ -1,13 +1,23 @@
 import DownloadForMac from "@/components/DownloadForMac";
+import { WindowsForm } from "@/components/WindowsForm";
 import { macOffer } from "@/lib/macOffer";
 
 /** The Mac's two choices, side by side and the same size (owner, 19 Dec 2026, from a picture the owner liked): try it
  *  free, or buy the license now. On a narrow phone they stack. The download is the
- *  off-white button with the Apple logo, Buy the quieter one (owner, 21 Dec 2026). The line under them says what you need and what you pay. */
+ *  off-white button with the Apple logo, Buy the quieter one (owner, 21 Dec 2026). The line under them says what you need and what you pay.
+ *  A Windows PC can't run it, so there it's the form that says when it can (owner, 22 Dec 2026), and a quiet way to the
+ *  download for someone who has a Mac too. */
 export default async function MacActions({ className = "", note = true }: { className?: string; note?: boolean }) {
   const offer = await macOffer();
   return (
     <div className={className}>
+      <div className="hidden windows:block">
+        <WindowsForm main />
+        <a href="/mac/pricing" className="mt-1 inline-flex min-h-11 items-center text-[16px] font-semibold text-[#BDB6AF] underline decoration-white/30 underline-offset-4 hover:text-white">
+          Have a Mac too? Get Romy for Mac
+        </a>
+      </div>
+      <div className="windows:hidden">
       <div className="mx-auto grid max-w-[560px] grid-cols-1 gap-3 sm:grid-cols-2">
         <DownloadForMac />
         <a
@@ -31,6 +41,7 @@ export default async function MacActions({ className = "", note = true }: { clas
           ))}
         </ul>
       )}
+      </div>
     </div>
   );
 }

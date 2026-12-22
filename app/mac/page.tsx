@@ -7,6 +7,7 @@ import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
 import { WithoutWith } from "@/components/MacSections";
 import MacFilm from "@/components/MacFilm";
+import { WindowsLater } from "@/components/WindowsForm";
 import { macOffer } from "@/lib/macOffer";
 import { pricing } from "@/lib/pricing";
 import { pageMeta, site } from "@/lib/site";
@@ -19,6 +20,9 @@ export const metadata: Metadata = pageMeta(
   "Romy is a teleprompter for Mac that sits right under your camera, follows your voice and stays out of screen shares. For videos, calls, demos and webinars. Free to try, then a one time fee.",
   "/mac",
 );
+
+/** Its answer has a link to the form at the bottom of the page. */
+const windowsQuestion = "Is there a version for Windows or my phone?";
 
 const questions: [string, string][] = [
   [
@@ -70,8 +74,8 @@ const questions: [string, string][] = [
     "Any Mac with macOS 15 Sequoia or later, Apple silicon or Intel. Writing help needs macOS 26 and Apple Intelligence, and captions need macOS 26: on an older Mac, Romy says so when you tap them, and everything else works.",
   ],
   [
-    "Is there a version for Windows or my phone?",
-    "Not for Windows. On iPhone there's Romy for iPhone, coming soon to the App Store, sold separately: a Mac license doesn't cover it.",
+    windowsQuestion,
+    "Not for Windows yet. If enough people ask, we'll build it. On iPhone there's Romy for iPhone, coming soon to the App Store, sold separately: a Mac license doesn't cover it.",
   ],
   [
     "I lost my license key",
@@ -137,10 +141,16 @@ export default async function MacPage() {
                 </span>
               </summary>
               <p className="mt-3 text-[17px] leading-relaxed text-[#BDB6AF]">{answer}</p>
+              {question === windowsQuestion && (
+                <a href="#windows" className="mt-1 inline-flex min-h-11 items-center text-[17px] font-semibold text-peach underline underline-offset-4">
+                  Tell me when it&rsquo;s on Windows
+                </a>
+              )}
             </details>
           ))}
         </div>
       </section>
+      <WindowsLater />
     </main>
   );
 }
