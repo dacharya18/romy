@@ -48,6 +48,7 @@ export default function MacBackgrounds() {
             aria-hidden={i !== index}
             fill
             sizes="(min-width: 900px) 860px, 100vw"
+            quality={90}
             className={`object-cover transition-opacity duration-300 motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`}
           />
         ))}

@@ -48,31 +48,6 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
           ))}
         </ul>
       </div>
-      {/* Against a monthly app, in plain sums (owner, 21 Dec 2026, after Moody's page). Only our own facts and
-          arithmetic: no other app's name or price. */}
-      <table className="mx-auto mt-14 w-full max-w-[560px] text-left text-[16px]">
-        <caption className="sr-only">Romy for Mac compared with a monthly teleprompter app</caption>
-        <thead>
-          <tr className="text-[14px] text-[#A9A29B]">
-            <th scope="col" className="pb-3 font-semibold"><span className="sr-only">What</span></th>
-            <th scope="col" className="pb-3 font-semibold">A monthly app</th>
-            <th scope="col" className="pb-3 font-bold text-white">Romy for Mac</th>
-          </tr>
-        </thead>
-        <tbody className="text-[#BDB6AF]">
-          {[
-            ["You pay", "Every month", `${offer.price}, once`],
-            ["After a year", "$120 at $10 a month", `Still ${offer.price}`],
-            ["Updates", "While you keep paying", "Included for life"],
-          ].map(([what, monthly, romy]) => (
-            <tr key={what} className="border-t border-white/10">
-              <th scope="row" className="py-3 pr-4 font-semibold text-[#A9A29B]">{what}</th>
-              <td className="py-3 pr-4">{monthly}</td>
-              <td className="py-3 font-bold text-white">{romy}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
       <EarlyPricing className="mt-14" />
       {/* Try it free or buy, side by side, here too (owner, 21 Dec 2026: the pricing page needs both). */}
       <div className="mx-auto mt-8 max-w-[560px]">
