@@ -78,44 +78,60 @@ body {
   .tab-fill { animation: none; }
 }
 
-/* The Mac license card: warm brushed metal, tilted a little (owner, 19 Dec 2026). */
+/* The Mac license card: warm brushed metal, tilted a little (owner, 19 Dec 2026), leaning towards the pointer and
+   catching its light (owner, 21 Dec 2026). */
 .license-card {
   background:
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, 0.035) 2px 3px),
     linear-gradient(115deg, #e9e2d9 0%, #fbf8f4 36%, #e2d8cc 64%, #f6f1ea 100%);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.12);
-  transform: rotateX(10deg) rotateY(-16deg) rotateZ(-3deg);
+  transform: rotateX(var(--lean-x, 8deg)) rotateY(var(--lean-y, -14deg)) rotateZ(-1.5deg);
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-@media (prefers-reduced-motion: reduce) {
-  .license-card { transform: none; }
+.license-card[data-held] { transition-duration: 120ms; }
+.license-shine {
+  background: radial-gradient(60% 90% at var(--shine-x, 38%) var(--shine-y, 0%), rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+  mix-blend-mode: soft-light;
 }
 
-/* "Buy license": white on the dark page, with a soft warm light along its bottom edge (owner, 20 Dec 2026,
-   after slideshow.sh's button; our peach, terracotta and sage, never a rainbow). */
-.buy-white {
+/* What a license gets you, going slowly round, fading at both ends. The list is there twice, so it never jumps. */
+.license-window {
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+}
+.license-roll { animation: license-roll 30s linear infinite; }
+.license-window:hover .license-roll { animation-play-state: paused; }
+@keyframes license-roll { to { transform: translateY(-50%); } }
+
+/* "Buy license": a dark button with a line of light running along its bottom edge, never still (owner, 21 Dec 2026:
+   "keep moving so it's like sparkling"; the light is slideshow.sh's idea, our peach, sand and sage). */
+.buy-glow {
   position: relative;
   isolation: isolate;
-  background: #fff;
-  color: #141414;
-  box-shadow:
-    inset 0 -2px 0 rgba(232, 162, 124, 0.55),
-    0 10px 28px -10px rgba(232, 162, 124, 0.55),
-    0 14px 34px -16px rgba(130, 137, 110, 0.6);
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  background: #1b1a1b;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition: background-color 150ms;
 }
-.buy-white::after {
+.buy-glow:hover { background: #262425; }
+.buy-glow:focus-visible { outline: 3px solid #E8A27C; outline-offset: 3px; }
+.buy-glow::before,
+.buy-glow::after {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -7px;
-  height: 14px;
-  z-index: -1;
-  border-radius: 9999px;
-  background: radial-gradient(50% 100% at 28% 50%, rgba(232, 162, 124, 0.9), transparent),
-    radial-gradient(50% 100% at 72% 50%, rgba(130, 137, 110, 0.85), transparent);
-  filter: blur(7px);
   pointer-events: none;
+  background: linear-gradient(90deg, #a86545, #ffd9b8, #e8a27c, #d3d9be, #fff4e6, #e8a27c, #a86545, #ffd9b8, #e8a27c, #d3d9be, #fff4e6, #e8a27c, #a86545);
+  background-size: 200% 100%;
+  animation: buy-glow 3.2s linear infinite;
 }
-.buy-white:hover { background: #F6F1EA; }
-.buy-white:focus-visible { outline: 3px solid #E8A27C; outline-offset: 3px; }
+.buy-glow::before {
+  left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 9999px;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.buy-glow::after { left: 9%; right: 9%; bottom: -8px; height: 14px; z-index: -1; border-radius: 9999px; filter: blur(9px); opacity: 0.8; }
+@keyframes buy-glow { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .license-card { transform: none; transition: none; }
+  .license-roll, .buy-glow::before, .buy-glow::after { animation: none; }
+  .license-window { height: auto; mask-image: none; }
+  .license-again { display: none; }
+}

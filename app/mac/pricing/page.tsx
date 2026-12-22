@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta(
   "Buy Romy, the Teleprompter for Mac: One Payment, a Lifetime License",
-  "Pay once and know what to say on camera from now on. No subscription, every update included, full refund within 14 days.",
+  "Know what to say on camera from now on. One time fee, no more subscriptions, every update included, full refund within 14 days.",
   "/mac/pricing",
 );
 

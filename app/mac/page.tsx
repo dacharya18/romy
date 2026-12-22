@@ -5,7 +5,8 @@ import MacBackgrounds from "@/components/MacBackgrounds";
 import MacActions from "@/components/MacActions";
 import MacHero from "@/components/MacHero";
 import MacLicenseOffer from "@/components/MacLicenseOffer";
-import { Features, WithoutWith } from "@/components/MacSections";
+import { WithoutWith } from "@/components/MacSections";
+import MacFilm from "@/components/MacFilm";
 import { macOffer } from "@/lib/macOffer";
 import { pricing } from "@/lib/pricing";
 import { pageMeta, site } from "@/lib/site";
@@ -15,7 +16,7 @@ import { pageMeta, site } from "@/lib/site";
 // type lead the title and the description; the page itself still leads with the outcome.
 export const metadata: Metadata = pageMeta(
   "Teleprompter for Mac That Follows Your Voice",
-  "Romy is a teleprompter for Mac that sits right under your camera, follows your voice and stays out of screen shares. For videos, calls, demos and webinars. Free to try, then pay once.",
+  "Romy is a teleprompter for Mac that sits right under your camera, follows your voice and stays out of screen shares. For videos, calls, demos and webinars. Free to try, then a one time fee.",
   "/mac",
 );
 
@@ -26,7 +27,7 @@ const questions: [string, string][] = [
   ],
   [
     "Can I try it before I buy?",
-    "Yes. Download it free and use it on your next few calls and videos. When you're ready, buy a license in the app or here, and it unlocks with one click.",
+    "Yes. Download it and use it free on your next few calls and videos. When you're ready, buy a license in the app or here, and it unlocks with one click.",
   ],
   [
     "Is it a subscription?",
@@ -117,8 +118,8 @@ export default async function MacPage() {
       </MacHero>
 
       <WithoutWith />
+      <MacFilm />
       <MacBackgrounds />
-      <Features />
 
       {/* The license, what it gets you and one way to buy it (owner, 20 Dec 2026: no download here). */}
       <MacLicenseOffer />
