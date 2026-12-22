@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import DownloadForMac from "./DownloadForMac";
 
 /** The film (owner, 21 Dec 2026: the sixteen boxes were "too much info, no one would read"; "auto playable demo
- *  video", the laptop "angled and cinematic", "show user how it helps them with call to action"). Silent, 24
- *  seconds, round and round. The lines are text on the page, in step with the picture, so they're sharp on a phone.
+ *  video", the laptop "angled and cinematic", "show user how it helps them"). No button in it: the hero's is just above, and the
+ *  owner uses the film for marketing too (22 Dec 2026). Silent, 24 seconds, round and round. The lines are text on the page, in step with the picture, so they're sharp on a phone.
  *  It's drawn in 3D (Teleprompter's scripts/film), with people made with AI, so it's labelled. It plays only while
  *  it's in view, can be stopped, and with Reduce Motion waits to be asked. */
 
 const lines: [number, string][] = [
   [0, "Never freeze on camera again."],
   [4.9, "Look people in the eye."],
-  [9.2, "Stop to think. It waits for you."],
+  [9.2, "Stop to think. It\u00a0waits for you."],
   [13.5, "Share your screen, not your notes."],
   [18.2, "Finish the video today."],
   [22.3, "Always know what to say."],
@@ -99,7 +98,7 @@ export default function MacFilm() {
           </button>
           <span className="absolute top-4 left-4 rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white/90">Illustration</span>
         </div>
-        <div className="flex flex-col items-center gap-4 px-5 pt-5 pb-6 text-center sm:flex-row sm:justify-between sm:gap-8 sm:px-8 sm:py-6 sm:text-left">
+        <div className="px-5 py-6 text-center sm:px-8 sm:py-7">
           <div className="grid items-center">
             {lines.map(([, line], i) => (
               <p
@@ -112,7 +111,6 @@ export default function MacFilm() {
               </p>
             ))}
           </div>
-          <DownloadForMac className="shrink-0" />
         </div>
       </div>
     </div>
