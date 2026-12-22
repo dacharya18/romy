@@ -33,7 +33,7 @@ export default async function MacLicenseOffer({ heading = "h2", plain = false }:
           <DownloadForMac />
           <a
             href="/mac/buy"
-            className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap text-white"
+            className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap"
           >
             Buy a license · {offer.price}
           </a>

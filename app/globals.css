@@ -105,36 +105,47 @@ body {
 .license-window:hover .license-roll { animation-play-state: paused; }
 @keyframes license-roll { to { transform: translateY(-50%); } }
 
-/* "Buy license": a dark button with a line of light running along its bottom edge, never still (owner, 21 Dec 2026:
-   "keep moving so it's like sparkling"; the light is slideshow.sh's idea, our peach, sand and sage). */
+/* "Buy license": the same off-white as Download for Mac, with a light that never stops (owner, 22 Dec 2026; it was a dark
+   button from 21 Dec): a line of light along its bottom edge with a glow under it, and a warm shine that crosses the
+   button. Deeper colours than on the dark button, where cream and white showed. */
 .buy-glow {
   position: relative;
   isolation: isolate;
-  background: #1b1a1b;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: #141414;
+  background-color: #f1f0ec;
+  background-image: linear-gradient(105deg, transparent 42%, rgb(232 162 124 / 0.5) 50%, transparent 58%);
+  background-size: 260% 100%;
+  background-repeat: no-repeat;
+  animation: buy-shine 3.2s ease-in-out infinite;
   transition: background-color 150ms;
 }
-.buy-glow:hover { background: #262425; }
+.buy-glow:hover { background-color: #fff; }
 .buy-glow:focus-visible { outline: 3px solid #E8A27C; outline-offset: 3px; }
 .buy-glow::before,
 .buy-glow::after {
   content: "";
   position: absolute;
   pointer-events: none;
-  background: linear-gradient(90deg, #a86545, #ffd9b8, #e8a27c, #d3d9be, #fff4e6, #e8a27c, #a86545, #ffd9b8, #e8a27c, #d3d9be, #fff4e6, #e8a27c, #a86545);
+  background: linear-gradient(90deg, #a86545, #f3b48c, #e07f4c, #9aa57c, #f0c08a, #e8a27c, #a86545, #f3b48c, #e07f4c, #9aa57c, #f0c08a, #e8a27c, #a86545);
   background-size: 200% 100%;
   animation: buy-glow 3.2s linear infinite;
 }
 .buy-glow::before {
-  left: 14px; right: 14px; bottom: 0; height: 2px; border-radius: 9999px;
+  left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 9999px;
   mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
-.buy-glow::after { left: 9%; right: 9%; bottom: -8px; height: 14px; z-index: -1; border-radius: 9999px; filter: blur(9px); opacity: 0.8; }
+/* The glow is light on the dark page, so it keeps the bright colours. */
+.buy-glow::after {
+  left: 7%; right: 7%; bottom: -9px; height: 14px; z-index: -1; border-radius: 9999px; filter: blur(9px);
+  background-image: linear-gradient(90deg, #e8895a, #ffd9b8, #f0a57c, #d3d9be, #fff4e6, #f0a57c, #e8895a, #ffd9b8, #f0a57c, #d3d9be, #fff4e6, #f0a57c, #e8895a);
+}
+@keyframes buy-shine { from { background-position: 130% 0; } 60%, to { background-position: -30% 0; } }
 @keyframes buy-glow { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   .license-card { transform: none; transition: none; }
-  .license-roll, .buy-glow::before, .buy-glow::after { animation: none; }
+  .license-roll, .buy-glow, .buy-glow::before, .buy-glow::after { animation: none; }
+  .buy-glow { background-image: none; }
   .license-window { height: auto; mask-image: none; }
   .license-again { display: none; }
 }

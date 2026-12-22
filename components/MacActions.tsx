@@ -4,7 +4,7 @@ import { macOffer } from "@/lib/macOffer";
 
 /** The Mac's two choices, side by side and the same size (owner, 19 Dec 2026, from a picture the owner liked): try it
  *  free, or buy the license now. On a narrow phone they stack. The download is the
- *  off-white button with the Apple logo, Buy the quieter one (owner, 21 Dec 2026). The line under them says what you need and what you pay.
+ *  off-white button with the Apple logo, and Buy is the same with a moving light (owner, 22 Dec 2026). The line under them says what you need and what you pay.
  *  A Windows PC can't run it, so there it's the form that says when it can (owner, 22 Dec 2026), and a quiet way to the
  *  download for someone who has a Mac too. */
 export default async function MacActions({ className = "", note = true }: { className?: string; note?: boolean }) {
@@ -22,7 +22,7 @@ export default async function MacActions({ className = "", note = true }: { clas
         <DownloadForMac />
         <a
           href="/mac/pricing"
-          className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap text-white"
+          className="buy-glow inline-flex min-h-16 items-center justify-center rounded-2xl px-5 text-[19px] font-bold whitespace-nowrap"
         >
           Buy license · {offer.price}
         </a>
