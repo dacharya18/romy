@@ -37,12 +37,14 @@ export type CheckoutSession = {
   payment_status: "paid" | "unpaid" | "no_payment_required";
   status: "open" | "complete" | "expired";
   created: number;
+  amount_total: number | null;
   metadata: Record<string, string> | null;
   customer_details: { email: string | null } | null;
 };
 
-/** How many Romy for Mac licenses have been paid for: completed checkouts of the Mac product (both
- *  prices), at most a few hundred pages a call. Used for the early price's count, so it's never made up. */
+/** How many Romy for Mac licenses have been paid for: completed checkouts of the Mac product (every
+ *  price), at most a few hundred pages a call. Used for the early price's count, so it's never made up. Stripe calls
+ *  a free order "paid" too, so one that came to nothing (a private free link) isn't counted (owner, 22 Dec 2026). */
 export async function paidMacLicenses(): Promise<number> {
   let count = 0;
   let after: string | undefined;
@@ -51,15 +53,26 @@ export async function paidMacLicenses(): Promise<number> {
       `/checkout/sessions?status=complete&limit=100${after ? `&starting_after=${after}` : ""}`,
       { method: "GET" },
     );
-    count += list.data.filter((s) => s.metadata?.product === "romy-mac" && s.payment_status === "paid").length;
+    count += list.data.filter((s) => s.metadata?.product === "romy-mac" && s.payment_status === "paid" && (s.amount_total ?? 0) > 0).length;
     if (!list.has_more || list.data.length === 0) break;
     after = list.data[list.data.length - 1].id;
   }
   return count;
 }
 
-/** A hosted checkout for one Romy for Mac license. It comes back to /mac/thanks with the session's id. */
-export function startMacCheckout(origin: string, price: string): Promise<CheckoutSession> {
+/** The Stripe id of a promotion code that still works, or null for one that's unknown, ended or used up. Its uses
+ *  and its end date are set in Stripe, which keeps to them. */
+export async function promotionCode(code: string): Promise<string | null> {
+  const list = await call<{ data: { id: string; active: boolean }[] }>(
+    `/promotion_codes?active=true&limit=1&code=${encodeURIComponent(code)}`,
+    { method: "GET" },
+  );
+  return list.data[0]?.active ? list.data[0].id : null;
+}
+
+/** A hosted checkout for one Romy for Mac license, with a promotion code taken off when it came from a private
+ *  link. It comes back to /mac/thanks with the session's id. */
+export function startMacCheckout(origin: string, price: string, promotion?: string): Promise<CheckoutSession> {
   return call<CheckoutSession>("/checkout/sessions", {
     method: "POST",
     form: {
@@ -68,6 +81,7 @@ export function startMacCheckout(origin: string, price: string): Promise<Checkou
       "line_items[0][price]": price,
       "line_items[0][quantity]": "1",
       "metadata[product]": "romy-mac",
+      ...(promotion ? { "discounts[0][promotion_code]": promotion } : {}),
       // The 14-day refund shows in checkout through the Stripe product's description: Managed Payments refuses
       // custom_text ("You cannot use custom_text with Managed Payments", 19 Dec 2026).
       success_url: `${origin}/mac/thanks?session_id={CHECKOUT_SESSION_ID}`,
